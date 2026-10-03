@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 
+import { tagSession } from '@/lib/session-tags';
 import { getWsUrl } from '@/lib/config';
 import { reportClientError } from '@/lib/error-report';
 import { AppState, CardValue, ClientRole, LegendConfig, VoteValue } from '@/types/state';
@@ -112,6 +113,7 @@ export function useRoomSocket(role: ClientRole, options: UseRoomSocketOptions = 
         registeredRef.current = true;
         setStatus('connected');
         setError(null);
+        tagSession(registerPayload.roomId, role);
       });
     });
 
