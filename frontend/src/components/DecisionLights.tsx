@@ -165,7 +165,9 @@ function JudgeLight({
     </div>
   );
 
-  if (!connected) {
+  // Decisão exibida não apaga se o aparelho cair (links trocados, rede): a luz
+  // fica até a limpeza normal
+  if (!connected && !(revealed && vote !== null)) {
     if (!showLightPlaceholders) {
       return (
         <div className="flex flex-col items-center gap-2 text-center">
