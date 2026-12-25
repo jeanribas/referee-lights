@@ -79,6 +79,38 @@ test.describe('páginas de guia', () => {
     }
   });
 
+  test('cada seção tem a mesma quantidade de parágrafos, passos, itens e linhas nos três idiomas', () => {
+    for (const slug of GUIDE_SLUGS) {
+      const shape = (locale: (typeof LOCALES)[number]) =>
+        getGuide(slug, locale).sections.map((s) => [
+          s.paragraphs?.length ?? 0,
+          s.steps?.length ?? 0,
+          s.bullets?.length ?? 0,
+          s.table?.rows.length ?? 0,
+          s.image ? 1 : 0
+        ]);
+      for (const locale of LOCALES) expect(shape(locale), `${slug} ${locale}`).toEqual(shape('pt-BR'));
+    }
+  });
+
+  test('cada guia tem uma captura da interface atual no idioma, até 150 KB', async ({ request }) => {
+    const lang = { 'pt-BR': 'pt', 'en-US': 'en', 'es-ES': 'es' } as const;
+    for (const slug of GUIDE_SLUGS) {
+      for (const locale of LOCALES) {
+        const images = getGuide(slug, locale).sections.flatMap((s) => (s.image ? [s.image] : []));
+        expect(images, `${slug} ${locale}`).toHaveLength(1);
+        const [image] = images;
+        expect(image.src).toMatch(new RegExp(`^/screenshots/guides/[a-z]+-${lang[locale]}\\.jpg$`));
+        expect(image.alt.length).toBeGreaterThan(20);
+        expect(image.width).toBeGreaterThan(0);
+        expect(image.height).toBeGreaterThan(0);
+        const res = await request.get(image.src);
+        expect(res.status(), image.src).toBe(200);
+        expect((await res.body()).length, image.src).toBeLessThanOrEqual(150 * 1024);
+      }
+    }
+  });
+
   test('links internos das páginas de guia respondem 200 e a página cabe no celular', async ({ page }) => {
     for (const locale of LOCALES) {
       for (const slug of GUIDE_SLUGS) {
