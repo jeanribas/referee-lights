@@ -7,8 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint src compat-src --max-warnings=0",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "seo:lastmod": "node scripts/seo-lastmod.mjs",
     "test:e2e": "playwright test",
-    "prebuild": "node scripts/build-compat.mjs",
+    "prebuild": "node scripts/seo-sitemap.mjs && node scripts/build-compat.mjs",
     "postbuild": "node scripts/check-compat.mjs"
   },
   "dependencies": {

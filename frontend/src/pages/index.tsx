@@ -8,6 +8,7 @@ import { FaqList } from '@/components/FaqList';
 import { getMessages } from '@/lib/i18n/messages';
 import { APP_LOCALES, type AppLocale } from '@/lib/i18n/config';
 import { Seo } from '@/components/Seo';
+import packageJson from '../../package.json';
 
 /* ------------------------------------------------------------------ */
 /*  Step card                                                          */
@@ -242,7 +243,7 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title={`Referee Lights · ${t.metaTitle}`}
+        title={t.metaTitle}
         description={t.metaDescription}
         canonicalPath="/"
       />
@@ -260,7 +261,7 @@ export default function HomePage() {
               operatingSystem: 'Web, Windows, Docker',
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
               description: t.metaDescription,
-              softwareVersion: '1.2',
+              softwareVersion: packageJson.version,
               author: { '@type': 'Person', name: 'Jean Ribas' },
               url: 'https://github.com/jeanribas/referee-lights',
               downloadUrl: 'https://github.com/jeanribas/referee-lights/releases/latest/download/RefereeLights.exe',

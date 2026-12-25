@@ -1,0 +1,12 @@
+{
+  "siteUrl": "https://refereelights.app",
+  "defaultLocale": "pt-BR",
+  "xDefaultLocale": "en-US",
+  "locales": ["pt-BR", "en-US", "es-ES"],
+  "sharedSources": ["src/lib/i18n/messages.ts"],
+  "pages": [
+    { "path": "/", "source": "src/pages/index.tsx", "marketing": true },
+    { "path": "/faq", "source": "src/pages/faq.tsx", "marketing": true },
+    { "path": "/windows", "source": "src/pages/windows.tsx", "marketing": true }
+  ]
+}
