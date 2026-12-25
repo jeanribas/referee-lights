@@ -75,6 +75,17 @@ const EN: Record<GuideSlug, Guide> = {
       'A plan for three referees, one display and a free web app: the equipment, who does what, and the check to run before the first attempt.',
     sections: [
       {
+        id: 'how-the-lights-work',
+        title: 'How the lights work',
+        paragraphs: [
+          'Each referee presses GOOD LIFT (white light) or NO LIFT (red light) on their own phone. A referee can change the vote until the lights are shown.',
+          'The three lights appear together once all three referees have voted. Until then, each vote shows as a pending ring on the admin panel, and its colour stays hidden.',
+          'Two matching votes decide the result in the app: two white votes make it valid, and two red votes make it invalid. The optional F1 and F10 key relay uses this same rule.',
+          'A referee who votes red can also mark up to three numbered cards. The app shows them as coloured squares: 1 is red, 2 is blue and 3 is yellow. Cards are recorded only on red lights and shown after the reveal. Marking a card also records a red vote.',
+          'The decision clears by itself 10 seconds after it appears, and the next attempt starts with the timer back at 60 seconds.',
+        ],
+      },
+      {
         id: 'equipment',
         title: 'What you need',
         paragraphs: [
@@ -97,7 +108,7 @@ const EN: Record<GuideSlug, Guide> = {
           'Decide the roles before the day. In a small crew, one person can take more than one of them.',
         ],
         bullets: [
-          'Operator: creates the session and controls the lights and the timer from the admin panel.',
+          'Operator: creates the session, watches the admin panel and runs the timer and the intervals.',
           'Three referees: vote on their own phone, from the left, centre and right consoles.',
           'Timekeeper (optional): can use the standalone timer page, /timer, so the operator does not have to watch the clock.',
           'Display: someone who keeps the TV on the display page, in full screen.',
@@ -111,7 +122,7 @@ const EN: Record<GuideSlug, Guide> = {
           'Open the admin panel and create a session. It gives you a room code and an admin PIN. Write both down.',
           'Open the display page with that room code and PIN, then set it to full screen on the TV.',
           'Show each referee their QR code. The referee scans it with the phone camera and the console opens in the browser.',
-          'Run a test attempt: Ready, then the three referees vote, then Release to show the decision, then Clear.',
+          'Run a test attempt: the three referees vote, the lights appear together on the display, and the decision clears after 10 seconds.',
           'Set the timer on the admin panel. The main timer beeps in the last 10 seconds, and the interval countdown does too.',
           'Click once anywhere on the display page before the competition. Browsers only play sound after a click or a key press.',
         ],
@@ -130,9 +141,9 @@ const EN: Record<GuideSlug, Guide> = {
         ],
         bullets: [
           'Each QR code opens the correct console: left, centre and right.',
-          'Each referee can vote, and the vote shows up on the admin panel.',
+          'Each vote shows as a pending ring on the admin panel, and its colour appears only when the three lights are shown.',
           'The display is full screen, and the lights can be read from the platform.',
-          'Release shows the decision on the display, and Clear resets the lights for the next attempt.',
+          'The lights appear on the display once all three have voted, and they clear 10 seconds later on their own.',
           'The timer counts 60 seconds, and the sound plays after the first click.',
           'The room code and PIN are written down, and a second device has the admin panel open.',
         ],
@@ -286,7 +297,7 @@ const EN: Record<GuideSlug, Guide> = {
           'With a small crew, one person can run the panel and the timer. The display should sit on its own screen, so nobody has to touch it during an attempt.',
         ],
         bullets: [
-          'Operator: creates the session, runs the attempts from the admin panel and keeps the room code and PIN.',
+          'Operator: creates the session, keeps the room code and PIN, and runs the timer and the intervals from the admin panel.',
           'Three referees: one phone each, at the left, centre and right consoles.',
           'Display: a screen that stays on the display page, in full screen.',
           'Timekeeper: optional. It can be the operator, or someone on the timer page on a second device.',
@@ -299,7 +310,7 @@ const EN: Record<GuideSlug, Guide> = {
           'Create the session in the admin panel and write down the room code and the PIN.',
           'Open the display page with the room code and PIN, and set it to full screen.',
           'Show each referee their QR code, and test each phone before the meet starts.',
-          'Run one test attempt: Ready, votes, Release, then Clear.',
+          'Run one test attempt: the three referees vote, and the lights appear together on the display.',
           'Click once on the display page so the sound can play.',
         ],
       },
@@ -320,6 +331,7 @@ const EN: Record<GuideSlug, Guide> = {
           'Rehearse with the real phones, the real Wi-Fi and the real screen, using volunteers as referees.',
           'Charge the phones and the computer, and bring the chargers.',
           'Keep the room code and the PIN in two places.',
+          'Open the referee address on each phone before the meet, and check that it reaches the platform.',
           'Write down the referee addresses, in case a QR code cannot be scanned.',
         ],
       },
@@ -327,15 +339,14 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'license',
         title: 'Using it for free',
         paragraphs: [
-          'Referee Lights is free for personal, educational and non-commercial use. Clubs, federations, associations and non-profit organizations can use it to run competitions at no charge.',
-          'Commercial use, such as selling the system or offering it as a paid service, needs written permission from the author. The licence counts as commercial any use that aims at money, directly or indirectly. If your meet charges an entry fee, write to contato@assist.com.br before you use it.',
+          'Referee Lights is free for clubs, federations, associations and non-profit organizations running competitions, and for personal and educational use. Selling the system or offering it as a paid service needs written permission: contato@assist.com.br.',
         ],
       },
     ],
     questions: [
       {
         q: 'Can one person run the whole meet?',
-        a: 'The admin panel holds the lights, the timer and the intervals, so one operator can run them from one computer. The display still needs a screen of its own, and it is worth having a second person watch the phones.',
+        a: 'The admin panel shows the lights and runs the timer and the intervals, so one operator can handle them from one computer. The display still needs a screen of its own, and it is worth having a second person watch the phones.',
       },
       {
         q: 'A referee cannot scan the QR code. What now?',
@@ -360,6 +371,17 @@ const PT: Record<GuideSlug, Guide> = {
       'Um roteiro para três árbitros, uma tela de exibição e um app web gratuito: o que levar, quem faz o quê e a conferência antes da primeira pedida.',
     sections: [
       {
+        id: 'como-funcionam-as-luzes',
+        title: 'Como funcionam as luzes',
+        paragraphs: [
+          'Cada árbitro aperta GOOD LIFT (luz branca) ou NO LIFT (luz vermelha) no próprio celular. Enquanto as luzes não forem mostradas, o árbitro pode mudar o voto.',
+          'As três luzes aparecem juntas depois que os três votam. Até lá, cada voto aparece como um anel pendente no painel administrativo, e a cor fica oculta.',
+          'Dois votos iguais decidem no app: dois brancos dão válido, e dois vermelhos dão não válido. O relé de teclas opcional (F1 e F10) usa a mesma regra.',
+          'Quem dá vermelho também pode marcar até três cartões numerados. O app mostra cada um como um quadrado colorido: 1 é vermelho, 2 é azul e 3 é amarelo. Os cartões são registrados só nas luzes vermelhas e aparecem depois da revelação. Marcar um cartão também registra um voto vermelho.',
+          'A decisão some sozinha 10 segundos depois de aparecer, e a próxima pedida começa com o cronômetro de volta em 60 segundos.',
+        ],
+      },
+      {
         id: 'equipamento',
         title: 'O que levar',
         paragraphs: [
@@ -382,7 +404,7 @@ const PT: Record<GuideSlug, Guide> = {
           'Defina os papéis antes do dia. Em equipe pequena, uma pessoa pode acumular mais de um.',
         ],
         bullets: [
-          'Operador: cria a sessão e controla as luzes e o cronômetro pelo painel.',
+          'Operador: cria a sessão, acompanha as luzes no painel administrativo e controla o cronômetro e os intervalos.',
           'Três árbitros: votam no próprio celular, nos consoles da esquerda, do centro e da direita.',
           'Cronometrista (opcional): pode usar a tela de cronômetro independente, em /timer, para o operador não precisar acompanhar o relógio.',
           'Responsável pela tela: garante que a TV continue na tela de exibição, em tela cheia.',
@@ -396,7 +418,7 @@ const PT: Record<GuideSlug, Guide> = {
           'Abra o painel e crie a sessão. Ele gera o código da sala e o PIN administrativo. Anote os dois.',
           'Abra a tela de exibição com o código da sala e o PIN e coloque em tela cheia na TV.',
           'Mostre a cada árbitro o seu QR Code. Ele aponta a câmera do celular e o console abre no navegador.',
-          'Faça uma pedida de teste: Ready, votação dos três, Release para mostrar a decisão e Clear para limpar.',
+          'Faça uma pedida de teste: os três árbitros votam, e as luzes aparecem juntas na tela de exibição.',
           'Ajuste o cronômetro no painel. O principal emite bipes nos últimos 10 segundos, e a contagem do intervalo também.',
           'Clique uma vez na tela de exibição antes da competição. Os navegadores só tocam som depois de um clique ou de uma tecla.',
         ],
@@ -415,9 +437,9 @@ const PT: Record<GuideSlug, Guide> = {
         ],
         bullets: [
           'Cada QR Code abre o console certo: esquerda, centro e direita.',
-          'Cada árbitro consegue votar, e o voto aparece no painel.',
+          'Cada voto aparece como um anel pendente no painel, e a cor só aparece quando as três luzes são mostradas.',
           'A tela de exibição está em tela cheia e as luzes podem ser lidas da plataforma.',
-          'Release mostra a decisão na tela, e Clear limpa as luzes para a próxima pedida.',
+          'As luzes aparecem na tela depois que os três votam, e somem sozinhas 10 segundos depois.',
           'O cronômetro conta 60 segundos, e o som toca depois do primeiro clique.',
           'O código da sala e o PIN estão anotados, e há um segundo aparelho com o painel aberto.',
         ],
@@ -571,7 +593,7 @@ const PT: Record<GuideSlug, Guide> = {
           'Com equipe pequena, uma pessoa pode operar o painel e o cronômetro. A tela de exibição deve ficar numa tela própria, para ninguém precisar mexer nela durante a pedida.',
         ],
         bullets: [
-          'Operador: cria a sessão, conduz as pedidas pelo painel e guarda o código da sala e o PIN.',
+          'Operador: cria a sessão, guarda o código da sala e o PIN e controla o cronômetro e os intervalos pelo painel.',
           'Três árbitros: um celular cada, nos consoles da esquerda, do centro e da direita.',
           'Exibição: uma tela fixa na página de exibição, em tela cheia.',
           'Cronometrista: opcional. Pode ser o próprio operador, ou alguém na página de cronômetro em outro aparelho.',
@@ -584,7 +606,7 @@ const PT: Record<GuideSlug, Guide> = {
           'Crie a sessão no painel e anote o código da sala e o PIN.',
           'Abra a tela de exibição com o código e o PIN e coloque em tela cheia.',
           'Mostre o QR Code a cada árbitro e teste cada celular antes do início.',
-          'Faça uma pedida de teste: Ready, votos, Release e Clear.',
+          'Faça uma pedida de teste: os três árbitros votam e as luzes aparecem juntas na tela de exibição.',
           'Clique uma vez na tela de exibição para liberar o som.',
         ],
       },
@@ -605,6 +627,7 @@ const PT: Record<GuideSlug, Guide> = {
           'Faça um ensaio com os celulares, o Wi-Fi e a tela reais, com voluntários fazendo o papel de árbitros.',
           'Carregue os celulares e o computador, e leve os carregadores.',
           'Guarde o código da sala e o PIN em dois lugares.',
+          'Abra o endereço de cada árbitro em cada celular antes do campeonato e confira se ele chega à plataforma.',
           'Anote os endereços dos árbitros, caso algum QR Code não consiga ser lido.',
         ],
       },
@@ -612,15 +635,14 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'licenca',
         title: 'Uso gratuito',
         paragraphs: [
-          'O Referee Lights é gratuito para uso pessoal, educacional e não comercial. Clubes, federações, associações e entidades sem fins lucrativos podem usá-lo para organizar competições sem custo.',
-          'Uso comercial, como vender o sistema ou oferecê-lo como serviço pago, precisa de autorização por escrito do autor. A licença considera comercial qualquer uso que busque dinheiro, direta ou indiretamente. Se o seu campeonato cobra inscrição, escreva para contato@assist.com.br antes de usar.',
+          'O Referee Lights é gratuito para clubes, federações, associações e entidades sem fins lucrativos que organizam competições, e para uso pessoal e educacional. Vender o sistema ou oferecê-lo como serviço pago exige autorização por escrito: contato@assist.com.br.',
         ],
       },
     ],
     questions: [
       {
         q: 'Uma pessoa sozinha consegue conduzir o campeonato inteiro?',
-        a: 'O painel concentra as luzes, o cronômetro e os intervalos, então um operador pode conduzir tudo a partir de um computador. A tela de exibição continua precisando de uma tela própria, e vale ter outra pessoa de olho nos celulares.',
+        a: 'O painel mostra as luzes e controla o cronômetro e os intervalos, então um operador pode conduzir tudo a partir de um computador. A tela de exibição continua precisando de uma tela própria, e vale ter outra pessoa de olho nos celulares.',
       },
       {
         q: 'Um árbitro não consegue ler o QR Code. E agora?',
@@ -645,6 +667,17 @@ const ES: Record<GuideSlug, Guide> = {
       'Un plan para tres árbitros, una pantalla de exhibición y una app web gratuita: qué llevar, quién hace qué y la revisión antes del primer intento.',
     sections: [
       {
+        id: 'como-funcionan-las-luces',
+        title: 'Cómo funcionan las luces',
+        paragraphs: [
+          'Cada árbitro pulsa GOOD LIFT (luz blanca) o NO LIFT (luz roja) en su propio celular. Mientras las luces no se hayan mostrado, el árbitro puede cambiar su voto.',
+          'Las tres luces aparecen juntas cuando los tres han votado. Hasta entonces, cada voto aparece como un anillo pendiente en el panel de administración, y el color queda oculto.',
+          'Dos votos iguales deciden en la app: dos blancos dan válido, y dos rojos dan no válido. El relé de teclas opcional (F1 y F10) usa esta misma regla.',
+          'Quien da rojo también puede marcar hasta tres tarjetas numeradas. La app las muestra como cuadrados de color: 1 es rojo, 2 es azul y 3 es amarillo. Las tarjetas solo se registran en las luces rojas y aparecen después de la revelación. Marcar una tarjeta también registra un voto rojo.',
+          'La decisión desaparece sola 10 segundos después de aparecer, y el siguiente intento empieza con el cronómetro de nuevo en 60 segundos.',
+        ],
+      },
+      {
         id: 'equipo',
         title: 'Qué necesitas',
         paragraphs: [
@@ -667,7 +700,7 @@ const ES: Record<GuideSlug, Guide> = {
           'Define los roles antes del día. En un equipo pequeño, una persona puede cumplir más de uno.',
         ],
         bullets: [
-          'Operador: crea la sesión y controla las luces y el cronómetro desde el panel.',
+          'Operador: crea la sesión, sigue las luces en el panel de administración y controla el cronómetro y los intervalos.',
           'Tres árbitros: votan desde su propio celular, en las consolas izquierda, centro y derecha.',
           'Cronometrador (opcional): puede usar la página de cronómetro independiente, en /timer, para que el operador no tenga que mirar el reloj.',
           'Responsable de la pantalla: se asegura de que la TV siga en la pantalla de exhibición, a pantalla completa.',
@@ -681,7 +714,7 @@ const ES: Record<GuideSlug, Guide> = {
           'Abre el panel y crea la sesión. Te dará un código de sala y un PIN de administrador. Anota los dos.',
           'Abre la pantalla de exhibición con el código de sala y el PIN, y ponla a pantalla completa en la TV.',
           'Muestra a cada árbitro su código QR. Lo escanea con la cámara del celular y la consola se abre en el navegador.',
-          'Haz un intento de prueba: Ready, votan los tres, Release para mostrar la decisión y Clear para limpiar.',
+          'Haz un intento de prueba: los tres árbitros votan y las luces aparecen juntas en la pantalla de exhibición.',
           'Ajusta el cronómetro en el panel. El principal emite pitidos en los últimos 10 segundos, y la cuenta del intervalo también.',
           'Haz clic una vez en la pantalla de exhibición antes de la competencia. Los navegadores solo reproducen sonido después de un clic o de una tecla.',
         ],
@@ -700,9 +733,9 @@ const ES: Record<GuideSlug, Guide> = {
         ],
         bullets: [
           'Cada código QR abre la consola correcta: izquierda, centro y derecha.',
-          'Cada árbitro puede votar, y el voto aparece en el panel.',
+          'Cada voto aparece como un anillo pendiente en el panel, y el color solo se ve cuando aparecen las tres luces.',
           'La pantalla de exhibición está a pantalla completa y las luces se pueden leer desde la plataforma.',
-          'Release muestra la decisión en pantalla, y Clear limpia las luces para el siguiente intento.',
+          'Las luces aparecen en la pantalla cuando los tres han votado, y desaparecen solas 10 segundos después.',
           'El cronómetro cuenta 60 segundos, y el sonido se oye después del primer clic.',
           'El código de sala y el PIN están anotados, y hay un segundo dispositivo con el panel abierto.',
         ],
@@ -856,7 +889,7 @@ const ES: Record<GuideSlug, Guide> = {
           'Con un equipo pequeño, una persona puede manejar el panel y el cronómetro. La pantalla de exhibición debe estar en una pantalla propia, para que nadie tenga que tocarla durante el intento.',
         ],
         bullets: [
-          'Operador: crea la sesión, conduce los intentos desde el panel y guarda el código de sala y el PIN.',
+          'Operador: crea la sesión, guarda el código de sala y el PIN y controla el cronómetro y los intervalos desde el panel.',
           'Tres árbitros: un celular cada uno, en las consolas izquierda, centro y derecha.',
           'Exhibición: una pantalla fija en la página de exhibición, a pantalla completa.',
           'Cronometrador: opcional. Puede ser el propio operador, o alguien en la página de cronómetro desde otro equipo.',
@@ -869,7 +902,7 @@ const ES: Record<GuideSlug, Guide> = {
           'Crea la sesión en el panel y anota el código de sala y el PIN.',
           'Abre la pantalla de exhibición con el código y el PIN, y ponla a pantalla completa.',
           'Muestra el código QR a cada árbitro y prueba cada celular antes del inicio.',
-          'Haz un intento de prueba: Ready, votos, Release y Clear.',
+          'Haz un intento de prueba: los tres árbitros votan y las luces aparecen juntas en la pantalla.',
           'Haz clic una vez en la pantalla de exhibición para habilitar el sonido.',
         ],
       },
@@ -897,15 +930,14 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'licencia',
         title: 'Uso gratuito',
         paragraphs: [
-          'Referee Lights es gratuito para uso personal, educativo y no comercial. Clubes, federaciones, asociaciones y entidades sin fines de lucro pueden usarlo para organizar competencias sin costo.',
-          'El uso comercial, como vender el sistema o ofrecerlo como servicio pagado, necesita autorización por escrito del autor. La licencia considera comercial cualquier uso que busque dinero, directa o indirectamente. Si tu competencia cobra inscripción, escribe a contato@assist.com.br antes de usarlo.',
+          'Referee Lights es gratuito para clubes, federaciones, asociaciones y entidades sin fines de lucro que organizan competencias, y para uso personal y educativo. Vender el sistema o ofrecerlo como servicio pagado requiere autorización por escrito: contato@assist.com.br.',
         ],
       },
     ],
     questions: [
       {
         q: '¿Una sola persona puede conducir toda la competencia?',
-        a: 'El panel reúne las luces, el cronómetro y los intervalos, así que un operador puede manejarlos desde una computadora. La pantalla de exhibición sigue necesitando una pantalla propia, y conviene que otra persona vigile los celulares.',
+        a: 'El panel muestra las luces y controla el cronómetro y los intervalos, así que un operador puede manejarlos desde una computadora. La pantalla de exhibición sigue necesitando una pantalla propia, y conviene que otra persona vigile los celulares.',
       },
       {
         q: 'Un árbitro no puede leer el código QR. ¿Qué hago?',
