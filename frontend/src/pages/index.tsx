@@ -274,7 +274,7 @@ export default function HomePage() {
               ],
               featureList: [
                 'Real-time referee light synchronization',
-                'IPF penalty cards (yellow, red, red+yellow)',
+                'IPF cards (red, blue, yellow)',
                 'Competition timer and interval management',
                 'Chroma key overlay for broadcasting',
                 'QR code referee access',

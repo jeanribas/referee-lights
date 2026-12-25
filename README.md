@@ -71,7 +71,7 @@ Aponte o navegador para `http://localhost:3000` nas rotas desejadas.
 - **Criar nova sessão** – gera `roomId`, PIN administrativo, tokens dos árbitros e links diretos de display/legenda
 - **Entrar em sessão existente** – retoma uma plataforma informando `roomId` + PIN
 - **QR Codes** – exibe os códigos de cada árbitro, com botão para gerar novos links (pede confirmação antes de revogar os tokens atuais)
-- **Ready / Release / Clear** – controla o fluxo padrão das luzes e o timer de 60 s
+- **Luzes** – os três árbitros votam no próprio celular; as luzes aparecem juntas quando os três votarem e se apagam sozinhas após 10 s
 - **Timer** – start/stop/reset e ajuste rápido de minutos
 - **Intervalo** – programa tempo de troca, alterna entre aviso vermelho e painel principal
 
@@ -86,7 +86,7 @@ Aponte o navegador para `http://localhost:3000` nas rotas desejadas.
 3. Compartilhe os QR Codes com os árbitros (cada um abre o console apropriado).
 4. Se precisar rotacionar a equipe, abra o modal de QR Codes e confirme "Gerar novos links".
 5. Use o botão "Legenda" para abrir a tela complementar (`/legend?roomId=ABCD&pin=1234`).
-6. Fluxo padrão: Ready → árbitros votam → Release → decisão exibida → Clear.
+6. Fluxo típico: os três árbitros votam → as luzes aparecem juntas → elas se apagam sozinhas após 10 s.
 
 ## Personalização rápida
 - Ajuste o tempo padrão editando `INITIAL_TIMER` em `server/src/state.ts`.

@@ -2,11 +2,56 @@
   "siteUrl": "https://refereelights.app",
   "defaultLocale": "pt-BR",
   "xDefaultLocale": "en-US",
-  "locales": ["pt-BR", "en-US", "es-ES"],
-  "sharedSources": ["src/lib/i18n/messages.ts"],
+  "locales": [
+    "pt-BR",
+    "en-US",
+    "es-ES"
+  ],
+  "sharedSources": [
+    "src/lib/i18n/messages.ts"
+  ],
   "pages": [
-    { "path": "/", "source": "src/pages/index.tsx", "marketing": true },
-    { "path": "/faq", "source": "src/pages/faq.tsx", "marketing": true },
-    { "path": "/windows", "source": "src/pages/windows.tsx", "marketing": true }
+    {
+      "path": "/",
+      "source": "src/pages/index.tsx",
+      "marketing": true
+    },
+    {
+      "path": "/faq",
+      "source": "src/pages/faq.tsx",
+      "marketing": true
+    },
+    {
+      "path": "/windows",
+      "source": "src/pages/windows.tsx",
+      "marketing": true
+    },
+    {
+      "path": "/powerlifting-light-system",
+      "source": "src/pages/powerlifting-light-system.tsx",
+      "marketing": true,
+      "extraSources": [
+        "src/lib/content/guides.ts",
+        "src/components/GuidePage.tsx"
+      ]
+    },
+    {
+      "path": "/obs-overlay",
+      "source": "src/pages/obs-overlay.tsx",
+      "marketing": true,
+      "extraSources": [
+        "src/lib/content/guides.ts",
+        "src/components/GuidePage.tsx"
+      ]
+    },
+    {
+      "path": "/small-meets",
+      "source": "src/pages/small-meets.tsx",
+      "marketing": true,
+      "extraSources": [
+        "src/lib/content/guides.ts",
+        "src/components/GuidePage.tsx"
+      ]
+    }
   ]
 }

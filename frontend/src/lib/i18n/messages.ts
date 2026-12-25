@@ -400,7 +400,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       features: [
         { icon: '\u26A1', title: 'Tempo real', desc: 'Sincronização instantânea entre todos os dispositivos. Sem delay.' },
         { icon: '\u{1F4F1}', title: 'Sem instalar nada', desc: 'Funciona direto no navegador do celular. Os árbitros só escaneiam o QR Code.' },
-        { icon: '\u{1F3F4}', title: 'Cartões IPF', desc: 'Amarelo, vermelho e vermelho+amarelo conforme regras da IPF.' },
+        { icon: '\u{1F3F4}', title: 'Cartões IPF', desc: 'Vermelho (1), azul (2) e amarelo (3): o motivo da luz vermelha.' },
         { icon: '\u{1F3A5}', title: 'Pronto para live', desc: 'Tela de chroma key para OBS Studio ou qualquer software de streaming.' },
         { icon: '\u{1F512}', title: 'Sessões seguras', desc: 'PIN administrativo + tokens JWT rotativos para cada árbitro.' },
         { icon: '\u{1F30E}', title: '3 idiomas', desc: 'Português, inglês e espanhol com detecção automática.' },
@@ -438,7 +438,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Como funciona o sistema de luzes branca e vermelha?',
-          a: 'Seguindo as regras da IPF, cada um dos três árbitros vota GOOD LIFT (luz branca) ou NO LIFT (luz vermelha), e as três luzes só são reveladas no display quando todos votaram. O sistema também inclui os cartões de penalidade da IPF (amarelo, vermelho e vermelho+amarelo) e o cronômetro oficial de 1 minuto.',
+          a: 'Seguindo as regras da IPF, cada um dos três árbitros vota GOOD LIFT (luz branca) ou NO LIFT (luz vermelha), e as três luzes só são reveladas no display quando todos votaram. O sistema também inclui os cartões da IPF (vermelho, azul e amarelo), que mostram o motivo da luz vermelha, e o cronômetro oficial de 1 minuto.',
         },
         {
           q: 'Serve para outras federações além da IPF?',
@@ -814,7 +814,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       features: [
         { icon: '\u26A1', title: 'Real-time', desc: 'Instant synchronization across all devices. No delay.' },
         { icon: '\u{1F4F1}', title: 'No installation', desc: 'Works directly in the phone browser. Referees just scan the QR Code.' },
-        { icon: '\u{1F3F4}', title: 'IPF Cards', desc: 'Yellow, red, and red+yellow per IPF rules.' },
+        { icon: '\u{1F3F4}', title: 'IPF Cards', desc: 'Red (1), blue (2) and yellow (3): the reason for a red light.' },
         { icon: '\u{1F3A5}', title: 'Stream-ready', desc: 'Chroma key screen for OBS Studio or any streaming software.' },
         { icon: '\u{1F512}', title: 'Secure sessions', desc: 'Admin PIN + rotating JWT tokens for each referee.' },
         { icon: '\u{1F30E}', title: '3 languages', desc: 'Portuguese, English, and Spanish with automatic detection.' },
@@ -852,7 +852,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How does the white and red light system work?',
-          a: 'Following IPF rules, each of the three referees votes GOOD LIFT (white light) or NO LIFT (red light), and the three lights are only revealed on the display once everyone has voted. The system also includes IPF penalty cards (yellow, red, and red+yellow) and the official 1-minute attempt clock.',
+          a: 'Following IPF rules, each of the three referees votes GOOD LIFT (white light) or NO LIFT (red light), and the three lights are only revealed on the display once everyone has voted. The system also includes the IPF cards (red, blue and yellow), which show the reason for a red light, and the official 1-minute attempt clock.',
         },
         {
           q: 'Can I use it with federations other than the IPF?',
@@ -1228,7 +1228,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       features: [
         { icon: '\u26A1', title: 'Tiempo real', desc: 'Sincronizaci\u00f3n instant\u00e1nea entre todos los dispositivos. Sin delay.' },
         { icon: '\u{1F4F1}', title: 'Sin instalar nada', desc: 'Funciona directo en el navegador del celular. Los jueces solo escanean el c\u00f3digo QR.' },
-        { icon: '\u{1F3F4}', title: 'Tarjetas IPF', desc: 'Amarilla, roja y roja+amarilla seg\u00fan reglas de la IPF.' },
+        { icon: '\u{1F3F4}', title: 'Tarjetas IPF', desc: 'Roja (1), azul (2) y amarilla (3): el motivo de la luz roja.' },
         { icon: '\u{1F3A5}', title: 'Listo para streaming', desc: 'Pantalla de chroma key para OBS Studio o cualquier software de streaming.' },
         { icon: '\u{1F512}', title: 'Sesiones seguras', desc: 'PIN administrativo + tokens JWT rotativos para cada juez.' },
         { icon: '\u{1F30E}', title: '3 idiomas', desc: 'Portugu\u00e9s, ingl\u00e9s y espa\u00f1ol con detecci\u00f3n autom\u00e1tica.' },
@@ -1266,7 +1266,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfC\u00f3mo funciona el sistema de luces blanca y roja?',
-          a: 'Siguiendo las reglas de la IPF, cada uno de los tres jueces vota GOOD LIFT (luz blanca) o NO LIFT (luz roja), y las tres luces solo se revelan en el display cuando todos han votado. El sistema tambi\u00e9n incluye las tarjetas de penalizaci\u00f3n de la IPF (amarilla, roja y roja+amarilla) y el cron\u00f3metro oficial de 1 minuto.',
+          a: 'Siguiendo las reglas de la IPF, cada uno de los tres jueces vota GOOD LIFT (luz blanca) o NO LIFT (luz roja), y las tres luces solo se revelan en el display cuando todos han votado. El sistema tambi\u00e9n incluye las tarjetas de la IPF (roja, azul y amarilla), que muestran el motivo de la luz roja, y el cron\u00f3metro oficial de 1 minuto.',
         },
         {
           q: '\u00bfSirve para otras federaciones adem\u00e1s de la IPF?',

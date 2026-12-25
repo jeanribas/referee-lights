@@ -35,7 +35,7 @@ function gitDate(files) {
 const next = {};
 let missingHistory = false;
 for (const page of config.pages) {
-  const date = gitDate([page.source, ...config.sharedSources]);
+  const date = gitDate([page.source, ...config.sharedSources, ...(page.extraSources ?? [])]);
   if (date) next[page.path] = date;
   else {
     missingHistory = true;
