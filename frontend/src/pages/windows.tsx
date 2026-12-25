@@ -229,10 +229,13 @@ export default function WindowsPage() {
           </div>
         </section>
 
-        <div style={{ maxWidth: 640, margin: '0 auto', padding: '0 24px 40px' }}>
-          <Link href={GUIDE_PATHS['small-meets']} style={{ color: '#cbd5e1', fontWeight: 600, fontSize: '0.9rem' }}>
-            {getGuideUi(locale).windowsOfflineLinkLabel} &rarr;
-          </Link>
+        {/* padding por fora, como as seções vizinhas: o link alinha com os cartões */}
+        <div style={{ padding: '0 24px 40px' }}>
+          <div style={{ maxWidth: 640, margin: '0 auto' }}>
+            <Link href={GUIDE_PATHS['small-meets']} style={{ color: '#cbd5e1', fontWeight: 600, fontSize: '0.9rem' }}>
+              {getGuideUi(locale).windowsOfflineLinkLabel} &rarr;
+            </Link>
+          </div>
         </div>
 
         {/* Requirements */}
