@@ -1,11 +1,8 @@
 // Clarity (marcação de sala/tela/alvo, consentimento, regra de carga) e SEO
 // técnico (x-default, títulos, 404, sitemap, versão no JSON-LD).
-import os from 'node:os';
-import path from 'node:path';
-
 import packageJson from '../../package.json';
 import { getMessages } from '../../src/lib/i18n/messages';
-import { createRoom, expect, localePath, test, urls, type RoomResponse } from './helpers';
+import { API_BASE_URL, JUDGES, adminSocket, connectedBadge, createRoom, emitAck, expect, localePath, test, urls, type RoomResponse } from './helpers';
 import type { BrowserContext, Page } from '@playwright/test';
 
 type ClarityCall = unknown[];
@@ -106,17 +103,99 @@ test.describe('Clarity: marcação por sala, tela e alvo', () => {
 });
 
 test.describe('QR do árbitro com idioma da sala', () => {
-  test('ler o QR de sala em inglês carrega a página uma vez só', async ({ page }) => {
-    const room = await createRoom('en-US');
+  async function openQr(page: Page, screen: 'admin' | 'timer' | 'display', locale: 'en-US' | 'es-ES') {
+    const m = getMessages(locale);
+    if (screen === 'display') {
+      await page.getByRole('button', { name: m.display.menu.toggleButton }).click();
+      await page.getByRole('button', { name: m.display.menu.showQr }).click();
+    } else {
+      await page.getByRole('button', { name: m.admin.preview.showQr }).click();
+    }
+    const dialog = page.getByRole('dialog', { name: m.admin.qrMenu.ariaLabel });
+    await expect(dialog.locator('[data-qr-target]')).toHaveCount(3);
+    return dialog;
+  }
+
+  /** Abre o endereço numa aba nova e devolve quantas cargas houve. */
+  async function openCounting(context: BrowserContext, href: string) {
+    const ref = await context.newPage();
     let loads = 0;
-    page.on('load', () => {
+    ref.on('load', () => {
       loads += 1;
     });
-    await page.goto(`/en-US/ref/left?roomId=${room.roomId}&token=${room.joinQRCodes.left.token}`);
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1500);
-    expect(loads).toBe(1);
-    expect(new URL(page.url()).pathname).toBe('/en-US/ref/left');
+    await ref.goto(href);
+    await expect(connectedBadge(ref)).toBeVisible({ timeout: 15_000 });
+    await ref.waitForTimeout(1500);
+    return { ref, loads: () => loads };
+  }
+
+  for (const locale of ['en-US', 'es-ES'] as const) {
+    for (const screen of ['admin', 'timer', 'display'] as const) {
+      test(`o QR mostrado no ${screen} de sala ${locale} leva prefixo e carrega uma vez só`, async ({ page, context }) => {
+        const room = await createRoom(locale);
+        await page.goto(localePath(locale, urls[screen](room)));
+        const dialog = await openQr(page, screen, locale);
+        const hrefs: string[] = [];
+        for (const judge of JUDGES) {
+          const text = (await dialog.locator(`[data-qr-target="${judge}"]`).getByText(/\/ref\//).textContent()) ?? '';
+          expect(new URL(text).pathname).toBe(`/${locale}/ref/${judge}`);
+          hrefs.push(text);
+        }
+        const { ref, loads } = await openCounting(context, hrefs[0]);
+        expect(loads()).toBe(1);
+        expect(new URL(ref.url()).pathname).toBe(`/${locale}/ref/left`);
+      });
+    }
+  }
+
+  test('link antigo, sem prefixo, em sala en-US chega ao idioma da sala e vota', async ({ context }) => {
+    const room = await createRoom('en-US');
+    const { ref } = await openCounting(context, urls.ref(room, 'left'));
+    await expect(ref).toHaveURL(/\/en-US\/ref\/left\?/);
+    await expect(ref.getByRole('button', { name: 'GOOD LIFT' })).toBeEnabled();
+  });
+});
+
+test.describe('medição não segura as telas ao vivo', () => {
+  test('pedido externo (e o arquivo da medição) com 8 s de atraso: árbitro, display e painel prontos no tempo normal, com a sala marcada', async ({
+    context,
+    baseURL
+  }) => {
+    await fakeClarity(context);
+    const own = [new URL(baseURL ?? '').host, new URL(API_BASE_URL).host];
+    await context.route(
+      (url) => /^https?:$/.test(url.protocol) && (!own.includes(url.host) || url.pathname === '/compat/clarity.js'),
+      async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 8000));
+        await route.fulfill({ status: 204, body: '' }).catch(() => undefined);
+      }
+    );
+    const asked: string[] = [];
+    context.on('request', (r) => {
+      if (r.url().includes('/compat/clarity.js')) asked.push(r.url());
+    });
+    const room = await createRoom();
+    // tempo da sala diferente do que vem no HTML: só aparece se a tela conectou
+    const admin = await adminSocket(room);
+    expect(await emitAck(admin, 'timer:command', { action: 'set', seconds: 125 })).toEqual({ ok: true });
+    admin.disconnect();
+    for (const [screen, url, role] of [
+      ['árbitro', urls.ref(room, 'left'), 'left'],
+      ['display', urls.display(room), 'display'],
+      ['painel', urls.admin(room), 'admin']
+    ]) {
+      const page = await context.newPage();
+      const start = Date.now();
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      // o display não tem selo de conexão: o sinal de pronto é o estado da sala na tela
+      const ready = screen === 'display' ? page.getByText('2:05').first() : connectedBadge(page);
+      await expect(ready, screen).toBeVisible({ timeout: 6000 });
+      expect(Date.now() - start, `tempo até ficar pronto: ${screen}`).toBeLessThan(5000);
+      await expect.poll(async () => hasSet(await calls(page), 'role', role), { message: `papel ${role}` }).toBe(true);
+      expect(hasSet(await calls(page), 'room', room.roomId), `sala em ${screen}`).toBe(true);
+      await page.close();
+    }
+    expect(asked).toEqual([]);
   });
 });
 
@@ -177,6 +256,6 @@ test.describe('barra de consentimento em 390 px', () => {
     expect(box).not.toBeNull();
     expect(box!.height).toBeLessThan(844 * 0.4);
     expect(box!.width).toBeLessThanOrEqual(390);
-    await page.screenshot({ path: path.join(os.homedir(), 'dev/.ws/tmp/referee-lights/clarity-e-seo/run/barra-390.png') });
+    await page.screenshot({ path: test.info().outputPath('barra-390.png') });
   });
 });

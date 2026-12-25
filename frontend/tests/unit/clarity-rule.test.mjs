@@ -46,6 +46,10 @@ test('clarity.js é ES5 (sem sintaxe nova)', () => {
   assert.doesNotThrow(() => acorn.parse(source, { ecmaVersion: 5, sourceType: 'script' }));
 });
 
+test('vai embutido no <head>: nada no arquivo fecha a tag antes da hora', () => {
+  assert.doesNotMatch(source, /<\/script|<!--/i);
+});
+
 test('regra: só o host de produção; pacote em IP de rede local não carrega', () => {
   const C = load(makeEnv());
   assert.equal(C.allowed('refereelights.app'), true);

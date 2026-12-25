@@ -1,6 +1,6 @@
 /**
  * Consentimento do Clarity nas telas React. A regra de carga está em
- * public/compat/clarity.js (carregado no _document); a marcação de sala e tela
+ * public/compat/clarity.js (embutido pelo _document); a marcação de sala e tela
  * está em lib/session-tags.ts. Sem o script (localhost, pacote, teste sem
  * falso), a chamada vira no-op.
  */
