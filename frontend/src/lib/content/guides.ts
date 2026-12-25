@@ -318,10 +318,10 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'offline',
         title: 'Backup plan: no internet',
         paragraphs: [
-          'If the venue has no reliable internet, use the Windows package. It runs the whole system on the local Wi-Fi network and needs no internet connection.',
+          'If the venue has no reliable internet, use the Windows package. One computer in the hall serves every screen over Wi-Fi, so an outage does not stop the lights.',
           'Use a router, or any Wi-Fi network the computer and the phones can join. Test with the real devices before the day: a network that works in the office can behave differently in the hall.',
           'On the computer, install following the Windows guide: download the file, open it, and allow access on private networks when the firewall asks. The referees then scan the QR codes on that same network.',
-          'If the default port is busy, the app picks the next free one and shows the right address in the panel and in the icon next to the clock.',
+          'Check the address before you share it: when the usual port is taken, the app starts on another one. The panel always shows the current address.',
         ],
       },
       {
@@ -614,10 +614,10 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'plano-b',
         title: 'Plano B: sem internet',
         paragraphs: [
-          'Se o local não tem internet confiável, use o pacote do Windows. Ele roda o sistema inteiro na rede Wi-Fi local e não precisa de internet.',
+          'Se o local não tem internet confiável, use o pacote do Windows. Um computador no ginásio atende todas as telas pelo Wi-Fi, então a queda da internet não apaga as luzes.',
           'Use um roteador, ou qualquer rede Wi-Fi à qual o computador e os celulares consigam se conectar. Teste com os aparelhos reais antes do dia: uma rede que funciona no escritório pode se comportar de outro jeito no ginásio.',
           'No computador, instale seguindo o guia do Windows: baixe o arquivo, abra e permita o acesso nas redes privadas quando o firewall perguntar. Os árbitros então leem os QR Codes dentro da mesma rede.',
-          'Se a porta padrão estiver ocupada, o programa escolhe a próxima livre e mostra o endereço certo no painel e no ícone ao lado do relógio.',
+          'Confira o endereço antes de passar adiante: com a porta de sempre ocupada, o programa abre em outra. O painel mostra sempre o endereço atual.',
         ],
       },
       {
@@ -910,10 +910,10 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'plan-b',
         title: 'Plan B: sin internet',
         paragraphs: [
-          'Si el lugar no tiene internet confiable, usa el paquete de Windows. Ejecuta el sistema completo en la red Wi-Fi local y no necesita internet.',
+          'Si el lugar no tiene internet confiable, usa el paquete de Windows. Una computadora en el gimnasio atiende todas las pantallas por Wi-Fi, así que un corte de internet no apaga las luces.',
           'Usa un router, o cualquier red Wi-Fi a la que la computadora y los celulares puedan conectarse. Prueba con los equipos reales antes del día: una red que funciona en la oficina puede comportarse distinto en el gimnasio.',
           'En la computadora, instala siguiendo la guía de Windows: descarga el archivo, ábrelo y permite el acceso en redes privadas cuando el firewall lo pida. Después, los árbitros escanean los códigos QR dentro de esa misma red.',
-          'Si el puerto habitual está ocupado, el programa elige el siguiente libre y muestra la dirección correcta en el panel y en el icono junto al reloj.',
+          'Revisa la dirección antes de compartirla: si el puerto habitual está ocupado, el programa abre en otro. El panel siempre muestra la dirección actual.',
         ],
       },
       {
