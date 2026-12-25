@@ -59,7 +59,7 @@ test('duas salas em paralelo não se misturam', async ({ context }) => {
   }
   // token da sala A não abre a sala B
   const intruder = await open(context, `/ref/left?roomId=${b.roomId}&token=${a.joinQRCodes.left.token}`);
-  await expect(intruder.getByText(m.referee.notices.linkChanged)).toBeVisible({ timeout: 15_000 });
+  await expect(intruder.getByText(m.referee.notices.linkChanged.replace('{judge}', m.referee.side.leftTitle))).toBeVisible({ timeout: 15_000 });
 
   for (const r of refsA) await refButtons(r).card(1).click();
   await expect(displayA.locator('main').getByText('✕', { exact: true })).toHaveCount(3, { timeout: 10_000 });

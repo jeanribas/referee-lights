@@ -257,6 +257,7 @@ type RefereeMessages = {
     rateLimited: string;
     notAuthorised: string;
     refused: string;
+    noResponse: string;
   };
 };
 
@@ -746,11 +747,12 @@ const MESSAGES: Record<AppLocale, Messages> = {
         description: 'Utilize um QR Code atualizado para acessar `{judge}` com sala e token válidos.'
       },
       notices: {
-        linkChanged: 'O link mudou. Leia o QR code de novo no painel do operador.',
+        linkChanged: '{judge}: o link mudou. Leia o QR code de novo.',
         tooManyAttempts: 'Muitas tentativas. Espere 10 minutos e recarregue a página.',
         rateLimited: 'Toques rápidos demais. Espere um instante e toque de novo.',
         notAuthorised: 'Não registrado. Recarregue a página.',
-        refused: 'Não registrado. Toque de novo.'
+        refused: 'Não registrado. Toque de novo.',
+        noResponse: 'Sem resposta. Confira a conexão e toque de novo.'
       }
     },
   },
@@ -1167,11 +1169,12 @@ const MESSAGES: Record<AppLocale, Messages> = {
         description: 'Use an updated QR Code to access `{judge}` with a valid room and token.'
       },
       notices: {
-        linkChanged: 'The link changed. Scan the QR code again on the operator’s panel.',
+        linkChanged: '{judge}: the link changed. Scan your QR code again.',
         tooManyAttempts: 'Too many attempts. Wait 10 minutes and reload the page.',
         rateLimited: 'Too many taps. Wait a moment and tap again.',
         notAuthorised: 'Not recorded. Reload the page.',
-        refused: 'Not recorded. Tap again.'
+        refused: 'Not recorded. Tap again.',
+        noResponse: 'No response. Check your connection and tap again.'
       }
     },
   },
@@ -1588,11 +1591,12 @@ const MESSAGES: Record<AppLocale, Messages> = {
         description: 'Usa un código QR actualizado para acceder a `{judge}` con una sala y token válidos.'
       },
       notices: {
-        linkChanged: 'El enlace cambió. Escanea de nuevo el código QR en el panel del operador.',
+        linkChanged: '{judge}: el enlace cambió. Escanea de nuevo tu código QR.',
         tooManyAttempts: 'Demasiados intentos. Espera 10 minutos y recarga la página.',
         rateLimited: 'Demasiados toques. Espera un momento y toca de nuevo.',
         notAuthorised: 'No se registró. Recarga la página.',
-        refused: 'No se registró. Toca de nuevo.'
+        refused: 'No se registró. Toca de nuevo.',
+        noResponse: 'Sin respuesta. Revisa la conexión y toca de nuevo.'
       }
     },
   }

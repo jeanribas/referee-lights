@@ -10,6 +10,7 @@
  *  - botões desabilitados enquanto não está conectado
  *  - link trocado ou sala encerrada: console esmaecido, sem reconectar
  *  - comando recusado pelo servidor: aviso curto
+ *  - comando sem resposta em 3 s: aviso até a resposta ou a reconexão
  */
 (function (window, document, RL) {
   'use strict';
@@ -214,6 +215,10 @@
       renderStatus(status);
       renderOff(status === 'disconnected' && !!(data.errors && data.errors[error]));
       RL.lost(status, error);
+    },
+    silent: function (on) {
+      if (on) RL.notice((data.refusals || {}).noResponse, true);
+      else RL.noticeDone();
     },
     refused: function (error) {
       var t = data.refusals || {};

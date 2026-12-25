@@ -14,11 +14,20 @@ import {
   refButtons,
   test,
   urls,
+  JUDGES,
+  type Judge,
   type RoomResponse
 } from './helpers';
 
 const banner = (page: Page) => page.locator('[data-connection-lost]');
 const votes = (page: Page) => page.locator('[data-rl="votes"]');
+
+/** Aviso fixo de link trocado, com a posição pelo nome que o console usa. */
+function linkChanged(locale: (typeof LOCALES)[number], judge: Judge) {
+  const { center, side, notices } = msg(locale).referee;
+  const title = judge === 'center' ? center.title : judge === 'left' ? side.leftTitle : side.rightTitle;
+  return notices.linkChanged.replace('{judge}', title);
+}
 
 async function rotate(room: RoomResponse): Promise<RoomResponse> {
   const res = await fetch(`${API_BASE_URL}/rooms/${room.roomId}/refresh-ref-tokens`, {
@@ -32,7 +41,7 @@ async function rotate(room: RoomResponse): Promise<RoomResponse> {
 
 for (const locale of LOCALES) {
   test(`links trocados: aviso em até 2 s, botões desligados, QR novo volta a votar (${locale})`, async ({ context }) => {
-    const text = msg(locale).referee.notices.linkChanged;
+    const text = linkChanged(locale, 'center');
     const room = await createRoom(locale);
     const oldUrl = localePath(locale, urls.ref(room, 'center'));
     const ref = await context.newPage();
@@ -65,10 +74,10 @@ for (const locale of LOCALES) {
     const next = await open(context, localePath(locale, urls.ref(fresh, 'center')));
     await expect(connectedBadge(next)).toBeVisible({ timeout: 15_000 });
     await expect(banner(next)).toHaveCount(0);
-    // o voto de antes da troca continua no servidor; desfazer prova que este aparelho vota
-    await expect(refButtons(next).valid).toHaveClass(/ring-4/);
-    await refButtons(next).valid.click();
+    // a troca no meio da tentativa descarta o voto de antes: vota-se de novo
     await expect(refButtons(next).valid).not.toHaveClass(/ring-4/);
+    await refButtons(next).valid.click();
+    await expect(refButtons(next).valid).toHaveClass(/ring-4/);
   });
 }
 
@@ -122,7 +131,7 @@ for (const [error, text] of [
 
 // servidor antigo (não manda `ref:revoked`) e sala que sumiu: a recusa basta
 for (const [error, text] of [
-  ['invalid_token', notices.linkChanged],
+  ['invalid_token', linkChanged('pt-BR', 'left')],
   ['room_not_found', 'Sessão encerrada ou inexistente']
 ] as const) {
   test(`voto recusado (${error}) desliga o console`, async ({ context }) => {
@@ -137,3 +146,165 @@ for (const [error, text] of [
     await expect(connectedBadge(ref)).toHaveCount(0);
   });
 }
+
+/** Luzes reveladas numa tela (✓ branca, ✕ vermelha). */
+const lights = (page: Page) => page.locator('main').getByText(/^[✓✕]$/);
+
+test('troca com voto pendente: os votos de antes não decidem com o novo', async ({ context }) => {
+  const room = await createRoom();
+  const display = await open(context, urls.display(room));
+  for (const judge of ['left', 'center'] as const) {
+    const ref = await open(context, urls.ref(room, judge));
+    await expect(connectedBadge(ref)).toBeVisible({ timeout: 15_000 });
+    await refButtons(ref).valid.click();
+    await expect(refButtons(ref).valid).toHaveClass(/ring-4/);
+  }
+  const fresh = await rotate(room);
+  const refs: Page[] = [];
+  for (const judge of JUDGES) {
+    const ref = await open(context, urls.ref(fresh, judge));
+    await expect(connectedBadge(ref)).toBeVisible({ timeout: 15_000 });
+    refs.push(ref);
+  }
+  await refButtons(refs[2]).valid.click();
+  await display.waitForTimeout(2_500);
+  await expect(lights(display)).toHaveCount(0);
+  await refButtons(refs[0]).valid.click();
+  await refButtons(refs[1]).valid.click();
+  await expect(lights(display)).toHaveCount(3, { timeout: 10_000 });
+});
+
+test('troca com decisão na tela: as três luzes ficam até a limpeza normal', async ({ context }) => {
+  const room = await createRoom();
+  const display = await open(context, urls.display(room));
+  const legend = await open(context, urls.legend(room));
+  for (const judge of JUDGES) {
+    const ref = await open(context, urls.ref(room, judge));
+    await expect(connectedBadge(ref)).toBeVisible({ timeout: 15_000 });
+    await refButtons(ref).valid.click();
+  }
+  await expect(lights(display)).toHaveCount(3, { timeout: 10_000 });
+  await expect(lights(legend)).toHaveCount(3, { timeout: 10_000 });
+  await rotate(room);
+  await display.waitForTimeout(3_000);
+  await expect(lights(display)).toHaveCount(3);
+  await expect(lights(legend)).toHaveCount(3);
+  await expect(lights(display)).toHaveCount(0, { timeout: 12_000 });
+});
+
+/**
+ * Rede do árbitro sob controle: `cut` engole as mensagens sem fechar a conexão,
+ * `delay` atrasa as respostas do servidor, `drop` fecha.
+ */
+async function controlledNetwork(page: Page) {
+  const net = { cut: false, delay: 0, drop: async () => {} };
+  await page.routeWebSocket(/\/socket\.io\//, (ws) => {
+    const server = ws.connectToServer();
+    ws.onMessage((message) => {
+      if (!net.cut) server.send(message);
+    });
+    server.onMessage((message) => {
+      if (net.cut) return;
+      if (net.delay) setTimeout(() => ws.send(message), net.delay);
+      else ws.send(message);
+    });
+    net.drop = async () => {
+      await server.close();
+      await ws.close();
+    };
+  });
+  return net;
+}
+
+async function openWithNetwork(page: Page) {
+  const room = await createRoom();
+  const net = await controlledNetwork(page);
+  await page.goto(urls.ref(room, 'center'));
+  await expect(connectedBadge(page)).toBeVisible({ timeout: 15_000 });
+  return net;
+}
+
+test.describe('rede muda', () => {
+  for (const locale of LOCALES) {
+    test(`sem resposta em 3 s o árbitro é avisado; some quando a resposta volta (${locale})`, async ({ page }) => {
+      const room = await createRoom(locale);
+      const net = await controlledNetwork(page);
+      await page.goto(localePath(locale, urls.ref(room, 'left')));
+      await expect(connectedBadge(page)).toBeVisible({ timeout: 15_000 });
+
+      net.cut = true;
+      await refButtons(page).valid.click();
+      await page.waitForTimeout(2_000);
+      await expect(banner(page)).toHaveCount(0);
+      await expect(banner(page)).toHaveText(msg(locale).referee.notices.noResponse, { timeout: 2_500, useInnerText: true });
+      // fica na tela enquanto não houver resposta
+      await page.waitForTimeout(6_000);
+      await expect(banner(page)).toBeVisible();
+
+      net.cut = false;
+      await refButtons(page).valid.click();
+      await expect(banner(page)).toHaveCount(0, { timeout: 2_000 });
+    });
+  }
+
+  test('rede lenta (1,5 s de ida e volta) não gera aviso', async ({ page }) => {
+    const net = await openWithNetwork(page);
+    net.delay = 1_500;
+    await refButtons(page).card(1).click();
+    await page.waitForTimeout(4_000);
+    await expect(banner(page)).toHaveCount(0);
+    await expect(refButtons(page).card(1)).toHaveText('✓');
+  });
+
+  test('comando do cronômetro sem resposta avisa; a reconexão limpa o aviso', async ({ page }) => {
+    const net = await openWithNetwork(page);
+    net.cut = true;
+    await page.getByRole('button', { name: msg('pt-BR').referee.center.start }).click();
+    await expect(banner(page)).toHaveText(msg('pt-BR').referee.notices.noResponse, { timeout: 4_500, useInnerText: true });
+    net.cut = false;
+    await net.drop();
+    await expect(banner(page)).toHaveCount(0, { timeout: 10_000 });
+    await expect(connectedBadge(page)).toBeVisible();
+  });
+
+  test('conexão que caiu mostra só o "Sem conexão"', async ({ page, allowIssue }) => {
+    allowIssue(/socket\.io|ERR_FAILED|Failed to load resource/);
+    const net = await openWithNetwork(page);
+    net.cut = true;
+    await refButtons(page).valid.click();
+    await page.routeWebSocket(/\/socket\.io\//, (ws) => void ws.close());
+    // sem o caminho reserva por HTTP
+    await page.route(/\/socket\.io\//, (route) => route.abort());
+    await net.drop();
+    await expect(banner(page)).toBeVisible({ timeout: 6_000 });
+    await page.waitForTimeout(3_000);
+    await expect(banner(page)).toContainText('Sem conexão com o servidor');
+  });
+});
+
+for (const locale of LOCALES) {
+  test(`aviso de link trocado cabe em 320 px em até três linhas (${locale})`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    for (const judge of JUDGES) {
+      const room = await createRoom(locale);
+      await page.goto(localePath(locale, `/ref/${judge}?roomId=${room.roomId}&token=antigo`));
+      await expect(banner(page)).toHaveText(linkChanged(locale, judge), { timeout: 10_000, useInnerText: true });
+      const lines = await page
+        .locator('#rl-lost-text')
+        .evaluate((el) => Math.round(el.getClientRects().length));
+      expect(lines, judge).toBeLessThanOrEqual(3);
+    }
+  });
+}
+
+test('aviso sem texto (página e scripts de versões diferentes) não aparece', async ({ context }) => {
+  const room = await createRoom();
+  const ref = await open(context, urls.ref(room, 'left'));
+  await expect(connectedBadge(ref)).toBeVisible({ timeout: 15_000 });
+  await ref.evaluate(() => {
+    const rl = (window as unknown as { RL: { notice: (text?: string) => void } }).RL;
+    rl.notice(undefined);
+    rl.notice('');
+  });
+  await expect(banner(ref)).toHaveCount(0);
+});

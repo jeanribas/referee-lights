@@ -552,6 +552,9 @@
 
   RL.Socket = Socket;
 
+  /** Prazo para o servidor responder a um voto, cartão ou comando. */
+  var ANSWER_MS = 3000;
+
   /**
    * Sala: conecta, registra e mantém o estado — mesmo comportamento do
    * useRoomSocket (só envia depois do client:register aceito; erro de
@@ -567,13 +570,30 @@
       state: null,
       send: function (ev, payload) {
         if (!socket.connected || !registered) return;
-        socket.emit(ev, payload, refused);
+        var timer = setTimeout(function () {
+          if (handlers.silent) handlers.silent(true);
+        }, ANSWER_MS);
+        waiting.push(timer);
+        socket.emit(ev, payload, function (res) {
+          // qualquer resposta prova que a conexão voltou
+          forgetWaiting();
+          refused(res);
+        });
       }
     };
+
+    /** Envios ainda sem resposta. */
+    var waiting = [];
+    function forgetWaiting() {
+      each(waiting, clearTimeout);
+      waiting = [];
+      if (handlers.silent) handlers.silent(false);
+    }
 
     /** Este código/sala não vale mais: encerra sem reconectar. */
     function drop(error) {
       registered = false;
+      forgetWaiting();
       room.error = error;
       socket.close();
       setStatus('disconnected');
@@ -610,6 +630,7 @@
     });
     socket.on('disconnect', function () {
       registered = false;
+      forgetWaiting();
       setStatus('disconnected');
     });
     socket.on('connect_error', function (message) {
@@ -707,6 +728,7 @@
     var shown = false;
     var everConnected = false;
     var noticeTimer = null;
+    var kept = false;
 
     function render(text, withRetry) {
       var box = byId('rl-lost');
@@ -725,14 +747,29 @@
       box.removeAttribute('data-connection-lost');
     }
 
-    /** Aviso curto no mesmo lugar (comando recusado com a conexão de pé). */
-    RL.notice = function (text) {
+    /**
+     * Aviso no mesmo lugar, com a conexão de pé: some sozinho ou, com `keep`,
+     * só no noticeDone / mudança de conexão. Sem texto (página e script de
+     * versões diferentes), nada aparece.
+     */
+    RL.notice = function (text, keep) {
+      if (!text) return;
       if (noticeTimer) clearTimeout(noticeTimer);
+      noticeTimer = null;
+      kept = !!keep;
       render(text, false);
-      noticeTimer = setTimeout(hide, 5000);
+      if (!keep) noticeTimer = setTimeout(hide, 5000);
+    };
+
+    /** Tira o aviso que estava esperando. */
+    RL.noticeDone = function () {
+      if (!kept) return;
+      kept = false;
+      hide();
     };
 
     return function update(status, error) {
+      kept = false;
       if (noticeTimer) {
         clearTimeout(noticeTimer);
         noticeTimer = null;

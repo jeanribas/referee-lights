@@ -82,7 +82,8 @@ export default function RefereeConsole({ judge, locale }: Props) {
     // no console, código recusado é sempre "leia o QR de novo"
     errors: {
       ...messages.common.errors,
-      invalid_token: notices.linkChanged,
+      // a faixa cobre o cabeçalho: o aviso diz qual dos três QR ler
+      invalid_token: notices.linkChanged.replace('{judge}', judgeTitle),
       too_many_attempts: notices.tooManyAttempts,
       rate_limited: notices.rateLimited
     },
