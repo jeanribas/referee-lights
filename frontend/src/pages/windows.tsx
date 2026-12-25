@@ -6,6 +6,7 @@ import { FooterBadges } from '@/components/FooterBadges';
 import { getMessages } from '@/lib/i18n/messages';
 import { APP_LOCALES, type AppLocale } from '@/lib/i18n/config';
 import { Seo } from '@/components/Seo';
+import { GUIDE_PATHS, getGuideUi } from '@/lib/content/guides';
 import { useEffect, useState } from 'react';
 
 function LanguageSelector() {
@@ -227,6 +228,12 @@ export default function WindowsPage() {
             ))}
           </div>
         </section>
+
+        <div style={{ maxWidth: 640, margin: '0 auto', padding: '0 24px 40px' }}>
+          <Link href={GUIDE_PATHS['small-meets']} style={{ color: '#cbd5e1', fontWeight: 600, fontSize: '0.9rem' }}>
+            {getGuideUi(locale).windowsOfflineLinkLabel} &rarr;
+          </Link>
+        </div>
 
         {/* Requirements */}
         <section style={{ padding: '48px 24px', background: '#0a0f1a' }}>
