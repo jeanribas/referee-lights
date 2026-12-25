@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from '@/lib/i18n/config';
 import type { Judge } from '@/types/state';
 
 export interface QrTarget {
@@ -8,10 +9,16 @@ export interface QrTarget {
   href: string;
 }
 
-export function buildRefHref(origin: string, roomId: string, token: string, judge: Judge) {
+/**
+ * Link do árbitro. Leva o idioma da sala no caminho (/en-US/ref/left), para a
+ * página abrir já no idioma certo: sem isso o rl.js troca de idioma depois de
+ * carregar e a tela carrega duas vezes. O pt-BR (padrão) sai sem prefixo.
+ */
+export function buildRefHref(origin: string, roomId: string, token: string, judge: Judge, locale?: string) {
   const encodedRoom = encodeURIComponent(roomId);
   const encodedToken = encodeURIComponent(token);
-  return `${origin}/ref/${judge}?roomId=${encodedRoom}&token=${encodedToken}`;
+  const prefix = locale && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
+  return `${origin}${prefix}/ref/${judge}?roomId=${encodedRoom}&token=${encodedToken}`;
 }
 
 export function buildRoomViewHref(

@@ -204,5 +204,5 @@
 
   RL.wakeLock();
   RL.trackPage(data.locale);
-  if (data.sessionScript === 'inline-css') RL.bundleSessionScript();
+  if (data.sessionScript === 'inline-css') RL.bundleInlineCss();
 })(window, document, window.RL);

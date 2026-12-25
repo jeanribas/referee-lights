@@ -328,7 +328,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'pt-BR': {
     consent: {
       ariaLabel: 'Aviso de privacidade',
-      text: 'Medimos o uso do site de forma anônima, para saber o que ajuda. Sem cookies e sem registrar seu IP.',
+      text: 'Medimos as visitas de forma anônima, para saber o que ajuda. Gravamos como as telas são usadas, com o Microsoft Clarity, para melhorar o sistema. Se você aceitar, usamos cookies para reconhecer o mesmo navegador entre as páginas; se não, cada página é gravada sem cookie.',
       accept: 'Aceitar',
       reject: 'Somente essenciais'
     },
@@ -368,7 +368,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     }
   },
     home: {
-      metaTitle: 'Luzes de Arbitragem para Powerlifting IPF',
+      metaTitle: 'Referee Lights · Luzes de Arbitragem para Powerlifting IPF',
       metaDescription: 'Sistema gratuito e open-source de luzes de arbitragem em tempo real para competições de Powerlifting IPF. Passo a passo completo para usar.',
       ctaAdmin: 'Iniciar sessão',
       heroBadge: 'Gratuito \u2022 Open Source \u2022 IPF',
@@ -742,7 +742,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'en-US': {
     consent: {
       ariaLabel: 'Privacy notice',
-      text: 'We measure site usage anonymously, to learn what helps. No cookies, and your IP is never logged.',
+      text: 'We count visits anonymously, to learn what helps. We record how the screens are used, with Microsoft Clarity, to improve the system. If you accept, we use cookies to recognize the same browser across pages; if not, each page is recorded without cookies.',
       accept: 'Accept',
       reject: 'Essential only'
     },
@@ -782,7 +782,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     }
   },
     home: {
-      metaTitle: 'Referee Lights for IPF Powerlifting',
+      metaTitle: 'Referee Lights: free light system for IPF powerlifting meets',
       metaDescription: 'Free, open-source, real-time referee light system for IPF Powerlifting competitions. Complete step-by-step guide.',
       ctaAdmin: 'Start session',
       heroBadge: 'Free \u2022 Open Source \u2022 IPF',
@@ -1156,7 +1156,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'es-ES': {
     consent: {
       ariaLabel: 'Aviso de privacidad',
-      text: 'Medimos el uso del sitio de forma anónima, para saber qué ayuda. Sin cookies y sin registrar tu IP.',
+      text: 'Medimos las visitas de forma anónima, para saber qué ayuda. Grabamos cómo se usan las pantallas, con Microsoft Clarity, para mejorar el sistema. Si aceptas, usamos cookies para reconocer el mismo navegador entre páginas; si no, cada página se graba sin cookies.',
       accept: 'Aceptar',
       reject: 'Solo esenciales'
     },
@@ -1196,7 +1196,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     }
   },
     home: {
-      metaTitle: 'Luces de Arbitraje para Powerlifting IPF',
+      metaTitle: 'Referee Lights · Luces de Arbitraje para Powerlifting IPF',
       metaDescription: 'Sistema gratuito y open-source de luces de arbitraje en tiempo real para competencias de Powerlifting IPF. Guía paso a paso completa.',
       ctaAdmin: 'Iniciar sesión',
       heroBadge: 'Gratis \u2022 Open Source \u2022 IPF',

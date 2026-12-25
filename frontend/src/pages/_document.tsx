@@ -1,5 +1,14 @@
 import { Head, Html, Main, NextScript } from 'next/document';
 
+import packageJson from '../../package.json';
+
+/**
+ * Clarity: carregado aqui, sincronizado, antes de qualquer tela. A regra de
+ * carga e de marcação está em public/compat/clarity.js (uma só, para telas React
+ * e universais). `data-bundle` diz se é o pacote offline (rede local).
+ */
+const IS_OFFLINE_BUNDLE = process.env.NEXT_PUBLIC_OFFLINE_BUNDLE === '1';
+
 /**
  * Igual ao documento padrão do Next, mais uma detecção de recursos que roda
  * antes de tudo, em ES3: marca o <html> com `no-flexgap` / `no-cssvars` em
@@ -18,6 +27,14 @@ export default function Document() {
     <Html>
       <Head>
         <script dangerouslySetInnerHTML={{ __html: FEATURE_DETECT }} />
+        {/* defer, nesta ordem: roda antes do rl.js (também defer) e antes de DOMContentLoaded.
+            Não é next/script: nas telas universais (runtimeJS: false) o Next não emite os scripts dele. */}
+        <script
+          id="rl-clarity"
+          defer
+          src={`/compat/clarity.js?v=${packageJson.version}`}
+          data-bundle={IS_OFFLINE_BUNDLE ? '1' : '0'}
+        />
       </Head>
       <body>
         <Main />
