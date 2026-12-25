@@ -11,6 +11,7 @@
  *  - link trocado ou sala encerrada: console esmaecido, sem reconectar
  *  - comando recusado pelo servidor: aviso curto
  *  - comando sem resposta em 3 s: aviso até a resposta ou a reconexão
+ *  - cartão sem resposta não é reenviado (no servidor ele é liga e desliga)
  */
 (function (window, document, RL) {
   'use strict';
@@ -70,6 +71,8 @@
   var vote = null;
   var cards = [];
   var running = false;
+  /** Cartões enviados e ainda sem resposta. */
+  var pending = {};
 
   function setActive(btn, active, activeClasses) {
     if (!btn) return;
@@ -154,8 +157,18 @@
     if (state.locale) RL.followLocale(state.locale);
   }
 
+  function sendCard(card) {
+    var mark = {};
+    var sent = room.send('ref:card', { card: card }, function () {
+      if (pending[card] === mark) delete pending[card];
+    });
+    if (sent) pending[card] = mark;
+  }
+
   function handleValid() {
     RL.vibrate();
+    // o GOOD LIFT apaga os cartões: tocar num deles depois disso é voto novo
+    pending = {};
     if (vote === 'white') {
       room.send('ref:vote', { vote: null });
       room.send('ref:card', { card: null });
@@ -166,14 +179,16 @@
   }
 
   function toggleCard(card) {
+    // repetir o toque com a rede parada desfaria o primeiro na entrega
+    if (pending[card]) return;
     RL.vibrate();
     if (hasCard(card)) {
-      room.send('ref:card', { card: card });
+      sendCard(card);
       if (cards.length <= 1) room.send('ref:vote', { vote: null });
       return;
     }
     if (vote !== 'red') room.send('ref:vote', { vote: 'red' });
-    room.send('ref:card', { card: card });
+    sendCard(card);
   }
 
   RL.tap(validBtn, handleValid);

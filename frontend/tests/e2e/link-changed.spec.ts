@@ -15,6 +15,7 @@ import {
   test,
   urls,
   JUDGES,
+  adminSocket,
   type Judge,
   type RoomResponse
 } from './helpers';
@@ -193,22 +194,45 @@ test('troca com decisão na tela: as três luzes ficam até a limpeza normal', a
 });
 
 /**
- * Rede do árbitro sob controle: `cut` engole as mensagens sem fechar a conexão,
- * `delay` atrasa as respostas do servidor, `drop` fecha.
+ * Rede do árbitro sob controle: `cut` engole as mensagens sem fechar a conexão;
+ * `hold`/`release` segura e depois entrega tudo em ordem, como o TCP; `answers`
+ * limita quantas respostas a comandos ainda passam; `delay` atrasa as do
+ * servidor; `drop` fecha e perde o que estava retido.
  */
 async function controlledNetwork(page: Page) {
-  const net = { cut: false, delay: 0, drop: async () => {} };
+  let held: Array<() => void> | null = null;
+  const net = {
+    cut: false,
+    delay: 0,
+    answers: Infinity,
+    hold: () => {
+      held = [];
+    },
+    release: () => {
+      const queue = held ?? [];
+      held = null;
+      for (const deliver of queue) deliver();
+    },
+    drop: async () => {}
+  };
+  const pass = (deliver: () => void) => {
+    if (net.cut) return;
+    if (held) held.push(deliver);
+    else deliver();
+  };
   await page.routeWebSocket(/\/socket\.io\//, (ws) => {
     const server = ws.connectToServer();
-    ws.onMessage((message) => {
-      if (!net.cut) server.send(message);
-    });
+    ws.onMessage((message) => pass(() => server.send(message)));
     server.onMessage((message) => {
-      if (net.cut) return;
-      if (net.delay) setTimeout(() => ws.send(message), net.delay);
-      else ws.send(message);
+      // "43…" é a resposta a um comando (as do registro também)
+      if (String(message).startsWith('43') && net.answers-- <= 0) return;
+      pass(() => {
+        if (net.delay) setTimeout(() => ws.send(message), net.delay);
+        else ws.send(message);
+      });
     });
     net.drop = async () => {
+      held = null;
       await server.close();
       await ws.close();
     };
@@ -276,9 +300,105 @@ test.describe('rede muda', () => {
     // sem o caminho reserva por HTTP
     await page.route(/\/socket\.io\//, (route) => route.abort());
     await net.drop();
-    await expect(banner(page)).toBeVisible({ timeout: 6_000 });
+    // o RL.lost reconta os 2 s a cada tentativa que falha: aparece quando o atraso entre elas passa disso
+    await expect(banner(page)).toBeVisible({ timeout: 15_000 });
     await page.waitForTimeout(3_000);
     await expect(banner(page)).toContainText('Sem conexão com o servidor');
+  });
+});
+
+/** Console lateral esquerdo com a rede controlada e o estado visto pelo admin. */
+async function openWatched(page: Page) {
+  const room = await createRoom();
+  const net = await controlledNetwork(page);
+  await page.goto(urls.ref(room, 'left'));
+  await expect(connectedBadge(page)).toBeVisible({ timeout: 15_000 });
+  const admin = await adminSocket(room);
+  const seen = { votes: null as string | null, cards: [] as number[], phase: 'idle' };
+  admin.on('state:update', (s: { votes: { left: string | null }; cards: { left: number[] }; phase: string }) => {
+    seen.votes = s.votes.left;
+    seen.cards = s.cards.left;
+    seen.phase = s.phase;
+  });
+  return { room, net, admin, seen };
+}
+
+test.describe('cartão com a rede parada', () => {
+  test('tocar de novo no mesmo cartão não o desliga quando a rede volta', async ({ page, context }) => {
+    const { room, net, admin, seen } = await openWatched(page);
+    const card = refButtons(page).card(1);
+
+    net.hold();
+    await card.click();
+    await expect(banner(page)).toHaveText(msg('pt-BR').referee.notices.noResponse, { timeout: 4_500, useInnerText: true });
+    await card.click();
+    net.release();
+
+    await expect(card).toHaveText('✓');
+    await expect(banner(page)).toHaveCount(0);
+    await page.waitForTimeout(500);
+    expect(seen).toMatchObject({ votes: 'red', cards: [1] });
+
+    for (const judge of ['center', 'right'] as const) {
+      const ref = await open(context, urls.ref(room, judge));
+      await expect(connectedBadge(ref)).toBeVisible({ timeout: 15_000 });
+      await refButtons(ref).valid.click();
+    }
+    await expect.poll(() => seen.phase).toBe('revealed');
+    expect(seen.cards).toEqual([1]);
+    admin.disconnect();
+  });
+
+  test('outro cartão segue livre; com a resposta a trava solta', async ({ page }) => {
+    const { net, admin, seen } = await openWatched(page);
+    const b = refButtons(page);
+    net.hold();
+    await b.card(1).click();
+    await b.card(2).click();
+    await b.card(2).click();
+    net.release();
+    await expect.poll(() => seen.cards).toEqual([1, 2]);
+    await expect(b.card(1)).toHaveText('✓');
+    await b.card(1).click();
+    await expect.poll(() => seen.cards).toEqual([2]);
+    admin.disconnect();
+  });
+
+  test('GOOD LIFT segue livre e, depois dele, o mesmo cartão vale de novo', async ({ page }) => {
+    const { net, admin, seen } = await openWatched(page);
+    const b = refButtons(page);
+    net.hold();
+    await b.card(1).click();
+    await b.valid.click();
+    await b.card(1).click();
+    net.release();
+    await expect(b.card(1)).toHaveText('✓');
+    await expect.poll(() => seen).toMatchObject({ votes: 'red', cards: [1] });
+    admin.disconnect();
+  });
+
+  test('queda e reconexão soltam a trava', async ({ page }) => {
+    const { net, admin, seen } = await openWatched(page);
+    const card = refButtons(page).card(1);
+    net.hold();
+    await card.click();
+    await net.drop();
+    await expect(connectedBadge(page)).toHaveCount(0);
+    await expect(connectedBadge(page)).toBeVisible({ timeout: 10_000 });
+    await expect(card).toHaveText('1');
+    await card.click();
+    await expect(card).toHaveText('✓');
+    await expect.poll(() => seen.cards).toEqual([1]);
+    admin.disconnect();
+  });
+
+  test('a resposta de um comando não encerra a espera do seguinte', async ({ page }) => {
+    const { net, admin } = await openWatched(page);
+    // o cartão manda voto e cartão: só a resposta do voto passa
+    net.answers = 1;
+    await refButtons(page).card(1).click();
+    await expect(banner(page)).toHaveText(msg('pt-BR').referee.notices.noResponse, { timeout: 4_500, useInnerText: true });
+    admin.disconnect();
   });
 });
 

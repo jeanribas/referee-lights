@@ -752,7 +752,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         rateLimited: 'Toques rápidos demais. Espere um instante e toque de novo.',
         notAuthorised: 'Não registrado. Recarregue a página.',
         refused: 'Não registrado. Toque de novo.',
-        noResponse: 'Sem resposta. Confira a conexão e toque de novo.'
+        noResponse: 'Sem resposta. Confira a conexão e veja se o seu voto ficou marcado.'
       }
     },
   },
@@ -1174,7 +1174,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         rateLimited: 'Too many taps. Wait a moment and tap again.',
         notAuthorised: 'Not recorded. Reload the page.',
         refused: 'Not recorded. Tap again.',
-        noResponse: 'No response. Check your connection and tap again.'
+        noResponse: 'No response. Check your connection and see if your vote is marked.'
       }
     },
   },
@@ -1596,7 +1596,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         rateLimited: 'Demasiados toques. Espera un momento y toca de nuevo.',
         notAuthorised: 'No se registró. Recarga la página.',
         refused: 'No se registró. Toca de nuevo.',
-        noResponse: 'Sin respuesta. Revisa la conexión y toca de nuevo.'
+        noResponse: 'Sin respuesta. Revisa la conexión y mira si tu voto quedó marcado.'
       }
     },
   }

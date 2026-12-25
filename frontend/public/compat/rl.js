@@ -568,32 +568,41 @@
       status: 'disconnected',
       error: null,
       state: null,
-      send: function (ev, payload) {
-        if (!socket.connected || !registered) return;
-        var timer = setTimeout(function () {
+      /**
+       * Devolve false se nada saiu. `done` roda quando o envio deixa de estar
+       * pendente: respondido, ou abandonado porque a conexão caiu.
+       */
+      send: function (ev, payload, done) {
+        if (!socket.connected || !registered) return false;
+        var sent = { done: done };
+        sent.timer = setTimeout(function () {
           if (handlers.silent) handlers.silent(true);
         }, ANSWER_MS);
-        waiting.push(timer);
+        waiting.push(sent);
         socket.emit(ev, payload, function (res) {
-          // qualquer resposta prova que a conexão voltou
-          forgetWaiting();
+          var i = waiting.indexOf(sent);
+          // as respostas vêm em ordem: esta encerra também os envios anteriores
+          if (i > -1) settle(i + 1);
           refused(res);
         });
+        return true;
       }
     };
 
-    /** Envios ainda sem resposta. */
+    /** Envios ainda sem resposta, do mais antigo ao mais novo. */
     var waiting = [];
-    function forgetWaiting() {
-      each(waiting, clearTimeout);
-      waiting = [];
-      if (handlers.silent) handlers.silent(false);
+    function settle(count) {
+      each(waiting.splice(0, count), function (sent) {
+        clearTimeout(sent.timer);
+        if (sent.done) sent.done();
+      });
+      if (!waiting.length && handlers.silent) handlers.silent(false);
     }
 
     /** Este código/sala não vale mais: encerra sem reconectar. */
     function drop(error) {
       registered = false;
-      forgetWaiting();
+      settle(waiting.length);
       room.error = error;
       socket.close();
       setStatus('disconnected');
@@ -630,7 +639,7 @@
     });
     socket.on('disconnect', function () {
       registered = false;
-      forgetWaiting();
+      settle(waiting.length);
       setStatus('disconnected');
     });
     socket.on('connect_error', function (message) {
