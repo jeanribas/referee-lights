@@ -297,6 +297,17 @@ export class RoomState {
     this.notify();
   }
 
+  /**
+   * Os árbitros mudaram no meio da tentativa (links trocados): sem decisão, o
+   * que já foi votado cai, para não se misturar com os votos novos. Decisão na
+   * tela fica até a limpeza normal. O cronômetro não muda.
+   */
+  discardPendingVotes() {
+    if (this.state.phase === 'revealed') return;
+    this.resetVotesAndCards();
+    this.notify();
+  }
+
   setPhaseReady() {
     this.resetForNextAttempt();
   }

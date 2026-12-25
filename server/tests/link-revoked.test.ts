@@ -144,4 +144,35 @@ describe('troca de links com árbitros ligados', () => {
     await settle();
     expect(admin.connectedJudges?.left).toBe(false);
   });
+
+  it('duas trocas seguidas: cai quem entrou entre elas, o último código vale', async () => {
+    const room = await createRoom();
+    const first = await register('left', room);
+    const second = await rotate(room);
+    const between = await register('left', second);
+    const third = await rotate(second);
+    const last = await register('left', third);
+    await settle();
+
+    expect(first.connected).toBe(false);
+    expect(between.events).toEqual(['ref:revoked', 'disconnect:io server disconnect']);
+    expect(last.events).toEqual([]);
+    expect(await last.timeout(3000).emitWithAck('ref:vote', { vote: 'white' })).toEqual({ ok: true });
+  });
+
+  it('dois aparelhos na mesma posição caem os dois e a luz apaga', async () => {
+    const room = await createRoom();
+    const admin = await register('admin', room);
+    const phones = [await register('right', room), await register('right', room)];
+    await rotate(room);
+    await settle();
+    for (const phone of phones) expect(phone.events).toContain('ref:revoked');
+    expect(admin.connectedJudges?.right).toBe(false);
+    const fresh = await rotate(room);
+    const next = await register('right', fresh);
+    await settle();
+    next.disconnect();
+    await settle();
+    expect(admin.connectedJudges?.right).toBe(false);
+  });
 });
