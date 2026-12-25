@@ -328,9 +328,9 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'pt-BR': {
     consent: {
       ariaLabel: 'Aviso de privacidade',
-      text: 'Contamos as visitas de forma anônima e gravamos como as telas são usadas (Microsoft Clarity), para melhorar o sistema. Se você aceitar, usamos cookies para reconhecer o mesmo navegador entre as páginas.',
+      text: 'Contamos as visitas de forma anônima e gravamos como as telas são usadas (Microsoft Clarity), para melhorar o sistema. O Clarity usa cookies para reconhecer o navegador entre as páginas; você pode recusar os cookies.',
       accept: 'Aceitar',
-      reject: 'Somente essenciais'
+      reject: 'Continuar sem cookies'
     },
     common: {
       labels: {
@@ -430,7 +430,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Funciona offline, sem internet?',
-          a: 'Sim. Além da versão online, existe um pacote portátil para Windows que roda o sistema inteiro na rede Wi-Fi local, sem internet — basta extrair o ZIP e executar. É a opção recomendada para ginásios com conexão instável.',
+          a: 'Sim. Além da versão online, existe um pacote portátil para Windows que roda o sistema inteiro na rede Wi-Fi local, sem internet — basta abrir o arquivo RefereeLights.exe, sem instalar nem extrair nada. É a opção recomendada para ginásios com conexão instável.',
         },
         {
           q: 'Em quais dispositivos funciona? Quais são os requisitos?',
@@ -742,9 +742,9 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'en-US': {
     consent: {
       ariaLabel: 'Privacy notice',
-      text: 'We count visits anonymously and record how the screens are used (Microsoft Clarity) to improve the system. If you accept, we use cookies to recognize the same browser across pages.',
+      text: 'We count visits anonymously and record how the screens are used (Microsoft Clarity) to improve the system. Clarity uses cookies to recognize the browser across pages; you can refuse them.',
       accept: 'Accept',
-      reject: 'Essential only'
+      reject: 'Continue without cookies'
     },
     common: {
       labels: {
@@ -844,7 +844,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Does it work offline, without internet?',
-          a: 'Yes. Besides the online version, there is a portable Windows package that runs the whole system on the local Wi-Fi network with no internet — just extract the ZIP and run it. It is the recommended option for venues with unreliable connections.',
+          a: 'Yes. Besides the online version, there is a portable Windows package that runs the whole system on the local Wi-Fi network with no internet — just open the RefereeLights.exe file, with nothing to install or extract. It is the recommended option for venues with unreliable connections.',
         },
         {
           q: 'Which devices does it support? What are the requirements?',
@@ -1156,9 +1156,9 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'es-ES': {
     consent: {
       ariaLabel: 'Aviso de privacidad',
-      text: 'Contamos las visitas de forma anónima y grabamos cómo se usan las pantallas (Microsoft Clarity) para mejorar el sistema. Si aceptas, usamos cookies para reconocer el mismo navegador entre páginas.',
+      text: 'Contamos las visitas de forma anónima y grabamos cómo se usan las pantallas (Microsoft Clarity) para mejorar el sistema. Clarity usa cookies para reconocer el navegador entre páginas; puedes rechazarlas.',
       accept: 'Aceptar',
-      reject: 'Solo esenciales'
+      reject: 'Continuar sin cookies'
     },
     common: {
       labels: {
@@ -1258,7 +1258,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfFunciona sin internet (offline)?',
-          a: 'S\u00ed. Adem\u00e1s de la versi\u00f3n en l\u00ednea, existe un paquete portable para Windows que ejecuta todo el sistema en la red Wi-Fi local sin internet \u2014 solo hay que extraer el ZIP y ejecutarlo. Es la opci\u00f3n recomendada para gimnasios con conexi\u00f3n inestable.',
+          a: 'S\u00ed. Adem\u00e1s de la versi\u00f3n en l\u00ednea, existe un paquete portable para Windows que ejecuta todo el sistema en la red Wi-Fi local sin internet \u2014 solo hay que abrir el archivo RefereeLights.exe, sin instalar ni extraer nada. Es la opci\u00f3n recomendada para gimnasios con conexi\u00f3n inestable.',
         },
         {
           q: '\u00bfEn qu\u00e9 dispositivos funciona? \u00bfCu\u00e1les son los requisitos?',
