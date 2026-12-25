@@ -7,6 +7,7 @@ import { FooterBadges } from '@/components/FooterBadges';
 import { FaqList } from '@/components/FaqList';
 import { getMessages } from '@/lib/i18n/messages';
 import { APP_LOCALES, type AppLocale } from '@/lib/i18n/config';
+import { GUIDE_PATHS, GUIDE_SLUGS, getGuide, getGuideUi } from '@/lib/content/guides';
 import { Seo } from '@/components/Seo';
 import packageJson from '../../package.json';
 
@@ -667,6 +668,38 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ── Guias (páginas de conteúdo, mesmo caminho em cada idioma) ── */}
+        <section style={{ padding: '64px 24px' }}>
+          <div style={{ maxWidth: 900, margin: '0 auto' }}>
+            <h2 className="fade-in" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 700, textAlign: 'center', marginBottom: 12 }}>
+              {getGuideUi(locale).guidesTitle}
+            </h2>
+            <p style={{ color: '#94a3b8', textAlign: 'center', maxWidth: 480, margin: '0 auto 40px' }}>
+              {getGuideUi(locale).guidesDesc}
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
+              {GUIDE_SLUGS.map((slug) => (
+                <Link
+                  key={slug}
+                  href={GUIDE_PATHS[slug]}
+                  style={{
+                    background: '#0f172a',
+                    border: '1px solid #1e293b',
+                    borderRadius: 12,
+                    padding: 24,
+                    color: '#f1f5f9',
+                    textDecoration: 'none',
+                    display: 'block',
+                  }}
+                >
+                  <div style={{ fontWeight: 600, marginBottom: 4 }}>{getGuide(slug, locale).navLabel}</div>
+                  <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: 0 }}>{getGuideUi(locale).guidesDescItems[slug]}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ── FAQ (resumo — a lista completa vive em /faq) ── */}
         <section id="faq" style={{ padding: '64px 24px' }}>
           <div style={{ maxWidth: 720, margin: '0 auto' }}>
@@ -748,6 +781,16 @@ export default function HomePage() {
             textAlign: 'center',
           }}
         >
+          <nav
+            aria-label={getGuideUi(locale).guidesTitle}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', justifyContent: 'center', marginBottom: 16 }}
+          >
+            {GUIDE_SLUGS.map((slug) => (
+              <Link key={slug} href={GUIDE_PATHS[slug]} style={{ color: '#94a3b8', fontSize: '0.8rem', textDecoration: 'none' }}>
+                {getGuide(slug, locale).navLabel}
+              </Link>
+            ))}
+          </nav>
           <FooterBadges alwaysVisible />
         </footer>
       </div>
