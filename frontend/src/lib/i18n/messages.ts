@@ -328,7 +328,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'pt-BR': {
     consent: {
       ariaLabel: 'Aviso de privacidade',
-      text: 'Medimos as visitas de forma anônima, para saber o que ajuda. Gravamos como as telas são usadas, com o Microsoft Clarity, para melhorar o sistema. Se você aceitar, usamos cookies para reconhecer o mesmo navegador entre as páginas; se não, cada página é gravada sem cookie.',
+      text: 'Contamos as visitas de forma anônima e gravamos como as telas são usadas (Microsoft Clarity), para melhorar o sistema. Se você aceitar, usamos cookies para reconhecer o mesmo navegador entre as páginas.',
       accept: 'Aceitar',
       reject: 'Somente essenciais'
     },
@@ -742,7 +742,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'en-US': {
     consent: {
       ariaLabel: 'Privacy notice',
-      text: 'We count visits anonymously, to learn what helps. We record how the screens are used, with Microsoft Clarity, to improve the system. If you accept, we use cookies to recognize the same browser across pages; if not, each page is recorded without cookies.',
+      text: 'We count visits anonymously and record how the screens are used (Microsoft Clarity) to improve the system. If you accept, we use cookies to recognize the same browser across pages.',
       accept: 'Accept',
       reject: 'Essential only'
     },
@@ -1156,7 +1156,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'es-ES': {
     consent: {
       ariaLabel: 'Aviso de privacidad',
-      text: 'Medimos las visitas de forma anónima, para saber qué ayuda. Grabamos cómo se usan las pantallas, con Microsoft Clarity, para mejorar el sistema. Si aceptas, usamos cookies para reconocer el mismo navegador entre páginas; si no, cada página se graba sin cookies.',
+      text: 'Contamos las visitas de forma anónima y grabamos cómo se usan las pantallas (Microsoft Clarity) para mejorar el sistema. Si aceptas, usamos cookies para reconocer el mismo navegador entre páginas.',
       accept: 'Aceptar',
       reject: 'Solo esenciales'
     },

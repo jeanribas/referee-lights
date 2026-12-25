@@ -1,5 +1,8 @@
 // Clarity (marcação de sala/tela/alvo, consentimento, regra de carga) e SEO
 // técnico (x-default, títulos, 404, sitemap, versão no JSON-LD).
+import os from 'node:os';
+import path from 'node:path';
+
 import packageJson from '../../package.json';
 import { getMessages } from '../../src/lib/i18n/messages';
 import { createRoom, expect, localePath, test, urls, type RoomResponse } from './helpers';
@@ -160,5 +163,20 @@ test.describe('SEO técnico', () => {
     expect(xml).toContain('hreflang="x-default" href="https://refereelights.app/en-US"');
     expect(xml).toContain('https://refereelights.app/es-ES/faq');
     expect(localePath('en-US', '/faq')).toBe('/en-US/faq');
+  });
+});
+
+test.describe('barra de consentimento em 390 px', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('a barra não cobre a tela toda e cabe na largura', async ({ page }) => {
+    await page.goto('/');
+    const bar = page.getByRole('dialog');
+    await expect(bar).toBeVisible();
+    const box = await bar.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.height).toBeLessThan(844 * 0.4);
+    expect(box!.width).toBeLessThanOrEqual(390);
+    await page.screenshot({ path: path.join(os.homedir(), 'dev/.ws/tmp/referee-lights/clarity-e-seo/run/barra-390.png') });
   });
 });

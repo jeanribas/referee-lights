@@ -2,12 +2,6 @@ import { Head, Html, Main, NextScript } from 'next/document';
 
 import packageJson from '../../package.json';
 
-/**
- * Clarity: carregado aqui, sincronizado, antes de qualquer tela. A regra de
- * carga e de marcação está em public/compat/clarity.js (uma só, para telas React
- * e universais). `data-bundle` diz se é o pacote offline (rede local).
- */
-const IS_OFFLINE_BUNDLE = process.env.NEXT_PUBLIC_OFFLINE_BUNDLE === '1';
 
 /**
  * Igual ao documento padrão do Next, mais uma detecção de recursos que roda
@@ -33,7 +27,6 @@ export default function Document() {
           id="rl-clarity"
           defer
           src={`/compat/clarity.js?v=${packageJson.version}`}
-          data-bundle={IS_OFFLINE_BUNDLE ? '1' : '0'}
         />
       </Head>
       <body>

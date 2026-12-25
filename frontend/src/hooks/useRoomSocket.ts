@@ -4,7 +4,6 @@ import { io, Socket } from 'socket.io-client';
 import { getWsUrl } from '@/lib/config';
 import { reportClientError } from '@/lib/error-report';
 import { AppState, CardValue, ClientRole, LegendConfig, VoteValue } from '@/types/state';
-import { tagClaritySession } from '@/lib/clarity';
 import type { AppLocale } from '@/lib/i18n/config';
 
 type ConnectionStatus = 'disconnected' | 'connecting' | 'connected';
@@ -111,8 +110,6 @@ export function useRoomSocket(role: ClientRole, options: UseRoomSocketOptions = 
           return;
         }
         registeredRef.current = true;
-        // sala, tela e alvo no Clarity: só depois do register aceito
-        if (roomId) tagClaritySession(roomId, role);
         setStatus('connected');
         setError(null);
       });

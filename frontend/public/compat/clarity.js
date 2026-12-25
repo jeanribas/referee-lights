@@ -1,19 +1,16 @@
 /*
- * Microsoft Clarity: regra ÚNICA de carga, marcação e consentimento.
+ * Microsoft Clarity: regra ÚNICA de carga e de consentimento (ES5).
  *
- * Carregado no <head> de toda página (_document.tsx), antes de qualquer tela:
- * as telas React (_app, useRoomSocket) e as universais (rl.js) usam este mesmo
- * arquivo. ES5, escrito à mão: o teste `es-check`/check-compat reprova sintaxe nova.
+ * Carregado no <head> de toda página (_document.tsx), antes de qualquer tela.
+ * Marcação de sala e tela não mora aqui: fica em lib/session-tags.ts (telas
+ * React) e em rl.js (telas universais), que chamam window.clarity direto.
  *
- * Regra de carga (só aqui):
- *  - grava no host de produção (refereelights.app) ou no pacote offline
- *    (data-bundle="1" no <script id="rl-clarity">, roda em IP de rede local);
- *  - em localhost, *.vercel.app e testes automatizados nada é carregado.
+ * Regra de carga: só no host de produção (refereelights.app). Em localhost,
+ * *.vercel.app, IP de rede local (inclusive o pacote offline) e testes nada é
+ * carregado e nenhum stub é criado; por isso as tags viram no-op.
  *
- * Marcação (sala, papel, alvo) e consentimento valem sempre que existe
- * window.clarity: em produção, no pacote, ou num falso injetado pelos testes.
  * Consentimento v2 vem da escolha do banner, em localStorage.aa_consent.
- * Sem escolha gravada, não manda nada. Gravação continua nos três casos.
+ * Sem escolha gravada, não manda nada. A gravação continua nos três casos.
  */
 (function (window, document) {
   'use strict';
@@ -24,13 +21,9 @@
   var C = {};
   window.RLClarity = C;
 
-  /** A regra: pacote (rede local) ou host de produção. */
-  C.allowed = function (hostname, bundle) {
-    return !!bundle || String(hostname || '').toLowerCase() === PROD_HOST;
-  };
-
-  C.target = function (bundle) {
-    return bundle ? 'bundle' : 'web';
+  /** A regra: só o host de produção. */
+  C.allowed = function (hostname) {
+    return String(hostname || '').toLowerCase() === PROD_HOST;
   };
 
   function installStub() {
@@ -49,19 +42,6 @@
     s.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
     (document.head || document.getElementsByTagName('head')[0] || document.body).appendChild(s);
   }
-
-  /** Sala, papel e alvo da gravação. Sem window.clarity, não faz nada. */
-  C.tag = function (roomId, role) {
-    try {
-      var c = window.clarity;
-      if (typeof c !== 'function') return;
-      c('set', 'room', String(roomId));
-      c('set', 'role', String(role));
-      c('set', 'target', C.target(C.bundle));
-    } catch (e) {
-      /* tags nunca quebram a tela */
-    }
-  };
 
   /** Consentimento v2: aceite só libera analytics; recusa nega os dois. */
   C.consent = function (choice) {
@@ -90,18 +70,16 @@
     C.consent(C.readStored());
   };
 
-  /** Chamado uma vez por página: carrega (se a regra manda), marca o alvo e aplica a escolha. */
-  C.start = function (bundle) {
-    C.bundle = !!bundle;
-    if (C.allowed(window.location.hostname, C.bundle)) loadScript();
+  /** Uma vez por página: carrega (se a regra manda), marca o alvo web e aplica a escolha. */
+  C.start = function () {
+    if (C.allowed(window.location.hostname)) loadScript();
     try {
-      if (typeof window.clarity === 'function') window.clarity('set', 'target', C.target(C.bundle));
+      if (typeof window.clarity === 'function') window.clarity('set', 'target', 'web');
     } catch (e) {
       /* marcação nunca quebra a tela */
     }
     C.applyStored();
   };
 
-  var self = document.getElementById('rl-clarity');
-  C.start(!!self && self.getAttribute('data-bundle') === '1');
+  C.start();
 })(window, document);

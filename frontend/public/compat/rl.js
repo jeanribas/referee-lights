@@ -614,28 +614,45 @@
     return room;
   };
 
-  /* ---------------- marcação do Clarity (sala, tela, alvo) ---------------- */
+  /* ---------------- script de sessão (só onde o app normal também tem) ---------------- */
 
-  /**
-   * Depois do client:register aceito. A regra de carga e de marcação está em
-   * public/compat/clarity.js (RLClarity), a mesma usada pelas telas React.
-   */
+  var SESSION_SNIPPET = '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","w1gy8xnf5m");';
+
+  /** Mesmas tags do lib/session-tags.ts (linha do pacote): sala, tela, alvo. */
   RL.tagSession = function (roomId, role) {
-    if (window.RLClarity) window.RLClarity.tag(roomId, role);
+    if (!RL.data.sessionTags) return;
+    try {
+      var c = window.clarity;
+      if (typeof c !== 'function') return;
+      c('set', 'room', roomId);
+      c('set', 'role', role);
+      c('set', 'target', RL.data.bundle ? 'bundle' : 'web');
+    } catch (e) {
+      /* tags nunca quebram a tela */
+    }
   };
+
+  function appendSessionScript() {
+    if (byId('microsoft-clarity')) return;
+    var s = document.createElement('script');
+    s.id = 'microsoft-clarity';
+    s.text = SESSION_SNIPPET;
+    document.body.appendChild(s);
+  }
 
   /**
    * Pacote: como o useBundleInlineCss do _app — copia cada CSS do mesmo host
    * para um <style> logo depois do <link> (o link fica: nenhuma mudança
-   * visual).
+   * visual) e só então carrega o script de sessão.
    */
-  RL.bundleInlineCss = function () {
+  RL.bundleSessionScript = function () {
     var links = document.getElementsByTagName('link');
     var pending = 0;
     var finished = false;
     function done() {
       if (finished || pending > 0) return;
       finished = true;
+      appendSessionScript();
     }
     for (var i = 0; i < links.length; i++) {
       (function (link) {

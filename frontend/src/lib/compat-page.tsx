@@ -29,6 +29,8 @@ export function compatData(locale: string, extra: Record<string, unknown>) {
     wsUrl: process.env.NEXT_PUBLIC_WS_URL ?? '',
     defaultBase: 'port3333',
     trackPages: true,
+    // tags de sala, tela e alvo no Clarity (rl.js), só quando o script aceitar
+    sessionTags: true,
     offline: IS_OFFLINE_BUNDLE,
     lost,
     errors: messages.common.errors,
