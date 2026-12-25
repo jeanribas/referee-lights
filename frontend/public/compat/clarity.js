@@ -1,7 +1,7 @@
 /*
  * Microsoft Clarity: regra ÚNICA de carga e de consentimento (ES5).
  *
- * Embutido no <head> de toda página (_document.tsx lê este arquivo no servidor),
+ * Embutido no <head> de toda página (o build copia este arquivo para o _document.tsx),
  * antes de qualquer tela.
  * Marcação de sala e tela não mora aqui: fica em lib/session-tags.ts (telas
  * React) e em rl.js (telas universais), que chamam window.clarity direto.

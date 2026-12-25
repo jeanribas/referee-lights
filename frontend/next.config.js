@@ -10,11 +10,6 @@ const nextConfig = {
   // ERR_MODULE_NOT_FOUND no bundle Windows portátil (v1.3/v1.3.1) — o SSR
   // caía com 500. Com tudo embutido não há resolução em runtime para falhar.
   bundlePagesRouterDependencies: true,
-  // O _document lê este arquivo no servidor: nas rotas renderizadas por pedido
-  // ele precisa ir junto na função.
-  outputFileTracingIncludes: {
-    '/*': ['./public/compat/clarity.js']
-  },
   i18n: {
     locales: ['pt-BR', 'en-US', 'es-ES'],
     defaultLocale: 'pt-BR'

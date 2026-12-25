@@ -1,15 +1,9 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { Head, Html, Main, NextScript } from 'next/document';
 
-/**
- * Regra de carga da medição (public/compat/clarity.js, fonte única), lida no
- * servidor e embutida no <head>: sem pedido de rede, ela nunca segura uma tela
- * ao vivo. O _document só existe no servidor. Na Vercel o arquivo entra na
- * função pelo outputFileTracingIncludes do next.config.js.
- */
-const CLARITY_SOURCE = readFileSync(path.join(process.cwd(), 'public', 'compat', 'clarity.js'), 'utf8');
+// Regra de carga da medição (public/compat/clarity.js, fonte única), gerada no
+// build e embutida no <head>: sem pedido de rede, nunca segura uma tela ao
+// vivo, e sem leitura de disco na função que renderiza a página.
+import { MEDICAO_INLINE } from '@/lib/generated/medicao-inline';
 
 /**
  * Igual ao documento padrão do Next, mais uma detecção de recursos que roda
@@ -31,7 +25,7 @@ export default function Document() {
         <script dangerouslySetInnerHTML={{ __html: FEATURE_DETECT }} />
         {/* Antes do rl.js e do React. Não é next/script: nas telas universais
             (runtimeJS: false) o Next não emite os scripts dele. */}
-        <script id="rl-clarity" dangerouslySetInnerHTML={{ __html: CLARITY_SOURCE }} />
+        <script id="rl-clarity" dangerouslySetInnerHTML={{ __html: MEDICAO_INLINE }} />
       </Head>
       <body>
         <Main />
