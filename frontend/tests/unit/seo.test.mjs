@@ -56,11 +56,11 @@ test('sitemap em disco é a geração a partir da lista', () => {
 
 test('toda página tem lastmod em data ISO', () => {
   for (const page of config.pages) {
-    assert.match(lastmod[page.path] ?? '', /^\d{4}-\d{2}-\d{2}$/, page.path);
+    assert.match(lastmod[page.path]?.date ?? '', /^\d{4}-\d{2}-\d{2}$/, page.path);
   }
 });
 
-test('lastmod não ficou velho em relação ao git', () => {
-  const r = spawnSync(process.execPath, [path.join(root, 'scripts/seo-lastmod.mjs'), '--check'], { cwd: root, encoding: 'utf8' });
+test('lastmod bate com o que cada página mostra (sem depender de git)', () => {
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/seo-lastmod.mjs'), '--check'], { cwd: root, encoding: 'utf8', env: { ...process.env, PATH: '' } });
   assert.equal(r.status, 0, `${r.stdout}${r.stderr}`);
 });

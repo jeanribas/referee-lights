@@ -7,32 +7,84 @@
     "en-US",
     "es-ES"
   ],
-  "sharedSources": [
-    "src/lib/i18n/messages.ts"
-  ],
   "pages": [
     {
       "path": "/",
       "source": "src/pages/index.tsx",
-      "marketing": true
+      "marketing": true,
+      "texts": [
+        {
+          "file": "src/lib/i18n/messages.ts",
+          "select": "MESSAGES.*.home"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*.guidesTitle"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*.guidesDesc"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*.guidesDescItems"
+        }
+      ]
     },
     {
       "path": "/faq",
       "source": "src/pages/faq.tsx",
-      "marketing": true
+      "marketing": true,
+      "texts": [
+        {
+          "file": "src/lib/i18n/messages.ts",
+          "select": "MESSAGES.*.faq"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*.faqGuidesLabel"
+        }
+      ]
     },
     {
       "path": "/windows",
       "source": "src/pages/windows.tsx",
-      "marketing": true
+      "marketing": true,
+      "texts": [
+        {
+          "file": "src/lib/i18n/messages.ts",
+          "select": "MESSAGES.*.windows"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*.windowsOfflineLinkLabel"
+        }
+      ]
     },
     {
       "path": "/powerlifting-light-system",
       "source": "src/pages/powerlifting-light-system.tsx",
       "marketing": true,
       "extraSources": [
-        "src/lib/content/guides.ts",
         "src/components/GuidePage.tsx"
+      ],
+      "texts": [
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "EN.powerlifting-light-system"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "PT.powerlifting-light-system"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "ES.powerlifting-light-system"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*"
+        }
       ]
     },
     {
@@ -40,8 +92,25 @@
       "source": "src/pages/obs-overlay.tsx",
       "marketing": true,
       "extraSources": [
-        "src/lib/content/guides.ts",
         "src/components/GuidePage.tsx"
+      ],
+      "texts": [
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "EN.obs-overlay"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "PT.obs-overlay"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "ES.obs-overlay"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*"
+        }
       ]
     },
     {
@@ -49,8 +118,25 @@
       "source": "src/pages/small-meets.tsx",
       "marketing": true,
       "extraSources": [
-        "src/lib/content/guides.ts",
         "src/components/GuidePage.tsx"
+      ],
+      "texts": [
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "EN.small-meets"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "PT.small-meets"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "ES.small-meets"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*"
+        }
       ]
     }
   ]

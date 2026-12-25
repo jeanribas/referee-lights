@@ -1,8 +1,26 @@
 {
-  "/": "2026-12-25",
-  "/faq": "2026-12-25",
-  "/windows": "2026-12-25",
-  "/powerlifting-light-system": "2026-12-25",
-  "/obs-overlay": "2026-12-25",
-  "/small-meets": "2026-12-25"
+  "/": {
+    "hash": "4b8866da62604368",
+    "date": "2026-12-25"
+  },
+  "/faq": {
+    "hash": "3f64e7281fce9a86",
+    "date": "2026-12-25"
+  },
+  "/windows": {
+    "hash": "2bca50e66dc3d596",
+    "date": "2026-12-25"
+  },
+  "/powerlifting-light-system": {
+    "hash": "7dbcb8e8651dad2d",
+    "date": "2026-12-25"
+  },
+  "/obs-overlay": {
+    "hash": "ae210081bafbf204",
+    "date": "2026-12-25"
+  },
+  "/small-meets": {
+    "hash": "5245d04327aff4bb",
+    "date": "2026-12-25"
+  }
 }

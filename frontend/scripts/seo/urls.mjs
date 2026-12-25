@@ -30,7 +30,7 @@ const xmlEscape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').
 export function buildSitemapXml(config, lastmod) {
   const blocks = [];
   for (const page of config.pages) {
-    const date = lastmod[page.path];
+    const date = lastmod[page.path]?.date;
     if (!DATE_RE.test(date ?? '')) {
       throw new Error(`lastmod inválido para ${page.path}: rode node scripts/seo-lastmod.mjs`);
     }
