@@ -377,7 +377,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Criar sessão agora',
       heroCtaSecondary: 'Como funciona?',
       whatIsTitle: 'O que é o Referee Lights?',
-      whatIsDesc: 'O Referee Lights é uma plataforma web que substitui os tradicionais painéis físicos de luzes de arbitragem. Cada árbitro usa seu próprio celular para votar (GOOD LIFT ou NO LIFT), e as decisões aparecem instantaneamente no display principal — ideal para competições presenciais ou transmitidas ao vivo.',
+      whatIsDesc: 'O Referee Lights é uma plataforma web que substitui os tradicionais painéis físicos de luzes de arbitragem. Cada árbitro usa seu próprio celular para votar (GOOD LIFT para a luz branca; cartão 1, 2 ou 3 para a vermelha), e as decisões aparecem instantaneamente no display principal — ideal para competições presenciais ou transmitidas ao vivo.',
       stepsTitle: 'Como usar em 5 passos',
       stepsSubtitle: 'Do zero até sua competição funcionando. Sem instalar nada no celular dos árbitros.',
       steps: [
@@ -418,7 +418,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: 'O que é o Referee Lights?',
-          a: 'O Referee Lights é um sistema gratuito de luzes de arbitragem para competições de Powerlifting que segue as regras da IPF. Três árbitros votam pelo próprio celular (GOOD LIFT ou NO LIFT) e as luzes aparecem em tempo real no telão da competição — sem painéis físicos e sem instalar aplicativo.',
+          a: 'O Referee Lights é um sistema gratuito de luzes de arbitragem para competições de Powerlifting que segue as regras da IPF. Três árbitros votam pelo próprio celular, com GOOD LIFT (luz branca) ou o cartão 1, 2 ou 3 (luz vermelha), e as luzes aparecem em tempo real no telão da competição — sem painéis físicos e sem instalar aplicativo.',
         },
         {
           q: 'É realmente gratuito? Existe versão paga ou limite de uso?',
@@ -438,7 +438,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Como funciona o sistema de luzes branca e vermelha?',
-          a: 'Seguindo as regras da IPF, cada um dos três árbitros vota GOOD LIFT (luz branca) ou NO LIFT (luz vermelha), e as três luzes só são reveladas no display quando todos votaram. O sistema também inclui os cartões da IPF (vermelho, azul e amarelo), que mostram o motivo da luz vermelha, e o cronômetro oficial de 1 minuto.',
+          a: 'Seguindo as regras da IPF, cada um dos três árbitros toca em GOOD LIFT para a luz branca, ou no cartão 1, 2 ou 3 para a luz vermelha, e as três luzes só são reveladas no display quando todos votaram. O cartão (vermelho, azul ou amarelo) mostra o motivo, e o sistema tem o cronômetro oficial de 1 minuto.',
         },
         {
           q: 'Serve para outras federações além da IPF?',
@@ -454,7 +454,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Como uso as luzes na transmissão ao vivo (OBS)?',
-          a: 'A tela de Legenda/Chroma Key exibe as luzes e o cronômetro sobre um fundo de cor sólida, pronta para ser capturada no OBS Studio ou em qualquer software de streaming. Adicione a página como fonte de navegador (ou capture a janela) e aplique o filtro de chroma key para sobrepor as decisões na sua live.',
+          a: 'A tela de Legenda/Chroma Key mostra as três luzes e a contagem do intervalo, com fundo transparente por padrão; o minuto da tentativa aparece no display. Adicione o endereço dela como Fonte de Navegador no OBS Studio ou em outro software de streaming. Se precisar de um fundo para recortar, escolha verde na legenda e aplique o filtro de chroma key.',
         },
         {
           q: 'Como reporto um bug ou peço uma funcionalidade?',
@@ -791,7 +791,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Create session now',
       heroCtaSecondary: 'How does it work?',
       whatIsTitle: 'What is Referee Lights?',
-      whatIsDesc: 'Referee Lights is a web platform that replaces traditional physical referee light panels. Each referee uses their own phone to vote (GOOD LIFT or NO LIFT), and decisions appear instantly on the main display \u2014 perfect for in-person or live-streamed competitions.',
+      whatIsDesc: 'Referee Lights is a web platform that replaces traditional physical referee light panels. Each referee uses their own phone to vote (GOOD LIFT for a white light; card 1, 2 or 3 for a red one), and decisions appear instantly on the main display \u2014 perfect for in-person or live-streamed competitions.',
       stepsTitle: 'How to use in 5 steps',
       stepsSubtitle: 'From zero to a running competition. No app install needed on referee phones.',
       steps: [
@@ -832,7 +832,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: 'What is Referee Lights?',
-          a: 'Referee Lights is a free referee light system for Powerlifting competitions that follows IPF rules. Three referees vote from their own phones (GOOD LIFT or NO LIFT) and the lights appear in real time on the venue display — no physical light panels and no app install required.',
+          a: 'Referee Lights is a free referee light system for Powerlifting competitions that follows IPF rules. Three referees vote from their own phones, with GOOD LIFT (white light) or card 1, 2 or 3 (red light), and the lights appear in real time on the venue display — no physical light panels and no app install required.',
         },
         {
           q: 'Is it really free? Is there a paid version or usage limit?',
@@ -852,7 +852,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How does the white and red light system work?',
-          a: 'Following IPF rules, each of the three referees votes GOOD LIFT (white light) or NO LIFT (red light), and the three lights are only revealed on the display once everyone has voted. The system also includes the IPF cards (red, blue and yellow), which show the reason for a red light, and the official 1-minute attempt clock.',
+          a: 'Following IPF rules, each of the three referees taps GOOD LIFT for a white light, or card 1, 2 or 3 for a red light, and the three lights are only revealed on the display once everyone has voted. The card (red, blue or yellow) shows the reason, and the system has the official 1-minute attempt clock.',
         },
         {
           q: 'Can I use it with federations other than the IPF?',
@@ -868,7 +868,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How do I show the lights on a live stream (OBS)?',
-          a: 'The Legend/Chroma Key screen shows the lights and the clock over a solid-color background, ready to be captured in OBS Studio or any streaming software. Add the page as a browser source (or capture the window) and apply a chroma key filter to overlay the decisions on your stream.',
+          a: 'The Legend/Chroma Key screen shows the three lights and the interval countdown on a transparent background by default; the 60-second attempt clock appears on the display. Add its address as a Browser Source in OBS Studio or other streaming software. If you need a background to key out, pick green on the legend and apply a chroma key filter.',
         },
         {
           q: 'How do I report a bug or request a feature?',
@@ -1205,7 +1205,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Crear sesión ahora',
       heroCtaSecondary: '\u00bfC\u00f3mo funciona?',
       whatIsTitle: '\u00bfQu\u00e9 es Referee Lights?',
-      whatIsDesc: 'Referee Lights es una plataforma web que reemplaza los paneles f\u00edsicos tradicionales de luces de arbitraje. Cada juez usa su propio celular para votar (GOOD LIFT o NO LIFT), y las decisiones aparecen instant\u00e1neamente en la pantalla principal \u2014 ideal para competencias presenciales o transmitidas en vivo.',
+      whatIsDesc: 'Referee Lights es una plataforma web que reemplaza los paneles f\u00edsicos tradicionales de luces de arbitraje. Cada juez usa su propio celular para votar (GOOD LIFT para la luz blanca; tarjeta 1, 2 o 3 para la roja), y las decisiones aparecen instant\u00e1neamente en la pantalla principal \u2014 ideal para competencias presenciales o transmitidas en vivo.',
       stepsTitle: 'C\u00f3mo usar en 5 pasos',
       stepsSubtitle: 'Desde cero hasta tu competencia funcionando. Sin instalar nada en el celular de los jueces.',
       steps: [
@@ -1246,7 +1246,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: '\u00bfQu\u00e9 es Referee Lights?',
-          a: 'Referee Lights es un sistema gratuito de luces de arbitraje para competencias de Powerlifting que sigue las reglas de la IPF. Tres jueces votan desde su propio celular (GOOD LIFT o NO LIFT) y las luces aparecen en tiempo real en la pantalla del evento \u2014 sin paneles f\u00edsicos y sin instalar aplicaciones.',
+          a: 'Referee Lights es un sistema gratuito de luces de arbitraje para competencias de Powerlifting que sigue las reglas de la IPF. Tres jueces votan desde su propio celular, con GOOD LIFT (luz blanca) o la tarjeta 1, 2 o 3 (luz roja), y las luces aparecen en tiempo real en la pantalla del evento \u2014 sin paneles f\u00edsicos y sin instalar aplicaciones.',
         },
         {
           q: '\u00bfEs realmente gratis? \u00bfHay versi\u00f3n de pago o l\u00edmite de uso?',
@@ -1266,7 +1266,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfC\u00f3mo funciona el sistema de luces blanca y roja?',
-          a: 'Siguiendo las reglas de la IPF, cada uno de los tres jueces vota GOOD LIFT (luz blanca) o NO LIFT (luz roja), y las tres luces solo se revelan en el display cuando todos han votado. El sistema tambi\u00e9n incluye las tarjetas de la IPF (roja, azul y amarilla), que muestran el motivo de la luz roja, y el cron\u00f3metro oficial de 1 minuto.',
+          a: 'Siguiendo las reglas de la IPF, cada uno de los tres jueces toca GOOD LIFT para la luz blanca, o la tarjeta 1, 2 o 3 para la luz roja, y las tres luces solo se revelan en el display cuando todos han votado. La tarjeta (roja, azul o amarilla) muestra el motivo, y el sistema tiene el cron\u00f3metro oficial de 1 minuto.',
         },
         {
           q: '\u00bfSirve para otras federaciones adem\u00e1s de la IPF?',
@@ -1282,7 +1282,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfC\u00f3mo muestro las luces en una transmisi\u00f3n en vivo (OBS)?',
-          a: 'La pantalla de Leyenda/Chroma Key muestra las luces y el cron\u00f3metro sobre un fondo de color s\u00f3lido, lista para capturarse en OBS Studio o cualquier software de streaming. Agrega la p\u00e1gina como fuente de navegador (o captura la ventana) y aplica el filtro de chroma key para superponer las decisiones en tu transmisi\u00f3n.',
+          a: 'La pantalla de Leyenda/Chroma Key muestra las tres luces y la cuenta del intervalo, con fondo transparente por defecto; el minuto del intento aparece en la pantalla de exhibición. Agrega su dirección como Fuente de navegador en OBS Studio u otro software de streaming. Si necesitas un fondo para recortar, elige verde en la leyenda y aplica el filtro de chroma key.',
         },
         {
           q: '\u00bfC\u00f3mo reporto un error o pido una funcionalidad?',

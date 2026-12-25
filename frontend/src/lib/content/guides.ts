@@ -80,7 +80,7 @@ const EN: Record<GuideSlug, Guide> = {
         paragraphs: [
           'Each referee taps GOOD LIFT for a white light, or card 1, 2 or 3 for a red light. There is no separate NO LIFT button: the card gives the red light and its reason. A referee can change the vote until the lights are shown.',
           'The three lights appear together once all three referees have voted. Until then, each vote shows as a pending ring on the admin panel, and its color stays hidden.',
-          'Two matching votes decide the result in the app: two white lights are a good lift; two red lights are no lift. The optional F1 and F10 key relay uses this same rule.',
+          'Two matching votes decide the result in the app: two white lights are a good lift; two red lights are no lift. The optional automatic key presses (F1 and F10) use this same rule.',
           'A referee can mark up to three numbered cards. The app shows them as colored squares: 1 is red, 2 is blue and 3 is yellow. Cards are recorded only on red lights and shown after the reveal.',
           'The decision clears by itself 10 seconds after it appears, and the next attempt starts with the timer back at 60 seconds.',
         ],
