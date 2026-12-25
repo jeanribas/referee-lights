@@ -188,7 +188,8 @@ test.describe('medição não segura as telas ao vivo', () => {
       const start = Date.now();
       await page.goto(url, { waitUntil: 'domcontentloaded' });
       // o display não tem selo de conexão: o sinal de pronto é o estado da sala na tela
-      const ready = screen === 'display' ? page.getByText('2:05').first() : connectedBadge(page);
+      // (o `set` já começa a contar: aceita os primeiros segundos)
+      const ready = screen === 'display' ? page.getByText(/^2:0\d$/).first() : connectedBadge(page);
       await expect(ready, screen).toBeVisible({ timeout: 6000 });
       expect(Date.now() - start, `tempo até ficar pronto: ${screen}`).toBeLessThan(5000);
       await expect.poll(async () => hasSet(await calls(page), 'role', role), { message: `papel ${role}` }).toBe(true);

@@ -94,7 +94,7 @@ const EN: Record<GuideSlug, Guide> = {
         table: {
           head: ['Item', 'What it is for'],
           rows: [
-            ['A computer with a browser', 'Runs the admin panel, where the session and the timer are run and the lights are followed. Any computer with Chrome, Edge or Firefox works.'],
+            ['A computer with a browser', 'Runs the admin panel, where you manage the session and the timer and follow the lights. Any computer with Chrome, Edge or Firefox works.'],
             ['A TV or projector', 'Shows the display page full screen, so the audience and the lifter can see the decision.'],
             ['Three phones', 'One per referee. Each one opens its console from a QR code. Nothing to install.'],
             ['A connection', 'Internet for the online version. A local Wi-Fi network is enough for the Windows package, which runs without internet.'],
@@ -192,7 +192,7 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'legend',
         title: 'What the legend screen shows',
         paragraphs: [
-          'The legend screen shows the three referee lights and the interval countdown. The 60-second attempt clock appears on the display, not on the legend. It is a second view of the same room, so every vote and every countdown change reaches it in real time.',
+          'The legend screen shows the three referee lights and the interval countdown. The 60-second attempt clock appears on the display, not on the legend. The legend is a second view of the same room, so every vote and every countdown change reaches it in real time.',
           'Settings are saved per room. When you click Save on the legend, the look applies to every legend in that room, so a reload or a second source shows the same result.',
           'Before going live, click Hide frames and Hide dashed line, then click Save. The page also has a footer with “Open Source” and “assist.com.br”, so frame the bottom of the source as well as the top bar. Then only the lights and the interval countdown remain. Check that the room code in the address matches your display: a legend from another room shows another meet.',
         ],
@@ -494,7 +494,7 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'legenda',
         title: 'O que a legenda mostra',
         paragraphs: [
-          'A tela de legenda mostra as três luzes dos árbitros e a contagem do intervalo. O minuto da tentativa aparece no display, não na legenda. É uma segunda visão da mesma sala: cada voto e cada mudança no intervalo chegam a ela em tempo real.',
+          'A tela de legenda mostra as três luzes dos árbitros e a contagem do intervalo. O minuto da tentativa aparece no display, não na legenda. A legenda é uma segunda visão da mesma sala: cada voto e cada mudança no intervalo chegam a ela em tempo real.',
           'As configurações ficam salvas por sala. Ao clicar em Salvar na legenda, o visual vale para todas as legendas daquela sala, então um recarregamento ou uma segunda fonte mostram o mesmo resultado.',
           'Antes de entrar no ar, clique em “Ocultar Molduras” e “Ocultar Linha” e depois em Salvar. A página também tem um rodapé com “Open Source” e “assist.com.br”, então enquadre a parte de baixo da fonte, além da barra de cima. Assim só ficam as luzes e a contagem do intervalo. Confira se o código da sala no endereço é o mesmo da sua tela de exibição: uma legenda de outra sala mostra outra competição.',
         ],
@@ -796,7 +796,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'leyenda',
         title: 'Qué muestra la leyenda',
         paragraphs: [
-          'La pantalla de leyenda muestra las tres luces de los jueces y la cuenta del intervalo. El minuto del intento aparece en la pantalla de exhibición, no en la leyenda. Es una segunda vista de la misma sala: cada voto y cada cambio del intervalo llegan en tiempo real.',
+          'La pantalla de leyenda muestra las tres luces de los jueces y la cuenta del intervalo. El minuto del intento aparece en la pantalla de exhibición, no en la leyenda. La leyenda es una segunda vista de la misma sala: cada voto y cada cambio del intervalo llegan en tiempo real.',
           'La configuración queda guardada por sala. Al hacer clic en Guardar en la leyenda, el aspecto vale para todas las leyendas de esa sala, así que una recarga o una segunda fuente muestran el mismo resultado.',
           'Antes de salir al aire, haz clic en “Ocultar marcos” y “Ocultar línea” y después en Guardar. La página también tiene un pie con “Open Source” y “assist.com.br”, así que encuadra la parte de abajo de la fuente, además de la barra de arriba. Así solo quedan las luces y la cuenta del intervalo. Revisa que el código de sala de la dirección coincida con tu pantalla de exhibición: una leyenda de otra sala muestra otra competencia.',
         ],
@@ -875,8 +875,8 @@ const ES: Record<GuideSlug, Guide> = {
     navLabel: 'Competencias pequeñas',
     metaTitle: 'Competencias pequeñas: lo mínimo necesario',
     metaDescription:
-      '¿Competencia pequeña, con poca gente y poco presupuesto? El equipo mínimo, los roles y un plan B con luces de jueces para cuando falle internet.',
-    h1: 'Luces de jueces para una competencia pequeña',
+      '¿Competencia pequeña, con poca gente y poco presupuesto? El equipo mínimo, los roles y un plan B con luces de arbitraje para cuando falle internet.',
+    h1: 'Luces de arbitraje para una competencia pequeña',
     subtitle:
       'Para quien organiza con pocas personas y poco presupuesto: lo que realmente hace falta, quién hace qué y un plan que funciona aunque no haya internet.',
     sections: [
@@ -1013,7 +1013,7 @@ const UI: Record<AppLocale, GuideUi> = {
     home: 'Inicio',
     backHome: 'Volver al inicio',
     guidesTitle: 'Guías para organizadores',
-    guidesDesc: 'Pasos para armar las luces de jueces, la transmisión en OBS y competencias pequeñas.',
+    guidesDesc: 'Pasos para armar las luces de arbitraje, la transmisión en OBS y competencias pequeñas.',
     guidesDescItems: {
       'powerlifting-light-system': 'Equipo, roles y revisión antes del primer intento.',
       'obs-overlay': 'Luces y cuenta del intervalo como fuente de navegador en tu directo.',
