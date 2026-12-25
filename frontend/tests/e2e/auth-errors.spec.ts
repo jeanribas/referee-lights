@@ -5,6 +5,8 @@ import { createRoom, expect, msg, test, urls, connectedBadge } from './helpers';
 
 const m = msg('pt-BR');
 const errors = m.common.errors;
+// no console do árbitro, código recusado vira "o link mudou"
+const linkChanged = m.referee.notices.linkChanged;
 
 test.describe('admin', () => {
   test('PIN errado mostra erro e mantém o formulário', async ({ page, allowIssue }) => {
@@ -73,14 +75,14 @@ test.describe('árbitro', () => {
   test('token errado mostra erro e desabilita botões', async ({ page }) => {
     const room = await createRoom();
     await page.goto(`/ref/left?roomId=${room.roomId}&token=errado`);
-    await expect(page.getByText(errors.invalid_token)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(linkChanged)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole('button', { name: 'GOOD LIFT' })).toBeDisabled();
   });
 
   test('token de outro juiz é recusado', async ({ page }) => {
     const room = await createRoom();
     await page.goto(`/ref/right?roomId=${room.roomId}&token=${room.joinQRCodes.left.token}`);
-    await expect(page.getByText(errors.invalid_token)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(linkChanged)).toBeVisible({ timeout: 15_000 });
   });
 
   test('sala inexistente', async ({ page }) => {
@@ -104,6 +106,6 @@ test.describe('árbitro', () => {
 
     // recarregar com o token antigo é recusado
     await ref.reload();
-    await expect(ref.getByText(errors.invalid_token)).toBeVisible({ timeout: 15_000 });
+    await expect(ref.getByText(linkChanged)).toBeVisible({ timeout: 15_000 });
   });
 });

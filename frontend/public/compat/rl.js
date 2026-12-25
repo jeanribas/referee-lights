@@ -567,9 +567,24 @@
       state: null,
       send: function (ev, payload) {
         if (!socket.connected || !registered) return;
-        socket.emit(ev, payload);
+        socket.emit(ev, payload, refused);
       }
     };
+
+    /** Este código/sala não vale mais: encerra sem reconectar. */
+    function drop(error) {
+      registered = false;
+      room.error = error;
+      socket.close();
+      setStatus('disconnected');
+    }
+
+    /** Resposta do servidor a um voto, cartão ou comando. */
+    function refused(res) {
+      if (!res || !res.error || socket.closedByUser) return;
+      if (res.error === 'invalid_token' || res.error === 'room_not_found') drop(res.error);
+      else if (handlers.refused) handlers.refused(res.error);
+    }
 
     function setStatus(s) {
       room.status = s;
@@ -602,6 +617,9 @@
       failed++;
       if (failed === 5) RL.reportError('socket_connect_loop', role + ': ' + message);
       setStatus('disconnected');
+    });
+    socket.on('ref:revoked', function () {
+      drop('invalid_token');
     });
     socket.on('state:update', function (snapshot) {
       room.state = snapshot;
@@ -688,6 +706,7 @@
     var timer = null;
     var shown = false;
     var everConnected = false;
+    var noticeTimer = null;
 
     function render(text, withRetry) {
       var box = byId('rl-lost');
@@ -706,7 +725,18 @@
       box.removeAttribute('data-connection-lost');
     }
 
+    /** Aviso curto no mesmo lugar (comando recusado com a conexão de pé). */
+    RL.notice = function (text) {
+      if (noticeTimer) clearTimeout(noticeTimer);
+      render(text, false);
+      noticeTimer = setTimeout(hide, 5000);
+    };
+
     return function update(status, error) {
+      if (noticeTimer) {
+        clearTimeout(noticeTimer);
+        noticeTimer = null;
+      }
       var t = RL.data.lost || {};
       var errors = RL.data.errors || {};
       if (timer) {

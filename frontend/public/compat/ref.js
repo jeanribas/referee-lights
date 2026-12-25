@@ -8,6 +8,8 @@
  *    vermelho sai junto quando era o último)
  *  - árbitro central: iniciar / pausar / resetar o tempo oficial
  *  - botões desabilitados enquanto não está conectado
+ *  - link trocado ou sala encerrada: console esmaecido, sem reconectar
+ *  - comando recusado pelo servidor: aviso curto
  */
 (function (window, document, RL) {
   'use strict';
@@ -98,6 +100,19 @@
     var mins = Math.floor(seconds / 60);
     var secs = seconds % 60;
     return mins + ':' + (secs < 10 ? '0' : '') + secs;
+  }
+
+  /** Recusa definitiva (link trocado, sala encerrada…): console visivelmente desligado. */
+  function renderOff(off) {
+    if (off) {
+      vote = null;
+      cards = [];
+      running = false;
+      render();
+    }
+    RL.each([find(root, 'votes')[0], startBtn && startBtn.parentNode], function (box) {
+      if (box) RL.swapClasses(box, off ? [] : ['opacity-30'], off ? ['opacity-30'] : []);
+    });
   }
 
   function renderStatus(status) {
@@ -197,7 +212,12 @@
   room = RL.connect(judge, { role: judge, roomId: roomId, token: token }, {
     status: function (status, error) {
       renderStatus(status);
+      renderOff(status === 'disconnected' && !!(data.errors && data.errors[error]));
       RL.lost(status, error);
+    },
+    refused: function (error) {
+      var t = data.refusals || {};
+      RL.notice(error === 'rate_limited' ? t.rateLimited : error === 'not_authorised' ? t.notAuthorised : t.refused);
     },
     state: onState
   });
