@@ -177,6 +177,18 @@ test.describe('páginas de guia', () => {
           const button = (await page.locator('nav a[href$="/admin"]').first().boundingBox())!;
           expect(Math.abs(shell.x - logo.x), `esquerda ${locale} ${slug}`).toBeLessThanOrEqual(1);
           expect(Math.abs(shell.x + shell.width - (button.x + button.width)), `direita ${locale} ${slug}`).toBeLessThanOrEqual(1);
+          // cada seção também, não só a linha do link de voltar
+          const sections = await page.locator('article > section > div').evaluateAll((els) =>
+            els.map((el) => {
+              const { left, right } = el.getBoundingClientRect();
+              return { left, right };
+            }),
+          );
+          expect(sections.length, `seções ${locale} ${slug}`).toBe(getGuide(slug, locale).sections.length);
+          for (const [i, { left, right }] of sections.entries()) {
+            expect(Math.abs(left - shell.x), `esquerda da seção ${i} ${locale} ${slug}`).toBeLessThanOrEqual(1);
+            expect(Math.abs(right - (shell.x + shell.width)), `direita da seção ${i} ${locale} ${slug}`).toBeLessThanOrEqual(1);
+          }
         }
       }
     }

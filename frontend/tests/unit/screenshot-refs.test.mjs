@@ -21,7 +21,7 @@ test('src/ cita só capturas originais do projeto', () => {
   const refs = [];
   for (const file of sourceFiles(path.join(root, 'src'))) {
     const text = readFileSync(file, 'utf8');
-    for (const m of text.matchAll(/\/screenshots\/([A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp))/g)) {
+    for (const m of text.matchAll(/\/screenshots\/([A-Za-z0-9._/-]+\.(?:jpg|jpeg|png|webp))/g)) {
       refs.push({ file: path.relative(root, file), name: m[1] });
     }
   }

@@ -276,122 +276,124 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
           </div>
         </nav>
 
-        {/* Back link */}
-        <div style={{ padding: '12px 24px 0' }}>
-          <div data-guide-shell style={SHELL}>
-            <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.8rem' }}>
-              &larr; {messages.faq.backHome}
-            </Link>
+        <main>
+          {/* Back link */}
+          <div style={{ padding: '12px 24px 0' }}>
+            <div data-guide-shell style={SHELL}>
+              <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.8rem' }}>
+                &larr; {messages.faq.backHome}
+              </Link>
+            </div>
           </div>
-        </div>
 
-        {/* Header */}
-        <section style={{ padding: '40px 24px 32px', textAlign: 'center' }}>
-          <div style={{ maxWidth: 700, margin: '0 auto' }}>
-            <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: 12, textWrap: 'balance' }}>
-              {guide.h1}
-            </h1>
-            <p style={{ color: '#94a3b8', fontSize: '1.05rem', maxWidth: 560, margin: '0 auto', textWrap: 'balance' }}>
-              {guide.subtitle}
-            </p>
-          </div>
-        </section>
-
-        {image ? (
-          <section style={{ padding: '0 24px' }}>
-            <div style={SHELL}>
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                priority
-                unoptimized
-                style={{ width: '100%', height: 'auto', borderRadius: 12, border: '1px solid #1e293b' }}
-              />
+          {/* Header */}
+          <section style={{ padding: '40px 24px 32px', textAlign: 'center' }}>
+            <div style={{ maxWidth: 700, margin: '0 auto' }}>
+              <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: 12, textWrap: 'balance' }}>
+                {guide.h1}
+              </h1>
+              <p style={{ color: '#94a3b8', fontSize: '1.05rem', maxWidth: 560, margin: '0 auto', textWrap: 'balance' }}>
+                {guide.subtitle}
+              </p>
             </div>
           </section>
-        ) : null}
 
-        <article>
-        {guide.sections.map((section, i) => {
-          const headingId = `${section.id}-title`;
-          const paragraphs = section.paragraphs ?? [];
-          const hasStructure = Boolean(section.steps || section.bullets || section.cards);
-          const titleMargin = hasStructure ? (paragraphs.length > 0 ? 12 : 40) : paragraphs.length === 1 ? 16 : 40;
-          return (
-            <section
-              key={section.id}
-              id={section.id}
-              aria-labelledby={headingId}
-              style={{ padding: '48px 24px', background: i % 2 === 1 ? '#0a0f1a' : undefined }}
-            >
+          {image ? (
+            <section style={{ padding: '0 24px' }}>
               <div style={SHELL}>
-                <h2 id={headingId} style={{ ...H2, marginBottom: titleMargin }}>
-                  {section.title}
-                </h2>
-                <SectionBody section={section} />
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  priority
+                  unoptimized
+                  style={{ width: '100%', height: 'auto', borderRadius: 12, border: '1px solid #1e293b' }}
+                />
               </div>
             </section>
-          );
-        })}
-        </article>
+          ) : null}
 
-        <section
-          aria-labelledby="questions-title"
-          style={{ padding: '48px 24px', background: questionsIndex % 2 === 1 ? '#0a0f1a' : undefined }}
-        >
-          <div style={{ maxWidth: 720, margin: '0 auto' }}>
-            <h2 id="questions-title" style={{ ...H2, marginBottom: 40 }}>{ui.questionsTitle}</h2>
-            <FaqList items={guide.questions} />
-          </div>
-        </section>
+          <article>
+            {guide.sections.map((section, i) => {
+              const headingId = `${section.id}-title`;
+              const paragraphs = section.paragraphs ?? [];
+              const hasStructure = Boolean(section.steps || section.bullets || section.cards);
+              const titleMargin = hasStructure ? (paragraphs.length > 0 ? 12 : 40) : paragraphs.length === 1 ? 16 : 40;
+              return (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  aria-labelledby={headingId}
+                  style={{ padding: '48px 24px', background: i % 2 === 1 ? '#0a0f1a' : undefined }}
+                >
+                  <div style={SHELL}>
+                    <h2 id={headingId} style={{ ...H2, marginBottom: titleMargin }}>
+                      {section.title}
+                    </h2>
+                    <SectionBody section={section} />
+                  </div>
+                </section>
+              );
+            })}
+          </article>
 
-        <section style={{ padding: '48px 24px 24px', textAlign: 'center' }}>
-          <Link
-            href="/admin"
-            style={{
-              background: 'linear-gradient(to right, #0ea5e9, #6366f1, #3b82f6)',
-              color: '#fff',
-              padding: '14px 32px',
-              borderRadius: 16,
-              textDecoration: 'none',
-              fontWeight: 600,
-              fontSize: '1rem',
-              display: 'inline-block',
-            }}
+          <section
+            aria-labelledby="questions-title"
+            style={{ padding: '48px 24px', background: questionsIndex % 2 === 1 ? '#0a0f1a' : undefined }}
           >
-            {ui.cta}
-          </Link>
-        </section>
+            <div style={{ maxWidth: 720, margin: '0 auto' }}>
+              <h2 id="questions-title" style={{ ...H2, marginBottom: 40 }}>{ui.questionsTitle}</h2>
+              <FaqList items={guide.questions} />
+            </div>
+          </section>
 
-        <nav aria-label={ui.relatedTitle} style={{ padding: '0 24px 64px' }}>
-          <div
-            style={{
-              ...SHELL,
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              alignItems: 'center',
-              gap: '4px 20px',
-              color: '#94a3b8',
-              fontSize: '0.85rem',
-            }}
-          >
-            <span>{ui.relatedTitle}:</span>
-            {otherGuides.map((s) => (
-              <Link key={s} href={GUIDE_PATHS[s]} style={RELATED_LINK}>
-                {getGuide(s, locale).navLabel}
+          <section style={{ padding: '48px 24px 24px', textAlign: 'center' }}>
+            <Link
+              href="/admin"
+              style={{
+                background: 'linear-gradient(to right, #0ea5e9, #6366f1, #3b82f6)',
+                color: '#fff',
+                padding: '14px 32px',
+                borderRadius: 16,
+                textDecoration: 'none',
+                fontWeight: 600,
+                fontSize: '1rem',
+                display: 'inline-block',
+              }}
+            >
+              {ui.cta}
+            </Link>
+          </section>
+
+          <nav aria-label={ui.relatedTitle} style={{ padding: '0 24px 64px' }}>
+            <div
+              style={{
+                ...SHELL,
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+                alignItems: 'center',
+                gap: '4px 20px',
+                color: '#94a3b8',
+                fontSize: '0.85rem',
+              }}
+            >
+              <span>{ui.relatedTitle}:</span>
+              {otherGuides.map((s) => (
+                <Link key={s} href={GUIDE_PATHS[s]} style={RELATED_LINK}>
+                  {getGuide(s, locale).navLabel}
+                </Link>
+              ))}
+              <Link href="/faq" style={RELATED_LINK}>
+                {messages.faq.title}
               </Link>
-            ))}
-            <Link href="/faq" style={RELATED_LINK}>
-              {messages.faq.title}
-            </Link>
-            <Link href="/windows" style={RELATED_LINK}>
-              {messages.windows.metaTitle}
-            </Link>
-          </div>
-        </nav>
+              <Link href="/windows" style={RELATED_LINK}>
+                {messages.windows.metaTitle}
+              </Link>
+            </div>
+          </nav>
+        </main>
 
         <footer style={{ borderTop: '1px solid #1e293b', padding: 24, textAlign: 'center' }}>
           <FooterBadges alwaysVisible />
