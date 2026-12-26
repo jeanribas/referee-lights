@@ -65,8 +65,8 @@ test.describe('páginas de guia', () => {
       const counts: number[] = [];
       for (const locale of LOCALES) {
         await page.goto(localePath(locale, GUIDE_PATHS[slug]));
-        const sections = page.locator('article > div > section');
-        const headings = page.locator('article > div > section > h2');
+        const sections = page.locator('article > section');
+        const headings = page.locator('article > section > h2');
         const n = await sections.count();
         expect(await headings.count(), `h2 ${locale} ${slug}`).toBe(n);
         expect(n, `seções ${locale} ${slug}`).toBe(getGuide(slug, locale).sections.length);
@@ -159,6 +159,28 @@ test.describe('páginas de guia', () => {
         const shared = grams.filter((g) => reference.has(g)).length;
         const ratio = shared / grams.length;
         expect(ratio, `trechos iguais ${locale} ${slug}: ${shared}/${grams.length}`).toBeLessThanOrEqual(MAX_SHARED_SHINGLE_RATIO);
+      }
+    }
+  });
+  test('sem estouro horizontal de 360 a 1920 px, e o conteúdo alinhado com o cabeçalho em 1440', async ({ page }) => {
+    test.setTimeout(180_000);
+    for (const locale of LOCALES) {
+      for (const slug of GUIDE_SLUGS) {
+        await page.goto(localePath(locale, GUIDE_PATHS[slug]));
+        for (const width of [360, 390, 768, 1024, 1280, 1440, 1920]) {
+          await page.setViewportSize({ width, height: 900 });
+          await expect
+            .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), {
+              message: `estouro ${locale} ${slug} ${width}`,
+            })
+            .toBeLessThanOrEqual(0);
+          if (width !== 1440) continue;
+          const shell = (await page.locator('[data-guide-shell]').boundingBox())!;
+          const logo = (await page.locator('nav a[href]').first().boundingBox())!;
+          const button = (await page.locator('nav a[href$="/admin"]').first().boundingBox())!;
+          expect(Math.abs(shell.x - logo.x), `esquerda ${locale} ${slug}`).toBeLessThanOrEqual(1);
+          expect(Math.abs(shell.x + shell.width - (button.x + button.width)), `direita ${locale} ${slug}`).toBeLessThanOrEqual(1);
+        }
       }
     }
   });

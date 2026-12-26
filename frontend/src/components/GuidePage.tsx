@@ -61,6 +61,12 @@ const linkStyle = {
   fontWeight: 600,
 } as const;
 
+/** Título numa coluna e conteúdo na outra em tela larga; uma coluna abaixo disso. */
+const ROW = 'grid gap-x-10 gap-y-4 border-t border-slate-800 py-8 lg:grid-cols-[240px_minmax(0,1fr)]';
+/** Linha de texto corrido até cerca de 75 caracteres. */
+const TEXT = 'max-w-[36rem]';
+const HEADING = { fontSize: '1.25rem', fontWeight: 700, lineHeight: 1.3, margin: 0 } as const;
+
 export function GuidePage({ slug }: { slug: GuideSlug }) {
   const router = useRouter();
   const locale = (router.locale ?? DEFAULT_LOCALE) as AppLocale;
@@ -71,6 +77,8 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
   const localePrefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
   const homeUrl = `${SITE_URL}${localePrefix || '/'}`;
   const pageUrl = `${SITE_URL}${localePrefix}${canonicalPath}`;
+  // a captura do guia abre a página, ao lado do título
+  const image = guide.sections.find((section) => section.image)?.image;
   const otherGuides = GUIDE_SLUGS.filter((s) => s !== slug);
 
   return (
@@ -182,147 +190,149 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
           </div>
         </nav>
 
-        <div style={{ maxWidth: 800, margin: '0 auto', padding: '12px 24px 0' }}>
-          <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.8rem' }}>
-            &larr; {ui.backHome}
-          </Link>
-        </div>
+        {/* mesmo contêiner do cabeçalho: até 1000 px, com 12 px de margem */}
+        <div className="px-3">
+          <div data-guide-shell className="mx-auto max-w-[1000px]">
+            <div className="pt-3">
+              <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.8rem' }}>
+                &larr; {ui.backHome}
+              </Link>
+            </div>
 
-        <header style={{ padding: '40px 24px 32px', textAlign: 'center' }}>
-          <div style={{ maxWidth: 700, margin: '0 auto' }}>
-            <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: 12, lineHeight: 1.15 }}>
-              {guide.h1}
-            </h1>
-            <p style={{ color: '#94a3b8', fontSize: '1.05rem', maxWidth: 560, margin: '0 auto' }}>{guide.subtitle}</p>
-          </div>
-        </header>
+            <header className="grid gap-8 py-10 lg:grid-cols-2 lg:items-center">
+              <div className="min-w-0">
+                <h1 style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.4rem)', fontWeight: 800, marginBottom: 12, lineHeight: 1.15, textWrap: 'balance' }}>
+                  {guide.h1}
+                </h1>
+                <p className="max-w-[36rem]" style={{ color: '#94a3b8', fontSize: '1.05rem', lineHeight: 1.6 }}>{guide.subtitle}</p>
+              </div>
+              {image ? (
+                <figure className="m-0 min-w-0">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    priority
+                    unoptimized
+                    style={{ width: '100%', height: 'auto', borderRadius: 12, border: '1px solid #1e293b' }}
+                  />
+                  {image.caption ? (
+                    <figcaption style={{ color: '#94a3b8', fontSize: '0.85rem', marginTop: 8 }}>{image.caption}</figcaption>
+                  ) : null}
+                </figure>
+              ) : null}
+            </header>
 
-        <article style={{ padding: '0 24px 48px' }}>
-          <div style={{ maxWidth: 720, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 40 }}>
-            {guide.sections.map((section) => (
-              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
-                <h2
-                  id={`${section.id}-title`}
-                  style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: 14, paddingTop: 8, borderTop: '1px solid #1e293b' }}
-                >
-                  {section.title}
-                </h2>
-                {section.paragraphs?.map((p) => (
-                  <p key={p} style={{ color: '#cbd5e1', fontSize: '1rem', lineHeight: 1.7, margin: '0 0 14px' }}>
-                    {p}
-                  </p>
-                ))}
-                {section.table ? (
-                  <div style={{ overflowX: 'auto', marginBottom: 14 }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.92rem', color: '#cbd5e1' }}>
-                      <thead>
-                        <tr>
-                          {section.table.head.map((h) => (
-                            <th
-                              key={h}
-                              scope="col"
-                              style={{ textAlign: 'left', padding: '10px 12px', borderBottom: '1px solid #334155', color: '#f1f5f9' }}
-                            >
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {section.table.rows.map(([a, b]) => (
-                          <tr key={a}>
-                            <td style={{ padding: '10px 12px', borderBottom: '1px solid #1e293b', fontWeight: 600, verticalAlign: 'top', width: '36%' }}>{a}</td>
-                            <td style={{ padding: '10px 12px', borderBottom: '1px solid #1e293b', verticalAlign: 'top', lineHeight: 1.6 }}>{b}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : null}
-                {section.steps ? (
-                  <ol style={{ listStyle: 'decimal', margin: '0 0 14px', paddingLeft: 22, color: '#cbd5e1', lineHeight: 1.7 }}>
-                    {section.steps.map((s) => (
-                      <li key={s} style={{ marginBottom: 8 }}>{s}</li>
+            <article>
+              {guide.sections.map((section) => (
+                <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className={ROW}>
+                  <h2 id={`${section.id}-title`} style={HEADING}>
+                    {section.title}
+                  </h2>
+                  <div className="min-w-0">
+                    {section.paragraphs?.map((p) => (
+                      <p key={p} className={TEXT} style={{ color: '#cbd5e1', fontSize: '1rem', lineHeight: 1.7, margin: '0 0 14px' }}>
+                        {p}
+                      </p>
                     ))}
-                  </ol>
-                ) : null}
-                {section.bullets ? (
-                  <ul style={{ listStyle: 'disc', margin: '0 0 14px', paddingLeft: 22, color: '#cbd5e1', lineHeight: 1.7 }}>
-                    {section.bullets.map((b) => (
-                      <li key={b} style={{ marginBottom: 8 }}>{b}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                {section.image ? (
-                  <figure style={{ margin: '8px 0 0' }}>
-                    <Image
-                      src={section.image.src}
-                      alt={section.image.alt}
-                      width={section.image.width}
-                      height={section.image.height}
-                      loading="lazy"
-                      unoptimized
-                      style={{ width: '100%', height: 'auto', borderRadius: 12, border: '1px solid #1e293b' }}
-                    />
-                    {section.image.caption ? (
-                      <figcaption style={{ color: '#94a3b8', fontSize: '0.85rem', marginTop: 8 }}>{section.image.caption}</figcaption>
+                    {section.table ? (
+                      <div style={{ overflowX: 'auto' }}>
+                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.92rem', color: '#cbd5e1' }}>
+                          <thead>
+                            <tr>
+                              {section.table.head.map((h) => (
+                                <th
+                                  key={h}
+                                  scope="col"
+                                  style={{ textAlign: 'left', padding: '0 12px 10px 0', borderBottom: '1px solid #334155', color: '#f1f5f9' }}
+                                >
+                                  {h}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {section.table.rows.map(([a, b]) => (
+                              <tr key={a}>
+                                <td style={{ padding: '10px 12px 10px 0', borderBottom: '1px solid #1e293b', fontWeight: 600, verticalAlign: 'top', width: '32%' }}>{a}</td>
+                                <td style={{ padding: '10px 0', borderBottom: '1px solid #1e293b', verticalAlign: 'top', lineHeight: 1.6 }}>{b}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     ) : null}
-                  </figure>
-                ) : null}
-              </section>
-            ))}
-          </div>
-        </article>
+                    {section.steps ? (
+                      <ol className={TEXT} style={{ listStyle: 'decimal', margin: 0, paddingLeft: 22, color: '#cbd5e1', lineHeight: 1.7 }}>
+                        {section.steps.map((s) => (
+                          <li key={s} style={{ marginBottom: 8 }}>{s}</li>
+                        ))}
+                      </ol>
+                    ) : null}
+                    {section.bullets ? (
+                      <ul className={TEXT} style={{ listStyle: 'disc', margin: 0, paddingLeft: 22, color: '#cbd5e1', lineHeight: 1.7 }}>
+                        {section.bullets.map((b) => (
+                          <li key={b} style={{ marginBottom: 8 }}>{b}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                </section>
+              ))}
+            </article>
 
-        <section style={{ padding: '0 24px 48px' }}>
-          <div style={{ maxWidth: 720, margin: '0 auto' }}>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: 16 }}>{ui.questionsTitle}</h2>
-            <FaqList items={guide.questions} />
-          </div>
-        </section>
+            <section className={ROW}>
+              <h2 style={HEADING}>{ui.questionsTitle}</h2>
+              <div className="min-w-0">
+                <FaqList items={guide.questions} />
+              </div>
+            </section>
 
-        <section style={{ padding: '0 24px 48px', textAlign: 'center' }}>
-          <Link
-            href="/admin"
-            style={{
-              background: 'linear-gradient(to right, #0ea5e9, #6366f1, #3b82f6)',
-              color: '#fff',
-              padding: '14px 32px',
-              borderRadius: 16,
-              textDecoration: 'none',
-              fontWeight: 600,
-              fontSize: '1rem',
-              display: 'inline-block',
-            }}
-          >
-            {ui.cta}
-          </Link>
-        </section>
+            <div className={ROW}>
+              <div className="lg:col-start-2">
+                <Link
+                  href="/admin"
+                  style={{
+                    background: 'linear-gradient(to right, #0ea5e9, #6366f1, #3b82f6)',
+                    color: '#fff',
+                    padding: '14px 32px',
+                    borderRadius: 16,
+                    textDecoration: 'none',
+                    fontWeight: 600,
+                    fontSize: '1rem',
+                    display: 'inline-block',
+                  }}
+                >
+                  {ui.cta}
+                </Link>
+              </div>
+            </div>
 
-        <nav aria-label={ui.relatedTitle} style={{ padding: '0 24px 56px' }}>
-          <div style={{ maxWidth: 720, margin: '0 auto', borderTop: '1px solid #1e293b', paddingTop: 24 }}>
-            <h2 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 14, color: '#94a3b8' }}>{ui.relatedTitle}</h2>
-            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '12px 24px' }}>
-              {otherGuides.map((s) => (
-                <li key={s}>
-                  <Link href={GUIDE_PATHS[s]} style={linkStyle}>
-                    {getGuide(s, locale).navLabel}
+            <nav aria-label={ui.relatedTitle} className={`${ROW} pb-14`}>
+              <h2 style={{ ...HEADING, fontSize: '1rem', color: '#94a3b8' }}>{ui.relatedTitle}</h2>
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '12px 24px' }}>
+                {otherGuides.map((s) => (
+                  <li key={s}>
+                    <Link href={GUIDE_PATHS[s]} style={linkStyle}>
+                      {getGuide(s, locale).navLabel}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/faq" style={linkStyle}>
+                    {messages.faq.title}
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link href="/faq" style={linkStyle}>
-                  {messages.faq.title}
-                </Link>
-              </li>
-              <li>
-                <Link href="/windows" style={linkStyle}>
-                  {messages.windows.metaTitle}
-                </Link>
-              </li>
-            </ul>
+                <li>
+                  <Link href="/windows" style={linkStyle}>
+                    {messages.windows.metaTitle}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
           </div>
-        </nav>
+        </div>
 
         <footer style={{ borderTop: '1px solid #1e293b', padding: 24, textAlign: 'center' }}>
           <FooterBadges alwaysVisible />
