@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const source = readFileSync(path.join(root, 'src/lib/i18n/messages.ts'), 'utf8');
-const FORBIDDEN = /clarity|microsoft|\bIP\b|grava|grab|record|medi[çc]|medimos|measur|rastre|tracking/i;
+const FORBIDDEN = /clarity|microsoft|google|hotjar|gtm|\bIP\b|grava|grab|record|medi[çc]|medimos|medir|measur|rastre|tracking|an[oôó]nim|anonym|audi[eê]nc/i;
 
 // Um bloco `consent: { ... }` por idioma, na ordem pt-BR, en-US, es-ES.
 const blocks = [...source.matchAll(/^ {4}consent: \{\n([\s\S]*?)^ {4}\},?$/gm)].map((m) => m[1]);
