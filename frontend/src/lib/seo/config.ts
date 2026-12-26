@@ -2,7 +2,7 @@ import SEO_PAGES from './pages.json';
 
 const DEFAULT_TITLE = 'Referee Lights · Real-Time Referee Light System for IPF Powerlifting';
 const DEFAULT_DESCRIPTION =
-  'Free, open-source referee light system for IPF Powerlifting competitions. Real-time sync, penalty cards, timer, chroma key overlay, QR code access, PWA. Works on any device.';
+  'Free, open-source referee light system for IPF Powerlifting competitions. Real-time sync, penalty cards, timer, transparent broadcast legend, QR code access, PWA. Works on any device.';
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'https://refereelights.app';

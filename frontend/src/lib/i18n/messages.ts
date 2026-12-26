@@ -708,7 +708,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         steps: [
           'Ajuste aqui a aparência (cor de fundo, molduras, linha, dígitos) e clique em Salvar — vale para todas as legendas desta sala.',
           'No OBS, adicione uma Fonte de Navegador com o endereço desta janela (copie da barra de endereço do navegador).',
-          'Na cena, recorte a barra de cima (Alt + arrastar a borda da fonte).',
+          'Na cena, recorte a barra de cima e o rodapé (Alt + arrastar as bordas da fonte).',
           'Para ajustar dentro do OBS: clique com o botão direito na fonte → Interagir, mude o que quiser e clique em Salvar.'
         ]
       },
@@ -1131,7 +1131,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         steps: [
           'Adjust the look here (background color, frames, line, digits) and click Save — it applies to every legend in this room.',
           "In OBS, add a Browser Source with this window's address (copy it from the browser's address bar).",
-          'In the scene, crop out the top bar (Alt + drag the source edge).',
+          'In the scene, crop out the top bar and the footer (Alt + drag the source edges).',
           'To adjust inside OBS: right-click the source → Interact, change what you need and click Save.'
         ]
       },
@@ -1242,7 +1242,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u{1F4F1}', title: 'Distribuye los c\u00f3digos QR', desc: 'Cada juez escanea el c\u00f3digo QR correspondiente (izquierdo, central, derecho) con la c\u00e1mara de su celular. La consola del juez se abre directo en el navegador \u2014 sin descargar aplicaci\u00f3n.' },
         { icon: '\u{1F4FA}', title: 'Abre el Display', desc: 'En el panel admin, haz clic en "Abrir Display" y coloca esa pantalla en el proyector o televisor. Las luces de los jueces aparecen aqu\u00ed en tiempo real.' },
         { icon: '\u2705', title: 'Comienza la competencia', desc: 'Los jueces votan desde su celular. Las luces (blanca = v\u00e1lido, roja = inv\u00e1lido) aparecen en el display cuando todos votan. Usa el timer y los intervalos desde el panel admin.' },
-        { icon: '\u{1F3A5}', title: 'Transmisi\u00f3n en vivo (opcional)', desc: 'Abre la pantalla de leyenda para transmisión y cap\u00farala en OBS Studio para superponer las luces en tu transmisi\u00f3n.' },
+        { icon: '\u{1F3A5}', title: 'Transmisi\u00f3n en vivo (opcional)', desc: 'Abre la pantalla de leyenda para transmisión y capt\u00farala en OBS Studio para superponer las luces en tu transmisi\u00f3n.' },
       ],
       screensTitle: 'Pantallas de la plataforma',
       screensSubtitle: 'Cada pantalla tiene una funci\u00f3n espec\u00edfica. Haz clic para saber m\u00e1s.',
@@ -1554,7 +1554,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         steps: [
           'Ajusta aquí la apariencia (color de fondo, marcos, línea, dígitos) y haz clic en Guardar — vale para todas las leyendas de esta sala.',
           'En OBS, agrega una Fuente de Navegador con la dirección de esta ventana (cópiala de la barra de direcciones del navegador).',
-          'En la escena, recorta la barra superior (Alt + arrastrar el borde de la fuente).',
+          'En la escena, recorta la barra superior y el pie (Alt + arrastrar los bordes de la fuente).',
           'Para ajustar dentro de OBS: clic derecho en la fuente → Interactuar, cambia lo que quieras y haz clic en Guardar.'
         ]
       },

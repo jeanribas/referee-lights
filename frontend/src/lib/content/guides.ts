@@ -202,7 +202,7 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'obs',
         title: 'Add it to OBS, step by step',
         steps: [
-          'In the admin panel, click Open Legend. Copy the address from the browser’s address bar: it carries the room code and the PIN.',
+          'In the admin panel, click Open Legend. Copy the address from the browser’s address bar: it carries the room code and the PIN. The address carries the room PIN: do not show it on the stream.',
           'In OBS, add a Browser Source to the scene and paste that address.',
           'Trim the edges: hold Alt and drag the top and bottom of the source, to leave out the control bar and the “Open Source” footer.',
           'Place the source over the video. The background is transparent, so there is nothing else to cut out.',
@@ -281,10 +281,10 @@ const EN: Record<GuideSlug, Guide> = {
       },
       {
         id: 'intervals',
-        title: 'Between blocks: the interval',
+        title: 'Between flights: the interval',
         paragraphs: [
-          'On the panel, fill in hours, minutes and seconds in the Interval block and click Set. The lights stay on the display until you click Start.',
-          'During the interval there are two countdowns: one to the next round and one to the close of attempt changes, which ends three minutes earlier. When the interval reaches zero, the display goes back to the lights by itself.',
+          'On the panel, fill in hours, minutes and seconds in the Interval block and click Set. The lights stay on the display until you click Start and then Confirm start.',
+          'During the interval there are two countdowns: one to “Flight begins” and one to the close of attempt changes, which, in intervals longer than three minutes, ends three minutes earlier. When the interval reaches zero, the display goes back to the lights by itself.',
         ],
       },
       {
@@ -325,7 +325,7 @@ const EN: Record<GuideSlug, Guide> = {
     questions: [
       {
         q: 'The lights did not come on. What should we look at first?',
-        a: 'They need all three votes. Check on the panel which position has not voted yet and look at that referee’s phone.',
+        a: 'They need all three votes. Check on the panel which position has not voted yet and look at that referee’s phone. If a referee’s phone has dropped, that position’s mark disappears from the panel, but a vote already cast still counts.',
       },
       {
         q: 'Can a referee change a vote?',
@@ -477,7 +477,7 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'obs',
         title: 'Coloque no OBS, passo a passo',
         steps: [
-          'No painel, clique em “Legenda”. Copie o endereço da barra do navegador: ele leva o código da sala e o PIN.',
+          'No painel, clique em “Legenda”. Copie o endereço da barra do navegador, que leva o código da sala. O endereço leva o PIN da sala: não o mostre na transmissão.',
           'No OBS, adicione uma Fonte de Navegador à cena e cole esse endereço.',
           'Apare as bordas: segure Alt e arraste o topo e a base da fonte, para deixar de fora a barra de controles e o rodapé “Open Source”.',
           'Posicione a fonte sobre o vídeo. O fundo é transparente, então não há mais nada para recortar.',
@@ -558,8 +558,8 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'intervalos',
         title: 'Entre um bloco e outro: o intervalo',
         paragraphs: [
-          'No painel, preencha horas, minutos e segundos no bloco Intervalo e clique em Definir. As luzes continuam na exibição até você clicar em Iniciar.',
-          'Durante o intervalo aparecem duas contagens: a do próximo round e a da troca das pedidas, que termina três minutos antes. Quando o intervalo chega a zero, a exibição volta sozinha para as luzes.',
+          'No painel, preencha horas, minutos e segundos no bloco Intervalo e clique em Definir. As luzes continuam na exibição até você clicar em Iniciar e em Confirmar início.',
+          'Durante o intervalo aparecem duas contagens: a do “Próximo Round” e a da troca das pedidas, que, em intervalos com mais de três minutos, termina três minutos antes. Quando o intervalo chega a zero, a exibição volta sozinha para as luzes.',
         ],
       },
       {
@@ -600,7 +600,7 @@ const PT: Record<GuideSlug, Guide> = {
     questions: [
       {
         q: 'As luzes não apareceram. O que olhar primeiro?',
-        a: 'Elas dependem dos três votos. Veja no painel qual posição ainda não votou e confira o celular daquele árbitro.',
+        a: 'Elas dependem dos três votos. Veja no painel qual posição ainda não votou e confira o celular daquele árbitro. Se o celular do árbitro caiu, a marca dele some do painel, mas o voto já dado continua valendo.',
       },
       {
         q: 'Um árbitro pode mudar o voto?',
@@ -619,19 +619,19 @@ const ES: Record<GuideSlug, Guide> = {
     navLabel: 'Sistema de luces',
     metaTitle: 'Sistema de luces para powerlifting: guía',
     metaDescription:
-      'Cómo armar un sistema de luces de arbitraje con celulares para tres jueces y una TV o proyector: equipo, roles y revisión antes del primer intento.',
+      'Cómo armar un sistema de luces de arbitraje con celulares para tres árbitros y una TV o proyector: equipo, roles y revisión antes del primer intento.',
     h1: 'Cómo armar un sistema de luces para powerlifting',
     subtitle:
-      'Un plan para tres jueces, una pantalla de exhibición y una app web gratuita: qué llevar, quién hace qué y la revisión antes del primer intento.',
+      'Un plan para tres árbitros, una pantalla de exhibición y una app web gratuita: qué llevar, quién hace qué y la revisión antes del primer intento.',
     sections: [
       {
         id: 'como-funcionan-las-luces',
         title: 'Cómo funcionan las luces',
         paragraphs: [
-          'Cada juez toca GOOD LIFT para la luz blanca, o la tarjeta 1, 2 o 3 para la luz roja. No hay un botón NO LIFT: la tarjeta ya da la luz roja e indica el motivo. Mientras las luces no se hayan mostrado, el juez puede cambiar su voto.',
+          'Cada árbitro toca GOOD LIFT para la luz blanca, o la tarjeta 1, 2 o 3 para la luz roja. No hay un botón NO LIFT: la tarjeta ya da la luz roja e indica el motivo. Mientras las luces no se hayan mostrado, el árbitro puede cambiar su voto.',
           'Las tres luces aparecen juntas cuando los tres han votado. Hasta entonces, cada voto aparece como un anillo pendiente en el panel de administración, y el color queda oculto.',
           'Dos votos iguales deciden en la app: dos luces blancas dan el levantamiento por válido, y dos rojas lo dan por no válido.',
-          'El juez puede marcar hasta tres tarjetas numeradas. La app las muestra como cuadrados de color: 1 es rojo, 2 es azul y 3 es amarillo. Las tarjetas solo se registran en las luces rojas y aparecen después de la revelación.',
+          'El árbitro puede marcar hasta tres tarjetas numeradas. La app las muestra como cuadrados de color: 1 es rojo, 2 es azul y 3 es amarillo. Las tarjetas solo se registran en las luces rojas y aparecen después de la revelación.',
           'La decisión desaparece sola 10 segundos después de aparecer, y el siguiente intento empieza con el cronómetro de nuevo en 60 segundos.',
         ],
       },
@@ -646,7 +646,7 @@ const ES: Record<GuideSlug, Guide> = {
           rows: [
             ['Una computadora con navegador', 'Ejecuta el panel de administración, desde donde se controlan la sesión y el cronómetro y se siguen las luces. Sirve cualquier equipo con Chrome, Edge o Firefox.'],
             ['Una TV o un proyector', 'Muestra la pantalla de exhibición a pantalla completa, para que el público y el atleta vean la decisión.'],
-            ['Tres celulares', 'Uno por juez. Cada uno abre su consola con el código QR. No hay nada que instalar.'],
+            ['Tres celulares', 'Uno por árbitro. Cada uno abre su consola con el código QR. No hay nada que instalar.'],
             ['Una conexión', 'Internet para la versión en línea. Para el paquete de Windows basta una red Wi-Fi local, que funciona sin internet.'],
           ],
         },
@@ -659,7 +659,7 @@ const ES: Record<GuideSlug, Guide> = {
         ],
         bullets: [
           'Operador: crea la sesión, sigue las luces en el panel de administración y controla el cronómetro y los intervalos.',
-          'Tres jueces: votan desde su propio celular, en las consolas izquierda, centro y derecha. El juez central también inicia, pausa y reinicia el tiempo.',
+          'Tres árbitros: votan desde su propio celular, en las consolas izquierda, centro y derecha. El árbitro central también inicia, pausa y reinicia el tiempo.',
           'Cronometrador (opcional): puede usar la página de cronómetro independiente, en /timer, para que el operador no tenga que mirar el reloj.',
           'Responsable de la pantalla: se asegura de que la TV siga en la pantalla de exhibición, a pantalla completa.',
           'Transmisión (opcional): quien arma la leyenda en OBS. Mira la guía de OBS.',
@@ -671,8 +671,8 @@ const ES: Record<GuideSlug, Guide> = {
         steps: [
           'Abre el panel y crea la sesión. Te dará un código de sala y un PIN de administrador. Anota los dos.',
           'En el panel, haz clic en “Abrir display” y ponlo a pantalla completa en la TV. Si la TV está en otra computadora, copia allí esa dirección.',
-          'Muestra a cada juez su código QR. Lo escanea con la cámara del celular y la consola se abre en el navegador.',
-          'Haz un intento de prueba con los tres jueces.',
+          'Muestra a cada árbitro su código QR. Lo escanea con la cámara del celular y la consola se abre en el navegador.',
+          'Haz un intento de prueba con los tres árbitros.',
           'Ajusta el cronómetro en el panel. Emite pitidos en los últimos 10 segundos del intento, y la cuenta del intervalo también.',
           'Haz clic una vez en la pantalla de exhibición antes de la competencia. Los navegadores solo reproducen sonido después de un clic o de una tecla.',
         ],
@@ -702,7 +702,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'ubicacion',
         title: 'Ubicación de las pantallas',
         paragraphs: [
-          'Pon a los tres jueces donde cada uno vea bien al atleta. La pantalla de exhibición debe mirar hacia el público y hacia la mesa de arbitraje.',
+          'Pon a los tres árbitros donde cada uno vea bien al atleta. La pantalla de exhibición debe mirar hacia el público y hacia la mesa de arbitraje.',
           'Mantén los celulares cargados, con un cargador de repuesto, en una posición que permita pulsar el botón de voto sin apartar la vista del atleta.',
         ],
       },
@@ -721,13 +721,13 @@ const ES: Record<GuideSlug, Guide> = {
       },
       {
         q: '¿Y si la computadora se reinicia en medio de la competencia?',
-        a: 'Vuelve a abrir el panel y entra en la sesión existente con el código de sala y el PIN. Luego reabre la pantalla de exhibición y, si alguna página de juez se cerró, envía de nuevo el código QR a ese juez.',
+        a: 'Vuelve a abrir el panel y entra en la sesión existente con el código de sala y el PIN. Luego reabre la pantalla de exhibición y, si alguna página de árbitro se cerró, envía de nuevo el código QR a ese árbitro.',
       },
     ],
   },
   'obs-overlay': {
     navLabel: 'Overlay en OBS',
-    metaTitle: 'Overlay OBS powerlifting: luces y intervalo',
+    metaTitle: 'Overlay OBS powerlifting: luces e intervalo',
     metaDescription: 'Lleva las luces y la cuenta del intervalo al directo: la leyenda como Fuente de navegador en OBS, con fondo transparente, paso a paso.',
     h1: 'Overlay de powerlifting en OBS: luces y cuenta del intervalo en tu directo',
     subtitle: 'La leyenda es la pantalla hecha para la transmisión. Agrégala a OBS una vez y prueba con un voto real antes de salir al aire.',
@@ -736,7 +736,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'leyenda',
         title: 'Qué muestra la leyenda',
         paragraphs: [
-          'La leyenda muestra las tres luces de los jueces, con las tarjetas, y la cuenta del intervalo, sobre fondo transparente.',
+          'La leyenda muestra las tres luces de los árbitros, con las tarjetas, y la cuenta del intervalo, sobre fondo transparente.',
           'La pantalla de exhibición es para el público del lugar y muestra además el reloj de 60 segundos del intento. La leyenda no muestra ese reloj: sirve solo para la transmisión.',
           'En un navegador común, la página aparece con fondo azul oscuro, para que veas los controles. Dentro de OBS ese fondo desaparece solo. Solo no borres el CSS personalizado que OBS ya trae en la Fuente de navegador.',
         ],
@@ -752,7 +752,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'obs',
         title: 'Agrégala a OBS, paso a paso',
         steps: [
-          'En el panel, haz clic en “Abrir leyenda”. Copia la dirección de la barra del navegador: lleva el código de sala y el PIN.',
+          'En el panel, haz clic en “Abrir leyenda”. Copia la dirección de la barra del navegador: lleva el código de sala y el PIN. La dirección lleva el PIN de la sala: no la muestres en la transmisión.',
           'En OBS, agrega una Fuente de navegador a la escena y pega esa dirección.',
           'Recorta los bordes: mantén Alt y arrastra la parte de arriba y la de abajo de la fuente, para dejar fuera la barra de controles y el pie “Open Source”.',
           'Coloca la fuente sobre el video. El fondo es transparente, así que no hay nada más que recortar.',
@@ -772,7 +772,7 @@ const ES: Record<GuideSlug, Guide> = {
         title: 'Prueba antes de salir al aire',
         steps: [
           'En la computadora que usarás ese día, inicia una grabación local en OBS.',
-          'Pide el voto de los jueces y revisa que las luces aparezcan en la grabación.',
+          'Pide el voto de los árbitros y revisa que las luces aparezcan en la grabación.',
           'Compara el momento en que se encienden en la exhibición con el momento en la grabación: esa es la demora de tu montaje.',
         ],
       },
@@ -797,7 +797,7 @@ const ES: Record<GuideSlug, Guide> = {
     metaTitle: 'Cualquier competencia, intento a intento',
     metaDescription: 'Referee Lights sirve para cualquier competencia de powerlifting: mira la app en cada intento, en los intervalos, en la transmisión y sin internet.',
     h1: 'Luces de arbitraje para cualquier competencia',
-    subtitle: 'Referee Lights sirve para cualquier competencia de powerlifting. Esto es lo que hace con la prueba en marcha, del primer atleta al último.',
+    subtitle: 'Referee Lights sirve para cualquier competencia de powerlifting. Esto es lo que hace con la competencia en marcha, del primer atleta al último.',
     sections: [
       {
         id: 'quien-opera',
@@ -805,10 +805,10 @@ const ES: Record<GuideSlug, Guide> = {
         table: {
           head: ['Puesto', 'Qué hace'],
           rows: [
-            ['Panel', 'Gobierna el tiempo oficial y el intervalo, sigue los votos que llegan y muestra los códigos QR cuando alguien necesita reabrir su pantalla.'],
+            ['Panel', 'Controla el tiempo oficial y el intervalo, sigue los votos que llegan y muestra los códigos QR cuando alguien necesita reabrir su pantalla.'],
             ['Exhibición', 'La pantalla de cara al público. Muestra el tiempo, las luces y, cuando se inicia el intervalo, su cuenta.'],
-            ['Juez central', 'Vota desde su celular y además inicia, pausa y reinicia el tiempo oficial.'],
-            ['Jueces laterales', 'Votan desde sus celulares, uno a la izquierda y otro a la derecha.'],
+            ['Árbitro central', 'Vota desde su celular y además inicia, pausa y reinicia el tiempo oficial.'],
+            ['Árbitros laterales', 'Votan desde sus celulares, uno a la izquierda y otro a la derecha.'],
             ['Transmisión', 'Se ocupa de la leyenda en OBS, agregada como Fuente de navegador: fondo transparente por defecto, con las luces y la cuenta del intervalo.'],
           ],
         },
@@ -817,8 +817,8 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'cada-intento',
         title: 'Qué pasa en cada intento',
         steps: [
-          'El reloj de 60 segundos se inicia desde el panel o lo inicia el juez central. La exhibición pita durante los 10 segundos finales.',
-          'Cada juez toca la luz blanca (GOOD LIFT) o una tarjeta (1 roja, 2 azul, 3 amarilla), que equivale a luz roja. El panel muestra quién ya votó sin revelar el color.',
+          'El reloj de 60 segundos se inicia desde el panel o lo inicia el árbitro central. La exhibición pita durante los 10 segundos finales.',
+          'Cada árbitro toca la luz blanca (GOOD LIFT) o una tarjeta (1 roja, 2 azul, 3 amarilla), que equivale a luz roja. El panel muestra quién ya votó sin revelar el color.',
           'Con el tercer voto se encienden las tres luces a la vez, junto con las tarjetas marcadas.',
           'Pasados 10 segundos la decisión se apaga y el reloj vuelve a 1:00, detenido, a la espera del siguiente llamado.',
         ],
@@ -833,8 +833,8 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'intervalos',
         title: 'Entre un bloque y otro: el intervalo',
         paragraphs: [
-          'En el panel, completa horas, minutos y segundos en el bloque Intervalo y haz clic en Fijar. Las luces siguen en la exhibición hasta que hagas clic en Iniciar.',
-          'Durante el intervalo hay dos cuentas: la del próximo round y la del cierre de cambios de intento, que termina tres minutos antes. Cuando el intervalo llega a cero, la exhibición vuelve sola a las luces.',
+          'En el panel, completa horas, minutos y segundos en el bloque Intervalo y haz clic en Fijar. Las luces siguen en la exhibición hasta que hagas clic en Iniciar y luego en Confirmar inicio.',
+          'Durante el intervalo hay dos cuentas: la de “Inicio del flight” y la del cierre de cambios de intento, que, en intervalos de más de tres minutos, termina tres minutos antes. Cuando el intervalo llega a cero, la exhibición vuelve sola a las luces.',
         ],
       },
       {
@@ -844,16 +844,16 @@ const ES: Record<GuideSlug, Guide> = {
           'Las tres consolas muestran Conectado.',
           'El reloj marca 1:00 y el intervalo previsto, si lo hay, está fijado pero sin iniciar.',
           'Alguien hizo clic una vez en la pantalla de exhibición, para que el navegador permita el sonido.',
-          'Quien está en el panel sabe que Generar nuevos enlaces desconecta a los jueces: no se toca en plena competencia sin motivo.',
+          'Quien está en el panel sabe que Generar nuevos enlaces desconecta a los árbitros: no se toca en plena competencia sin motivo.',
         ],
       },
       {
         id: 'celular-falla',
-        title: 'Si se cae el celular de un juez',
+        title: 'Si se cae el celular de un árbitro',
         paragraphs: [
           'La consola avisa que está sin conexión, bloquea los botones e intenta volver sola. Un voto que ya había llegado sigue valiendo.',
-          'Si el equipo no vuelve, toma otro y escanea el mismo código QR de esa posición, en Mostrar códigos QR del panel. El enlace no cambia y los otros dos jueces siguen conectados.',
-          'Si la consola dice que el toque no se registró o quedó sin respuesta, el juez mira si el botón está marcado antes de tocar otra vez.',
+          'Si el equipo no vuelve, toma otro y escanea el mismo código QR de esa posición, en Mostrar códigos QR del panel. El enlace no cambia y los otros dos árbitros siguen conectados.',
+          'Si la consola dice que el toque no se registró o quedó sin respuesta, el árbitro mira si el botón está marcado antes de tocar otra vez.',
         ],
       },
       {
@@ -861,24 +861,24 @@ const ES: Record<GuideSlug, Guide> = {
         title: 'Si se cae internet',
         paragraphs: [
           'Las pantallas avisan que perdieron el servidor y se reconectan cuando vuelve la red. La sala sigue guardada allí, y un reloj que estaba corriendo continúa contando.',
-          'Para no depender de internet, lleva la competencia con el paquete de Windows, en la red Wi-Fi del lugar. Es un servidor propio: crea la sesión en él antes de empezar y reparte los códigos QR de esa sesión.',
+          'Para no depender de internet, usa en la competencia el paquete de Windows, en la red Wi-Fi del lugar. Es un servidor propio: crea la sesión en él antes de empezar y reparte los códigos QR de esa sesión.',
         ],
       },
       {
         id: 'online-o-windows',
         title: 'En línea o en Windows',
         paragraphs: [
-          'En la versión en línea, cada pantalla se abre en el navegador, sin nada que instalar. La versión para Windows, RefereeLights.exe, ejecuta el sistema completo desde una computadora en la red local, sin internet. Panel, exhibición, jueces y transmisión pasan a usar su dirección.',
+          'En la versión en línea, cada pantalla se abre en el navegador, sin nada que instalar. La versión para Windows, RefereeLights.exe, ejecuta el sistema completo desde una computadora en la red local, sin internet. Panel, exhibición, árbitros y transmisión pasan a usar su dirección.',
         ],
       },
     ],
     questions: [
       {
         q: 'Las luces no aparecieron. ¿Qué mirar primero?',
-        a: 'Necesitan los tres votos. Mira en el panel qué posición no ha votado todavía y revisa el celular de ese juez.',
+        a: 'Necesitan los tres votos. Mira en el panel qué posición no ha votado todavía y revisa el celular de ese árbitro. Si se cayó el celular del árbitro, su marca desaparece del panel, pero el voto que ya dio sigue valiendo.',
       },
       {
-        q: '¿Un juez puede cambiar su voto?',
+        q: '¿Un árbitro puede cambiar su voto?',
         a: 'Mientras no se muestren las tres luces, sí. Después el color queda fijo; quien dio rojo aún puede ajustar la tarjeta mientras la decisión está en pantalla.',
       },
       {

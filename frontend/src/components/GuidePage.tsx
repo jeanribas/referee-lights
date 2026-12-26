@@ -192,7 +192,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
 
         {/* mesmo contêiner do cabeçalho: até 1000 px, com 12 px de margem */}
         <div className="px-3">
-          <div data-guide-shell className="mx-auto max-w-[1000px]">
+          <main data-guide-shell className="mx-auto max-w-[1000px]">
             <div className="pt-3">
               <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.8rem' }}>
                 &larr; {ui.backHome}
@@ -255,7 +255,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
                           <tbody>
                             {section.table.rows.map(([a, b]) => (
                               <tr key={a}>
-                                <td style={{ padding: '10px 12px 10px 0', borderBottom: '1px solid #1e293b', fontWeight: 600, verticalAlign: 'top', width: '32%' }}>{a}</td>
+                                <th scope="row" style={{ textAlign: 'left', padding: '10px 12px 10px 0', borderBottom: '1px solid #1e293b', fontWeight: 600, verticalAlign: 'top', width: '32%' }}>{a}</th>
                                 <td style={{ padding: '10px 0', borderBottom: '1px solid #1e293b', verticalAlign: 'top', lineHeight: 1.6 }}>{b}</td>
                               </tr>
                             ))}
@@ -331,7 +331,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
                 </li>
               </ul>
             </nav>
-          </div>
+          </main>
         </div>
 
         <footer style={{ borderTop: '1px solid #1e293b', padding: 24, textAlign: 'center' }}>
