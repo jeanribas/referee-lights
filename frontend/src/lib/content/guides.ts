@@ -202,7 +202,7 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'obs',
         title: 'Add it to OBS, step by step',
         steps: [
-          'In the admin panel, click Open Legend. Copy the address from the browser’s address bar: it carries the room code and the PIN. The address carries the room PIN: do not show it on the stream.',
+          'In the admin panel, click Open Legend. Copy the address from the browser’s address bar. It contains the room code and the PIN, so do not show it on the stream.',
           'In OBS, add a Browser Source to the scene and paste that address.',
           'Trim the edges: hold Alt and drag the top and bottom of the source, to leave out the control bar and the “Open Source” footer.',
           'Place the source over the video. The background is transparent, so there is nothing else to cut out.',
@@ -477,7 +477,7 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'obs',
         title: 'Coloque no OBS, passo a passo',
         steps: [
-          'No painel, clique em “Legenda”. Copie o endereço da barra do navegador, que leva o código da sala. O endereço leva o PIN da sala: não o mostre na transmissão.',
+          'No painel, clique em “Legenda”. Copie o endereço da barra do navegador. Ele contém o código da sala e o PIN, então não o mostre na transmissão.',
           'No OBS, adicione uma Fonte de Navegador à cena e cole esse endereço.',
           'Apare as bordas: segure Alt e arraste o topo e a base da fonte, para deixar de fora a barra de controles e o rodapé “Open Source”.',
           'Posicione a fonte sobre o vídeo. O fundo é transparente, então não há mais nada para recortar.',
@@ -752,7 +752,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'obs',
         title: 'Agrégala a OBS, paso a paso',
         steps: [
-          'En el panel, haz clic en “Abrir leyenda”. Copia la dirección de la barra del navegador: lleva el código de sala y el PIN. La dirección lleva el PIN de la sala: no la muestres en la transmisión.',
+          'En el panel, haz clic en “Abrir leyenda”. Copia la dirección de la barra del navegador. Contiene el código de sala y el PIN, así que no la muestres en la transmisión.',
           'En OBS, agrega una Fuente de navegador a la escena y pega esa dirección.',
           'Recorta los bordes: mantén Alt y arrastra la parte de arriba y la de abajo de la fuente, para dejar fuera la barra de controles y el pie “Open Source”.',
           'Coloca la fuente sobre el video. El fondo es transparente, así que no hay nada más que recortar.',
