@@ -65,59 +65,60 @@ export function CookieConsent() {
     setVisible(false);
   };
 
+  const focusRing =
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ab8ff]';
+
   return (
-    <div
-      role="dialog"
-      aria-label={messages.ariaLabel}
-      style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        zIndex: 9999,
-        background: '#111318',
-        color: '#f7f8fa',
-        font: '14px/1.5 system-ui, sans-serif',
-        padding: '14px 16px',
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 10,
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderTop: '1px solid rgba(255,255,255,.12)'
-      }}
-    >
-      <span>{messages.text}</span>
-      <button
-        type="button"
-        onClick={() => decide('granted')}
-        style={{
-          background: '#3987e5',
-          color: '#fff',
-          border: 0,
-          borderRadius: 8,
-          padding: '8px 16px',
-          font: 'inherit',
-          cursor: 'pointer'
-        }}
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[9999] px-3 pb-3 sm:px-6 sm:pb-6">
+      <div
+        role="dialog"
+        aria-label={messages.ariaLabel}
+        className="pointer-events-auto mx-auto flex max-w-4xl flex-col gap-4 rounded-2xl border border-white/10 bg-[#111318] p-4 text-[#f7f8fa] shadow-2xl shadow-black/40 sm:flex-row sm:items-center sm:gap-5 sm:p-5"
       >
-        {messages.accept}
-      </button>
-      <button
-        type="button"
-        onClick={() => decide('denied')}
-        style={{
-          background: 'transparent',
-          color: '#a8b0bd',
-          border: '1px solid rgba(255,255,255,.25)',
-          borderRadius: 8,
-          padding: '8px 16px',
-          font: 'inherit',
-          cursor: 'pointer'
-        }}
-      >
-        {messages.reject}
-      </button>
+        <div className="flex min-w-0 flex-1 items-start gap-4">
+          <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-[#8ab8ff] sm:flex">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+              <path d="M8.5 8.5v.01" />
+              <path d="M16 15.5v.01" />
+              <path d="M12 12v.01" />
+              <path d="M11 17v.01" />
+              <path d="M7 14v.01" />
+            </svg>
+          </div>
+          <div className="min-w-0">
+            <p className="text-base font-semibold leading-snug text-white">{messages.title}</p>
+            <p className="mt-1 text-sm leading-relaxed text-[#c3c9d4]">{messages.text}</p>
+          </div>
+        </div>
+        <div className="flex w-full shrink-0 gap-2 sm:w-auto">
+          <button
+            type="button"
+            onClick={() => decide('denied')}
+            className={`min-h-[44px] flex-1 rounded-lg border border-white/35 px-4 text-sm font-semibold text-[#f7f8fa] hover:bg-white/10 sm:flex-none ${focusRing}`}
+          >
+            {messages.reject}
+          </button>
+          <button
+            type="button"
+            onClick={() => decide('granted')}
+            className={`min-h-[44px] flex-1 rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-[#1857d8] sm:flex-none ${focusRing}`}
+          >
+            {messages.accept}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

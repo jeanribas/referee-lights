@@ -316,6 +316,7 @@ type WindowsMessages = {
  */
 type ConsentMessages = {
   ariaLabel: string;
+  title: string;
   text: string;
   accept: string;
   reject: string;
@@ -337,9 +338,10 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'pt-BR': {
     consent: {
       ariaLabel: 'Aviso de privacidade',
-      text: 'Contamos as visitas de forma anônima e gravamos como as telas são usadas (Microsoft Clarity), para melhorar o sistema. O Clarity usa cookies para reconhecer o navegador entre as páginas; você pode recusar os cookies.',
+      title: 'Usamos cookies',
+      text: 'Utilizamos cookies e ferramentas de análise para melhorar sua experiência. Você pode aceitar ou recusar o uso de cookies não essenciais.',
       accept: 'Aceitar',
-      reject: 'Continuar sem cookies'
+      reject: 'Recusar'
     },
     common: {
       labels: {
@@ -759,9 +761,10 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'en-US': {
     consent: {
       ariaLabel: 'Privacy notice',
-      text: 'We count visits anonymously and record how the screens are used (Microsoft Clarity) to improve the system. Clarity uses cookies to recognize the browser across pages; you can refuse them.',
+      title: 'We use cookies',
+      text: 'We use cookies and analytics tools to improve your experience. You can accept or reject non-essential cookies.',
       accept: 'Accept',
-      reject: 'Continue without cookies'
+      reject: 'Reject'
     },
     common: {
       labels: {
@@ -1181,9 +1184,10 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'es-ES': {
     consent: {
       ariaLabel: 'Aviso de privacidad',
-      text: 'Contamos las visitas de forma anónima y grabamos cómo se usan las pantallas (Microsoft Clarity) para mejorar el sistema. Clarity usa cookies para reconocer el navegador entre páginas; puedes rechazarlas.',
+      title: 'Usamos cookies',
+      text: 'Utilizamos cookies y herramientas de análisis para mejorar tu experiencia. Puedes aceptar o rechazar las cookies no esenciales.',
       accept: 'Aceptar',
-      reject: 'Continuar sin cookies'
+      reject: 'Rechazar'
     },
     common: {
       labels: {
