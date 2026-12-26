@@ -250,6 +250,15 @@ type RefereeMessages = {
     title: string;
     description: string;
   };
+  /** Avisos do console quando o servidor recusa o aparelho ou um comando. */
+  notices: {
+    linkChanged: string;
+    tooManyAttempts: string;
+    rateLimited: string;
+    notAuthorised: string;
+    refused: string;
+    noResponse: string;
+  };
 };
 
 type HomeMessages = {
@@ -328,7 +337,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'pt-BR': {
     consent: {
       ariaLabel: 'Aviso de privacidade',
-      text: 'Medimos o uso do site de forma anônima, para saber o que ajuda. Sem cookies e sem registrar seu IP.',
+      text: 'Usamos cookies para melhorar a sua experiência.',
       accept: 'Aceitar',
       reject: 'Somente essenciais'
     },
@@ -368,7 +377,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     }
   },
     home: {
-      metaTitle: 'Luzes de Arbitragem para Powerlifting IPF',
+      metaTitle: 'Referee Lights · Luzes de Arbitragem para Powerlifting IPF',
       metaDescription: 'Sistema gratuito e open-source de luzes de arbitragem em tempo real para competições de Powerlifting IPF. Passo a passo completo para usar.',
       ctaAdmin: 'Iniciar sessão',
       heroBadge: 'Gratuito \u2022 Open Source \u2022 IPF',
@@ -377,7 +386,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Criar sessão agora',
       heroCtaSecondary: 'Como funciona?',
       whatIsTitle: 'O que é o Referee Lights?',
-      whatIsDesc: 'O Referee Lights é uma plataforma web que substitui os tradicionais painéis físicos de luzes de arbitragem. Cada árbitro usa seu próprio celular para votar (GOOD LIFT ou NO LIFT), e as decisões aparecem instantaneamente no display principal — ideal para competições presenciais ou transmitidas ao vivo.',
+      whatIsDesc: 'O Referee Lights é uma plataforma web que substitui os tradicionais painéis físicos de luzes de arbitragem. Cada árbitro usa seu próprio celular para votar (GOOD LIFT para a luz branca; cartão 1, 2 ou 3 para a vermelha), e as decisões aparecem instantaneamente no display principal — ideal para competições presenciais ou transmitidas ao vivo.',
       stepsTitle: 'Como usar em 5 passos',
       stepsSubtitle: 'Do zero até sua competição funcionando. Sem instalar nada no celular dos árbitros.',
       steps: [
@@ -385,7 +394,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u{1F4F1}', title: 'Distribua os QR Codes', desc: 'Cada árbitro escaneia o QR Code correspondente (esquerdo, central, direito) com a câmera do celular. O console do árbitro abre direto no navegador — sem baixar aplicativo.' },
         { icon: '\u{1F4FA}', title: 'Abra o Display', desc: 'No painel admin, clique em "Ir para Display" e coloque essa tela no telão ou projetor. As luzes dos árbitros aparecem aqui em tempo real.' },
         { icon: '\u2705', title: 'Comece a competição', desc: 'Os árbitros votam pelo celular. As luzes (branca = válido, vermelha = inválido) aparecem no display quando todos votam. Use o timer e os intervalos pelo painel admin.' },
-        { icon: '\u{1F3A5}', title: 'Transmissão ao vivo (opcional)', desc: 'Abra a tela de Legenda/Chroma Key e capture no OBS Studio para sobrepor as luzes na sua live.' },
+        { icon: '\u{1F3A5}', title: 'Transmissão ao vivo (opcional)', desc: 'Abra a tela de legenda para transmissão e capture no OBS Studio para sobrepor as luzes na sua live.' },
       ],
       screensTitle: 'Telas da plataforma',
       screensSubtitle: 'Cada tela tem uma função específica. Clique para saber mais.',
@@ -393,15 +402,15 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { path: '/admin', title: 'Painel Admin', desc: 'Criar sessões, QR codes, timer, intervalos', href: '/admin' },
         { path: '/display', title: 'Display', desc: 'Luzes dos árbitros, timer e alertas sonoros', href: '/display' },
         { path: '/ref/:posição', title: 'Console do Árbitro', desc: 'Botões de voto e cartões IPF no celular', href: '/ref' },
-        { path: '/legend', title: 'Legenda / Chroma Key', desc: 'Overlay para transmissão ao vivo', href: '/legend' },
+        { path: '/legend', title: 'Legenda para transmissão', desc: 'Overlay para transmissão ao vivo', href: '/legend' },
         { path: '/timer', title: 'Cronômetro', desc: 'Painel standalone de timer e intervalos', href: '/timer' },
       ],
       featuresTitle: 'Por que usar o Referee Lights?',
       features: [
         { icon: '\u26A1', title: 'Tempo real', desc: 'Sincronização instantânea entre todos os dispositivos. Sem delay.' },
         { icon: '\u{1F4F1}', title: 'Sem instalar nada', desc: 'Funciona direto no navegador do celular. Os árbitros só escaneiam o QR Code.' },
-        { icon: '\u{1F3F4}', title: 'Cartões IPF', desc: 'Amarelo, vermelho e vermelho+amarelo conforme regras da IPF.' },
-        { icon: '\u{1F3A5}', title: 'Pronto para live', desc: 'Tela de chroma key para OBS Studio ou qualquer software de streaming.' },
+        { icon: '\u{1F3F4}', title: 'Cartões IPF', desc: 'Vermelho (1), azul (2) e amarelo (3): o motivo da luz vermelha.' },
+        { icon: '\u{1F3A5}', title: 'Pronto para live', desc: 'Legenda para OBS Studio ou qualquer software de streaming.' },
         { icon: '\u{1F512}', title: 'Sessões seguras', desc: 'PIN administrativo + tokens JWT rotativos para cada árbitro.' },
         { icon: '\u{1F30E}', title: '3 idiomas', desc: 'Português, inglês e espanhol com detecção automática.' },
       ],
@@ -418,7 +427,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: 'O que é o Referee Lights?',
-          a: 'O Referee Lights é um sistema gratuito de luzes de arbitragem para competições de Powerlifting que segue as regras da IPF. Três árbitros votam pelo próprio celular (GOOD LIFT ou NO LIFT) e as luzes aparecem em tempo real no telão da competição — sem painéis físicos e sem instalar aplicativo.',
+          a: 'O Referee Lights é um sistema gratuito de luzes de arbitragem para competições de Powerlifting que segue as regras da IPF. Três árbitros votam pelo próprio celular, com GOOD LIFT (luz branca) ou o cartão 1, 2 ou 3 (luz vermelha), e as luzes aparecem em tempo real no telão da competição — sem painéis físicos e sem instalar aplicativo.',
         },
         {
           q: 'É realmente gratuito? Existe versão paga ou limite de uso?',
@@ -430,7 +439,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Funciona offline, sem internet?',
-          a: 'Sim. Além da versão online, existe um pacote portátil para Windows que roda o sistema inteiro na rede Wi-Fi local, sem internet — basta extrair o ZIP e executar. É a opção recomendada para ginásios com conexão instável.',
+          a: 'Sim. Além da versão online, existe um pacote portátil para Windows que roda o sistema inteiro na rede Wi-Fi local, sem internet — basta abrir o arquivo RefereeLights.exe, sem instalar nem extrair nada. É a opção recomendada para ginásios com conexão instável.',
         },
         {
           q: 'Em quais dispositivos funciona? Quais são os requisitos?',
@@ -438,7 +447,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Como funciona o sistema de luzes branca e vermelha?',
-          a: 'Seguindo as regras da IPF, cada um dos três árbitros vota GOOD LIFT (luz branca) ou NO LIFT (luz vermelha), e as três luzes só são reveladas no display quando todos votaram. O sistema também inclui os cartões de penalidade da IPF (amarelo, vermelho e vermelho+amarelo) e o cronômetro oficial de 1 minuto.',
+          a: 'Seguindo as regras da IPF, cada um dos três árbitros toca em GOOD LIFT para a luz branca, ou no cartão 1, 2 ou 3 para a luz vermelha, e as três luzes só são reveladas no display quando todos votaram. O cartão (vermelho, azul ou amarelo) mostra o motivo, e o sistema tem o cronômetro oficial de 1 minuto.',
         },
         {
           q: 'Serve para outras federações além da IPF?',
@@ -454,7 +463,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Como uso as luzes na transmissão ao vivo (OBS)?',
-          a: 'A tela de Legenda/Chroma Key exibe as luzes e o cronômetro sobre um fundo de cor sólida, pronta para ser capturada no OBS Studio ou em qualquer software de streaming. Adicione a página como fonte de navegador (ou capture a janela) e aplique o filtro de chroma key para sobrepor as decisões na sua live.',
+          a: 'A tela de legenda para transmissão mostra as três luzes e a contagem do intervalo, com fundo transparente por padrão; o minuto da tentativa aparece no display. Adicione o endereço dela como Fonte de Navegador no OBS Studio ou em outro software de streaming.',
         },
         {
           q: 'Como reporto um bug ou peço uma funcionalidade?',
@@ -466,7 +475,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Qual a diferença do Referee Lights para outros sistemas de luzes?',
-          a: 'O Referee Lights é gratuito, roda direto no navegador sem instalar aplicativo, não exige cadastro e tem o código público no GitHub. Ele reúne em uma só plataforma as luzes, os cartões IPF, o cronômetro, o modo offline para Windows e o overlay de chroma key para transmissões — sem hardware dedicado e sem mensalidade.',
+          a: 'O Referee Lights é gratuito, roda direto no navegador sem instalar aplicativo, não exige cadastro e tem o código público no GitHub. Ele reúne em uma só plataforma as luzes, os cartões IPF, o cronômetro, o modo offline para Windows e a legenda para transmissão ao vivo — sem hardware dedicado e sem mensalidade.',
         },
       ],
     },
@@ -657,7 +666,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     legend: {
       metaDescription:
-        'Painel complementar com timer customizável, modo chroma key e status em tempo real para transmissões IPF.',
+        'Painel complementar com timer customizável, fundo transparente e status em tempo real para transmissões IPF.',
       title: 'Legenda',
       statusRoomSuffix: ' - Sala {roomId}',
       missingCredentials: 'Informe `roomId` e `pin` na URL para conectar.',
@@ -697,7 +706,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         steps: [
           'Ajuste aqui a aparência (cor de fundo, molduras, linha, dígitos) e clique em Salvar — vale para todas as legendas desta sala.',
           'No OBS, adicione uma Fonte de Navegador com o endereço desta janela (copie da barra de endereço do navegador).',
-          'Na cena, recorte a barra de cima (Alt + arrastar a borda da fonte).',
+          'Na cena, recorte a barra de cima e o rodapé (Alt + arrastar as bordas da fonte).',
           'Para ajustar dentro do OBS: clique com o botão direito na fonte → Interagir, mude o que quiser e clique em Salvar.'
         ]
       },
@@ -736,13 +745,21 @@ const MESSAGES: Record<AppLocale, Messages> = {
       missing: {
         title: 'Console indisponível',
         description: 'Utilize um QR Code atualizado para acessar `{judge}` com sala e token válidos.'
+      },
+      notices: {
+        linkChanged: '{judge}: o link mudou. Leia o QR code de novo.',
+        tooManyAttempts: 'Muitas tentativas. Espere 10 minutos e recarregue a página.',
+        rateLimited: 'Toques rápidos demais. Espere um instante e toque de novo.',
+        notAuthorised: 'Não registrado. Recarregue a página.',
+        refused: 'Não registrado. Toque de novo.',
+        noResponse: 'Sem resposta. Confira a conexão e veja se o seu voto ficou marcado.'
       }
     },
   },
   'en-US': {
     consent: {
       ariaLabel: 'Privacy notice',
-      text: 'We measure site usage anonymously, to learn what helps. No cookies, and your IP is never logged.',
+      text: 'We use cookies to improve your experience.',
       accept: 'Accept',
       reject: 'Essential only'
     },
@@ -782,7 +799,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     }
   },
     home: {
-      metaTitle: 'Referee Lights for IPF Powerlifting',
+      metaTitle: 'Referee Lights: free light system for IPF powerlifting meets',
       metaDescription: 'Free, open-source, real-time referee light system for IPF Powerlifting competitions. Complete step-by-step guide.',
       ctaAdmin: 'Start session',
       heroBadge: 'Free \u2022 Open Source \u2022 IPF',
@@ -791,7 +808,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Create session now',
       heroCtaSecondary: 'How does it work?',
       whatIsTitle: 'What is Referee Lights?',
-      whatIsDesc: 'Referee Lights is a web platform that replaces traditional physical referee light panels. Each referee uses their own phone to vote (GOOD LIFT or NO LIFT), and decisions appear instantly on the main display \u2014 perfect for in-person or live-streamed competitions.',
+      whatIsDesc: 'Referee Lights is a web platform that replaces traditional physical referee light panels. Each referee uses their own phone to vote (GOOD LIFT for a white light; card 1, 2 or 3 for a red one), and decisions appear instantly on the main display \u2014 perfect for in-person or live-streamed competitions.',
       stepsTitle: 'How to use in 5 steps',
       stepsSubtitle: 'From zero to a running competition. No app install needed on referee phones.',
       steps: [
@@ -799,7 +816,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u{1F4F1}', title: 'Share the QR Codes', desc: 'Each referee scans their corresponding QR Code (left, center, right) with their phone camera. The referee console opens directly in the browser \u2014 no app download needed.' },
         { icon: '\u{1F4FA}', title: 'Open the Display', desc: 'In the admin panel, click "Open Display" and put this screen on the projector or TV. Referee lights appear here in real time.' },
         { icon: '\u2705', title: 'Start the competition', desc: 'Referees vote on their phones. The lights (white = valid, red = invalid) appear on the display once all votes are in. Use the timer and intervals from the admin panel.' },
-        { icon: '\u{1F3A5}', title: 'Live streaming (optional)', desc: 'Open the Legend/Chroma Key screen and capture it in OBS Studio to overlay referee decisions on your live stream.' },
+        { icon: '\u{1F3A5}', title: 'Live streaming (optional)', desc: 'Open the broadcast legend screen and capture it in OBS Studio to overlay referee decisions on your live stream.' },
       ],
       screensTitle: 'Platform screens',
       screensSubtitle: 'Each screen has a specific role. Click to learn more.',
@@ -807,15 +824,15 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { path: '/admin', title: 'Admin Panel', desc: 'Create sessions, QR codes, timer, intervals', href: '/admin' },
         { path: '/display', title: 'Display', desc: 'Referee lights, timer, and audio alerts', href: '/display' },
         { path: '/ref/:position', title: 'Referee Console', desc: 'Vote buttons and IPF cards on mobile', href: '/ref' },
-        { path: '/legend', title: 'Legend / Chroma Key', desc: 'Overlay for live broadcasting', href: '/legend' },
+        { path: '/legend', title: 'Broadcast legend', desc: 'Overlay for live broadcasting', href: '/legend' },
         { path: '/timer', title: 'Timer', desc: 'Standalone timer and interval panel', href: '/timer' },
       ],
       featuresTitle: 'Why use Referee Lights?',
       features: [
         { icon: '\u26A1', title: 'Real-time', desc: 'Instant synchronization across all devices. No delay.' },
         { icon: '\u{1F4F1}', title: 'No installation', desc: 'Works directly in the phone browser. Referees just scan the QR Code.' },
-        { icon: '\u{1F3F4}', title: 'IPF Cards', desc: 'Yellow, red, and red+yellow per IPF rules.' },
-        { icon: '\u{1F3A5}', title: 'Stream-ready', desc: 'Chroma key screen for OBS Studio or any streaming software.' },
+        { icon: '\u{1F3F4}', title: 'IPF Cards', desc: 'Red (1), blue (2) and yellow (3): the reason for a red light.' },
+        { icon: '\u{1F3A5}', title: 'Stream-ready', desc: 'Broadcast legend for OBS Studio or any streaming software.' },
         { icon: '\u{1F512}', title: 'Secure sessions', desc: 'Admin PIN + rotating JWT tokens for each referee.' },
         { icon: '\u{1F30E}', title: '3 languages', desc: 'Portuguese, English, and Spanish with automatic detection.' },
       ],
@@ -832,7 +849,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: 'What is Referee Lights?',
-          a: 'Referee Lights is a free referee light system for Powerlifting competitions that follows IPF rules. Three referees vote from their own phones (GOOD LIFT or NO LIFT) and the lights appear in real time on the venue display — no physical light panels and no app install required.',
+          a: 'Referee Lights is a free referee light system for Powerlifting competitions that follows IPF rules. Three referees vote from their own phones, with GOOD LIFT (white light) or card 1, 2 or 3 (red light), and the lights appear in real time on the venue display — no physical light panels and no app install required.',
         },
         {
           q: 'Is it really free? Is there a paid version or usage limit?',
@@ -844,7 +861,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Does it work offline, without internet?',
-          a: 'Yes. Besides the online version, there is a portable Windows package that runs the whole system on the local Wi-Fi network with no internet — just extract the ZIP and run it. It is the recommended option for venues with unreliable connections.',
+          a: 'Yes. Besides the online version, there is a portable Windows package that runs the whole system on the local Wi-Fi network with no internet — just open the RefereeLights.exe file, with nothing to install or extract. It is the recommended option for venues with unreliable connections.',
         },
         {
           q: 'Which devices does it support? What are the requirements?',
@@ -852,7 +869,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How does the white and red light system work?',
-          a: 'Following IPF rules, each of the three referees votes GOOD LIFT (white light) or NO LIFT (red light), and the three lights are only revealed on the display once everyone has voted. The system also includes IPF penalty cards (yellow, red, and red+yellow) and the official 1-minute attempt clock.',
+          a: 'Following IPF rules, each of the three referees taps GOOD LIFT for a white light, or card 1, 2 or 3 for a red light, and the three lights are only revealed on the display once everyone has voted. The card (red, blue or yellow) shows the reason, and the system has the official 1-minute attempt clock.',
         },
         {
           q: 'Can I use it with federations other than the IPF?',
@@ -868,7 +885,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How do I show the lights on a live stream (OBS)?',
-          a: 'The Legend/Chroma Key screen shows the lights and the clock over a solid-color background, ready to be captured in OBS Studio or any streaming software. Add the page as a browser source (or capture the window) and apply a chroma key filter to overlay the decisions on your stream.',
+          a: 'The broadcast legend screen shows the three lights and the interval countdown on a transparent background by default; the 60-second attempt clock appears on the display. Add its address as a Browser Source in OBS Studio or other streaming software.',
         },
         {
           q: 'How do I report a bug or request a feature?',
@@ -880,7 +897,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How is Referee Lights different from other referee light systems?',
-          a: 'Referee Lights is free, runs directly in the browser with no app install, requires no account, and its code is public on GitHub. It bundles the lights, IPF penalty cards, timer, offline Windows mode, and chroma key broadcast overlay into a single platform — no dedicated hardware and no subscription.',
+          a: 'Referee Lights is free, runs directly in the browser with no app install, requires no account, and its code is public on GitHub. It bundles the lights, IPF penalty cards, timer, offline Windows mode, and a broadcast legend into a single platform — no dedicated hardware and no subscription.',
         },
       ],
     },
@@ -1071,7 +1088,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     legend: {
       metaDescription:
-        'Companion screen with customizable timer, chroma key background, and real-time status for IPF broadcasts.',
+        'Companion screen with customizable timer, transparent background, and real-time status for IPF broadcasts.',
       title: 'Legend',
       statusRoomSuffix: ' - Room {roomId}',
       missingCredentials: 'Add `roomId` and `pin` to the URL to connect.',
@@ -1111,7 +1128,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         steps: [
           'Adjust the look here (background color, frames, line, digits) and click Save — it applies to every legend in this room.',
           "In OBS, add a Browser Source with this window's address (copy it from the browser's address bar).",
-          'In the scene, crop out the top bar (Alt + drag the source edge).',
+          'In the scene, crop out the top bar and the footer (Alt + drag the source edges).',
           'To adjust inside OBS: right-click the source → Interact, change what you need and click Save.'
         ]
       },
@@ -1150,13 +1167,21 @@ const MESSAGES: Record<AppLocale, Messages> = {
       missing: {
         title: 'Console unavailable',
         description: 'Use an updated QR Code to access `{judge}` with a valid room and token.'
+      },
+      notices: {
+        linkChanged: '{judge}: the link changed. Scan your QR code again.',
+        tooManyAttempts: 'Too many attempts. Wait 10 minutes and reload the page.',
+        rateLimited: 'Too many taps. Wait a moment and tap again.',
+        notAuthorised: 'Not recorded. Reload the page.',
+        refused: 'Not recorded. Tap again.',
+        noResponse: 'No response. Check your connection and see if your vote is marked.'
       }
     },
   },
   'es-ES': {
     consent: {
       ariaLabel: 'Aviso de privacidad',
-      text: 'Medimos el uso del sitio de forma anónima, para saber qué ayuda. Sin cookies y sin registrar tu IP.',
+      text: 'Usamos cookies para mejorar tu experiencia.',
       accept: 'Aceptar',
       reject: 'Solo esenciales'
     },
@@ -1196,7 +1221,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     }
   },
     home: {
-      metaTitle: 'Luces de Arbitraje para Powerlifting IPF',
+      metaTitle: 'Referee Lights · Luces de Arbitraje para Powerlifting IPF',
       metaDescription: 'Sistema gratuito y open-source de luces de arbitraje en tiempo real para competencias de Powerlifting IPF. Guía paso a paso completa.',
       ctaAdmin: 'Iniciar sesión',
       heroBadge: 'Gratis \u2022 Open Source \u2022 IPF',
@@ -1205,7 +1230,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Crear sesión ahora',
       heroCtaSecondary: '\u00bfC\u00f3mo funciona?',
       whatIsTitle: '\u00bfQu\u00e9 es Referee Lights?',
-      whatIsDesc: 'Referee Lights es una plataforma web que reemplaza los paneles f\u00edsicos tradicionales de luces de arbitraje. Cada juez usa su propio celular para votar (GOOD LIFT o NO LIFT), y las decisiones aparecen instant\u00e1neamente en la pantalla principal \u2014 ideal para competencias presenciales o transmitidas en vivo.',
+      whatIsDesc: 'Referee Lights es una plataforma web que reemplaza los paneles f\u00edsicos tradicionales de luces de arbitraje. Cada juez usa su propio celular para votar (GOOD LIFT para la luz blanca; tarjeta 1, 2 o 3 para la roja), y las decisiones aparecen instant\u00e1neamente en la pantalla principal \u2014 ideal para competencias presenciales o transmitidas en vivo.',
       stepsTitle: 'C\u00f3mo usar en 5 pasos',
       stepsSubtitle: 'Desde cero hasta tu competencia funcionando. Sin instalar nada en el celular de los jueces.',
       steps: [
@@ -1213,7 +1238,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u{1F4F1}', title: 'Distribuye los c\u00f3digos QR', desc: 'Cada juez escanea el c\u00f3digo QR correspondiente (izquierdo, central, derecho) con la c\u00e1mara de su celular. La consola del juez se abre directo en el navegador \u2014 sin descargar aplicaci\u00f3n.' },
         { icon: '\u{1F4FA}', title: 'Abre el Display', desc: 'En el panel admin, haz clic en "Abrir Display" y coloca esa pantalla en el proyector o televisor. Las luces de los jueces aparecen aqu\u00ed en tiempo real.' },
         { icon: '\u2705', title: 'Comienza la competencia', desc: 'Los jueces votan desde su celular. Las luces (blanca = v\u00e1lido, roja = inv\u00e1lido) aparecen en el display cuando todos votan. Usa el timer y los intervalos desde el panel admin.' },
-        { icon: '\u{1F3A5}', title: 'Transmisi\u00f3n en vivo (opcional)', desc: 'Abre la pantalla de Leyenda/Chroma Key y cap\u00farala en OBS Studio para superponer las luces en tu transmisi\u00f3n.' },
+        { icon: '\u{1F3A5}', title: 'Transmisi\u00f3n en vivo (opcional)', desc: 'Abre la pantalla de leyenda para transmisión y capt\u00farala en OBS Studio para superponer las luces en tu transmisi\u00f3n.' },
       ],
       screensTitle: 'Pantallas de la plataforma',
       screensSubtitle: 'Cada pantalla tiene una funci\u00f3n espec\u00edfica. Haz clic para saber m\u00e1s.',
@@ -1221,15 +1246,15 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { path: '/admin', title: 'Panel Admin', desc: 'Crear sesiones, c\u00f3digos QR, timer, intervalos', href: '/admin' },
         { path: '/display', title: 'Display', desc: 'Luces de los jueces, timer y alertas sonoras', href: '/display' },
         { path: '/ref/:posici\u00f3n', title: 'Consola del Juez', desc: 'Botones de voto y tarjetas IPF en el celular', href: '/ref' },
-        { path: '/legend', title: 'Leyenda / Chroma Key', desc: 'Overlay para transmisi\u00f3n en vivo', href: '/legend' },
+        { path: '/legend', title: 'Leyenda para transmisión', desc: 'Overlay para transmisi\u00f3n en vivo', href: '/legend' },
         { path: '/timer', title: 'Cron\u00f3metro', desc: 'Panel standalone de timer e intervalos', href: '/timer' },
       ],
       featuresTitle: '\u00bfPor qu\u00e9 usar Referee Lights?',
       features: [
         { icon: '\u26A1', title: 'Tiempo real', desc: 'Sincronizaci\u00f3n instant\u00e1nea entre todos los dispositivos. Sin delay.' },
         { icon: '\u{1F4F1}', title: 'Sin instalar nada', desc: 'Funciona directo en el navegador del celular. Los jueces solo escanean el c\u00f3digo QR.' },
-        { icon: '\u{1F3F4}', title: 'Tarjetas IPF', desc: 'Amarilla, roja y roja+amarilla seg\u00fan reglas de la IPF.' },
-        { icon: '\u{1F3A5}', title: 'Listo para streaming', desc: 'Pantalla de chroma key para OBS Studio o cualquier software de streaming.' },
+        { icon: '\u{1F3F4}', title: 'Tarjetas IPF', desc: 'Roja (1), azul (2) y amarilla (3): el motivo de la luz roja.' },
+        { icon: '\u{1F3A5}', title: 'Listo para streaming', desc: 'Leyenda para OBS Studio o cualquier software de streaming.' },
         { icon: '\u{1F512}', title: 'Sesiones seguras', desc: 'PIN administrativo + tokens JWT rotativos para cada juez.' },
         { icon: '\u{1F30E}', title: '3 idiomas', desc: 'Portugu\u00e9s, ingl\u00e9s y espa\u00f1ol con detecci\u00f3n autom\u00e1tica.' },
       ],
@@ -1246,7 +1271,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: '\u00bfQu\u00e9 es Referee Lights?',
-          a: 'Referee Lights es un sistema gratuito de luces de arbitraje para competencias de Powerlifting que sigue las reglas de la IPF. Tres jueces votan desde su propio celular (GOOD LIFT o NO LIFT) y las luces aparecen en tiempo real en la pantalla del evento \u2014 sin paneles f\u00edsicos y sin instalar aplicaciones.',
+          a: 'Referee Lights es un sistema gratuito de luces de arbitraje para competencias de Powerlifting que sigue las reglas de la IPF. Tres jueces votan desde su propio celular, con GOOD LIFT (luz blanca) o la tarjeta 1, 2 o 3 (luz roja), y las luces aparecen en tiempo real en la pantalla del evento \u2014 sin paneles f\u00edsicos y sin instalar aplicaciones.',
         },
         {
           q: '\u00bfEs realmente gratis? \u00bfHay versi\u00f3n de pago o l\u00edmite de uso?',
@@ -1258,7 +1283,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfFunciona sin internet (offline)?',
-          a: 'S\u00ed. Adem\u00e1s de la versi\u00f3n en l\u00ednea, existe un paquete portable para Windows que ejecuta todo el sistema en la red Wi-Fi local sin internet \u2014 solo hay que extraer el ZIP y ejecutarlo. Es la opci\u00f3n recomendada para gimnasios con conexi\u00f3n inestable.',
+          a: 'S\u00ed. Adem\u00e1s de la versi\u00f3n en l\u00ednea, existe un paquete portable para Windows que ejecuta todo el sistema en la red Wi-Fi local sin internet \u2014 solo hay que abrir el archivo RefereeLights.exe, sin instalar ni extraer nada. Es la opci\u00f3n recomendada para gimnasios con conexi\u00f3n inestable.',
         },
         {
           q: '\u00bfEn qu\u00e9 dispositivos funciona? \u00bfCu\u00e1les son los requisitos?',
@@ -1266,7 +1291,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfC\u00f3mo funciona el sistema de luces blanca y roja?',
-          a: 'Siguiendo las reglas de la IPF, cada uno de los tres jueces vota GOOD LIFT (luz blanca) o NO LIFT (luz roja), y las tres luces solo se revelan en el display cuando todos han votado. El sistema tambi\u00e9n incluye las tarjetas de penalizaci\u00f3n de la IPF (amarilla, roja y roja+amarilla) y el cron\u00f3metro oficial de 1 minuto.',
+          a: 'Siguiendo las reglas de la IPF, cada uno de los tres jueces toca GOOD LIFT para la luz blanca, o la tarjeta 1, 2 o 3 para la luz roja, y las tres luces solo se revelan en el display cuando todos han votado. La tarjeta (roja, azul o amarilla) muestra el motivo, y el sistema tiene el cron\u00f3metro oficial de 1 minuto.',
         },
         {
           q: '\u00bfSirve para otras federaciones adem\u00e1s de la IPF?',
@@ -1282,7 +1307,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfC\u00f3mo muestro las luces en una transmisi\u00f3n en vivo (OBS)?',
-          a: 'La pantalla de Leyenda/Chroma Key muestra las luces y el cron\u00f3metro sobre un fondo de color s\u00f3lido, lista para capturarse en OBS Studio o cualquier software de streaming. Agrega la p\u00e1gina como fuente de navegador (o captura la ventana) y aplica el filtro de chroma key para superponer las decisiones en tu transmisi\u00f3n.',
+          a: 'La pantalla de leyenda para transmisión muestra las tres luces y la cuenta del intervalo, con fondo transparente por defecto; el minuto del intento aparece en la pantalla de exhibición. Agrega su dirección como Fuente de navegador en OBS Studio u otro software de streaming.',
         },
         {
           q: '\u00bfC\u00f3mo reporto un error o pido una funcionalidad?',
@@ -1294,7 +1319,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfEn qu\u00e9 se diferencia Referee Lights de otros sistemas de luces?',
-          a: 'Referee Lights es gratuito, funciona directo en el navegador sin instalar aplicaciones, no exige registro y su c\u00f3digo es p\u00fablico en GitHub. Re\u00fane en una sola plataforma las luces, las tarjetas IPF, el cron\u00f3metro, el modo offline para Windows y el overlay de chroma key para transmisiones \u2014 sin hardware dedicado y sin mensualidades.',
+          a: 'Referee Lights es gratuito, funciona directo en el navegador sin instalar aplicaciones, no exige registro y su c\u00f3digo es p\u00fablico en GitHub. Re\u00fane en una sola plataforma las luces, las tarjetas IPF, el cron\u00f3metro, el modo offline para Windows y la leyenda para transmisión en vivo \u2014 sin hardware dedicado y sin mensualidades.',
         },
       ],
     },
@@ -1485,7 +1510,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     legend: {
       metaDescription:
-        'Pantalla complementaria con temporizador personalizable, fondo chroma key y estado en tiempo real para transmisiones IPF.',
+        'Pantalla complementaria con temporizador personalizable, fondo transparente y estado en tiempo real para transmisiones IPF.',
       title: 'Leyenda',
       statusRoomSuffix: ' - Sala {roomId}',
       missingCredentials: 'Agrega `roomId` y `pin` a la URL para conectar.',
@@ -1525,7 +1550,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         steps: [
           'Ajusta aquí la apariencia (color de fondo, marcos, línea, dígitos) y haz clic en Guardar — vale para todas las leyendas de esta sala.',
           'En OBS, agrega una Fuente de Navegador con la dirección de esta ventana (cópiala de la barra de direcciones del navegador).',
-          'En la escena, recorta la barra superior (Alt + arrastrar el borde de la fuente).',
+          'En la escena, recorta la barra superior y el pie (Alt + arrastrar los bordes de la fuente).',
           'Para ajustar dentro de OBS: clic derecho en la fuente → Interactuar, cambia lo que quieras y haz clic en Guardar.'
         ]
       },
@@ -1564,6 +1589,14 @@ const MESSAGES: Record<AppLocale, Messages> = {
       missing: {
         title: 'Consola no disponible',
         description: 'Usa un código QR actualizado para acceder a `{judge}` con una sala y token válidos.'
+      },
+      notices: {
+        linkChanged: '{judge}: el enlace cambió. Escanea de nuevo tu código QR.',
+        tooManyAttempts: 'Demasiados intentos. Espera 10 minutos y recarga la página.',
+        rateLimited: 'Demasiados toques. Espera un momento y toca de nuevo.',
+        notAuthorised: 'No se registró. Recarga la página.',
+        refused: 'No se registró. Toca de nuevo.',
+        noResponse: 'Sin respuesta. Revisa la conexión y mira si tu voto quedó marcado.'
       }
     },
   }

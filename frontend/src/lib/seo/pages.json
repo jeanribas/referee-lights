@@ -1,0 +1,127 @@
+{
+  "siteUrl": "https://refereelights.app",
+  "defaultLocale": "pt-BR",
+  "xDefaultLocale": "en-US",
+  "locales": [
+    "pt-BR",
+    "en-US",
+    "es-ES"
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "source": "src/pages/index.tsx",
+      "marketing": true,
+      "texts": [
+        {
+          "file": "src/lib/i18n/messages.ts",
+          "select": "MESSAGES.*.home"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*.guidesTitle"
+        }
+      ]
+    },
+    {
+      "path": "/faq",
+      "source": "src/pages/faq.tsx",
+      "marketing": true,
+      "texts": [
+        {
+          "file": "src/lib/i18n/messages.ts",
+          "select": "MESSAGES.*.faq"
+        }
+      ]
+    },
+    {
+      "path": "/windows",
+      "source": "src/pages/windows.tsx",
+      "marketing": true,
+      "texts": [
+        {
+          "file": "src/lib/i18n/messages.ts",
+          "select": "MESSAGES.*.windows"
+        }
+      ]
+    },
+    {
+      "path": "/powerlifting-light-system",
+      "source": "src/pages/powerlifting-light-system.tsx",
+      "marketing": true,
+      "extraSources": [
+        "src/components/GuidePage.tsx"
+      ],
+      "texts": [
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "EN.powerlifting-light-system"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "PT.powerlifting-light-system"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "ES.powerlifting-light-system"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*"
+        }
+      ]
+    },
+    {
+      "path": "/obs-overlay",
+      "source": "src/pages/obs-overlay.tsx",
+      "marketing": true,
+      "extraSources": [
+        "src/components/GuidePage.tsx"
+      ],
+      "texts": [
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "EN.obs-overlay"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "PT.obs-overlay"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "ES.obs-overlay"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*"
+        }
+      ]
+    },
+    {
+      "path": "/any-competition",
+      "source": "src/pages/any-competition.tsx",
+      "marketing": true,
+      "extraSources": [
+        "src/components/GuidePage.tsx"
+      ],
+      "texts": [
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "EN.any-competition"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "PT.any-competition"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "ES.any-competition"
+        },
+        {
+          "file": "src/lib/content/guides.ts",
+          "select": "UI.*"
+        }
+      ]
+    }
+  ]
+}

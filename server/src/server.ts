@@ -94,6 +94,8 @@ type ClientToServerEvents = {
 type ServerToClientEvents = {
   'state:update': (snapshot: AppState) => void;
   'locale:change': (locale: Locale) => void;
+  /** O código deste aparelho foi trocado; a conexão é encerrada em seguida. */
+  'ref:revoked': () => void;
 };
 
 type InterServerEvents = Record<string, never>;
@@ -416,9 +418,20 @@ export async function createServer() {
       reply.code(500);
       return { error: 'unknown_error' };
     }
+    revokeStaleReferees(roomId);
 
     return payload;
   });
+
+  /** Árbitro da sala com código antigo: avisa e desconecta (senão segue "conectado" com todo voto recusado). */
+  function revokeStaleReferees(roomId: string) {
+    for (const socket of io.sockets.sockets.values()) {
+      const { roomId: joined, judgeRole, refereeToken } = socket.data;
+      if (joined !== roomId || !judgeRole || roomManager.isValidRefToken(roomId, judgeRole, refereeToken)) continue;
+      socket.emit('ref:revoked');
+      socket.disconnect(true);
+    }
+  }
 
   io.on('connection', (socket: AppSocket) => {
     socket.data = {};

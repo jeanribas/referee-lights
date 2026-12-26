@@ -237,22 +237,22 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
         judge: 'left',
         label: adminMessages.qrMenu.targets.left,
         shortLabel: adminMessages.qrMenu.shortTargets.left,
-        href: buildRefHref(appOrigin, roomId, roomAccess.joinQRCodes.left.token, 'left')
+        href: buildRefHref(appOrigin, roomId, roomAccess.joinQRCodes.left.token, 'left', state?.locale)
       },
       {
         judge: 'center',
         label: adminMessages.qrMenu.targets.center,
         shortLabel: adminMessages.qrMenu.shortTargets.center,
-        href: buildRefHref(appOrigin, roomId, roomAccess.joinQRCodes.center.token, 'center')
+        href: buildRefHref(appOrigin, roomId, roomAccess.joinQRCodes.center.token, 'center', state?.locale)
       },
       {
         judge: 'right',
         label: adminMessages.qrMenu.targets.right,
         shortLabel: adminMessages.qrMenu.shortTargets.right,
-        href: buildRefHref(appOrigin, roomId, roomAccess.joinQRCodes.right.token, 'right')
+        href: buildRefHref(appOrigin, roomId, roomAccess.joinQRCodes.right.token, 'right', state?.locale)
       }
     ];
-  }, [adminMessages.qrMenu.targets, adminMessages.qrMenu.shortTargets, appOrigin, roomAccess, roomId]);
+  }, [adminMessages.qrMenu.targets, adminMessages.qrMenu.shortTargets, appOrigin, roomAccess, roomId, state?.locale]);
 
   // Display, timer e legenda costumam abrir em OUTRO computador (a legenda
   // vai para o OBS): mesmo endereço de rede dos QR dos árbitros (com o painel

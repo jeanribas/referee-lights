@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import { useMemo } from 'react';
 
+import { Seo } from '@/components/Seo';
 import { getMessages } from '@/lib/i18n/messages';
 
 export default function RefIndex() {
@@ -13,6 +14,13 @@ export default function RefIndex() {
   const prefix = locale && locale !== router.defaultLocale ? `/${locale}` : '';
 
   return (
+    <>
+      <Seo
+        title={`Referee Lights · ${refereeMessages.selectorTitle}`}
+        description={refereeMessages.metaDescription ?? 'Console móvel do árbitro com ações GOOD/NO LIFT e cartões IPF, sincronizado ao painel Referee Lights.'}
+        canonicalPath="/ref"
+        noIndex
+      />
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-slate-950 px-6 py-8 text-slate-100">
       <h1 className="text-lg font-semibold uppercase tracking-[0.4em]">{refereeMessages.selectorTitle}</h1>
       <div className="flex flex-col gap-4 text-center text-sm uppercase tracking-[0.3em]">
@@ -27,5 +35,6 @@ export default function RefIndex() {
         </a>
       </div>
     </main>
+    </>
   );
 }

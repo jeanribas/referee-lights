@@ -16,13 +16,16 @@ export function useSessionQrTargets({
   roomId,
   adminPin,
   labels,
-  shortLabels
+  shortLabels,
+  locale
 }: {
   open: boolean;
   roomId: string | undefined;
   adminPin: string | undefined;
   labels: Labels;
   shortLabels?: Labels;
+  /** Idioma da sala (state.locale): vai no caminho do link do árbitro. */
+  locale?: string;
 }) {
   const [targets, setTargets] = useState<QrTarget[]>([]);
   const [loading, setLoading] = useState(false);
@@ -40,9 +43,9 @@ export function useSessionQrTargets({
       .then((access) => {
         if (cancelled) return;
         setTargets([
-          { judge: 'left', label: labels.left, shortLabel: shortLabels?.left, href: buildRefHref(origin, roomId, access.joinQRCodes.left.token, 'left') },
-          { judge: 'center', label: labels.center, shortLabel: shortLabels?.center, href: buildRefHref(origin, roomId, access.joinQRCodes.center.token, 'center') },
-          { judge: 'right', label: labels.right, shortLabel: shortLabels?.right, href: buildRefHref(origin, roomId, access.joinQRCodes.right.token, 'right') }
+          { judge: 'left', label: labels.left, shortLabel: shortLabels?.left, href: buildRefHref(origin, roomId, access.joinQRCodes.left.token, 'left', locale) },
+          { judge: 'center', label: labels.center, shortLabel: shortLabels?.center, href: buildRefHref(origin, roomId, access.joinQRCodes.center.token, 'center', locale) },
+          { judge: 'right', label: labels.right, shortLabel: shortLabels?.right, href: buildRefHref(origin, roomId, access.joinQRCodes.right.token, 'right', locale) }
         ]);
       })
       .catch((err: unknown) => {
@@ -56,7 +59,7 @@ export function useSessionQrTargets({
     return () => {
       cancelled = true;
     };
-  }, [open, roomId, adminPin, labels.left, labels.center, labels.right, shortLabels?.left, shortLabels?.center, shortLabels?.right]);
+  }, [open, roomId, adminPin, locale, labels.left, labels.center, labels.right, shortLabels?.left, shortLabels?.center, shortLabels?.right]);
 
   return { targets, loading, errorCode, loopback };
 }

@@ -1,114 +1,151 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Só as páginas de conteúdo entram aqui: home, /faq e /windows. As telas de
-  operação (/admin, /display, /legend, /timer, /ref/*) saem com X-Robots-Tag
-  noindex pelo next.config.js — listá-las no sitemap seria pedir indexação e
-  proibir na mesma respiração ("Enviada, mas marcada como noindex" no GSC).
-
-  Cada página aparece uma vez POR LOCALE, e todo bloco repete o conjunto
-  completo de alternates, inclusive o auto-referente. O hreflang precisa ser
-  recíproco: se /en-US aponta para a home pt-BR e ela não se declara, o Google
-  descarta o grupo inteiro.
-
-  O pt-BR entra SEM prefixo (/, /faq, /windows). É a forma que o next/link
-  gera para o locale padrão, e o site precisa anunciar a mesma URL que linka —
-  divergir disso foi o que gerou o alerta de título/meta duplicados no Bing.
-  A forma /pt-BR/* continua respondendo, mas fica órfã de propósito. Ver o
-  comentário em src/components/Seo.tsx para o porquê de redirect não servir.
-
-  x-default é o fallback para quem não casa com nenhum idioma, não "o idioma
-  padrão"; aponta para a raiz, que é exatamente o que serve esse visitante
-  (com Accept-Language conhecido, `/` redireciona 307 para o locale certo).
+  GERADO por frontend/scripts/seo-sitemap.mjs a partir de src/lib/seo/pages.json
+  e src/lib/seo/lastmod.json. Não edite à mão: mude a lista e rode o script.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://refereelights.app/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/" />
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US" />
   </url>
   <url>
     <loc>https://refereelights.app/en-US</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/" />
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US" />
   </url>
   <url>
     <loc>https://refereelights.app/es-ES</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/" />
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US" />
   </url>
   <url>
     <loc>https://refereelights.app/faq</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/faq" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/faq" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/faq" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/faq" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/faq" />
   </url>
   <url>
     <loc>https://refereelights.app/en-US/faq</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/faq" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/faq" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/faq" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/faq" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/faq" />
   </url>
   <url>
     <loc>https://refereelights.app/es-ES/faq</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/faq" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/faq" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/faq" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/faq" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/faq" />
   </url>
   <url>
     <loc>https://refereelights.app/windows</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/windows" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/windows" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/windows" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/windows" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/windows" />
   </url>
   <url>
     <loc>https://refereelights.app/en-US/windows</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/windows" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/windows" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/windows" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/windows" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/windows" />
   </url>
   <url>
     <loc>https://refereelights.app/es-ES/windows</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/windows" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/windows" />
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/windows" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/windows" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/windows" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/powerlifting-light-system</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/powerlifting-light-system" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/en-US/powerlifting-light-system</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/powerlifting-light-system" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/es-ES/powerlifting-light-system</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/powerlifting-light-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/powerlifting-light-system" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/obs-overlay</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/obs-overlay" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/en-US/obs-overlay</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/obs-overlay" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/es-ES/obs-overlay</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/obs-overlay" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/obs-overlay" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/any-competition</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/any-competition" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/any-competition" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/any-competition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/any-competition" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/en-US/any-competition</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/any-competition" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/any-competition" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/any-competition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/any-competition" />
+  </url>
+  <url>
+    <loc>https://refereelights.app/es-ES/any-competition</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://refereelights.app/any-competition" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://refereelights.app/en-US/any-competition" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://refereelights.app/es-ES/any-competition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refereelights.app/en-US/any-competition" />
   </url>
 </urlset>

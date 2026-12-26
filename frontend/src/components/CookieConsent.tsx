@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
+import { clarityConsent } from '@/lib/clarity';
 import { getMessages } from '@/lib/i18n/messages';
 import type { AppLocale } from '@/lib/i18n/config';
 
@@ -59,6 +60,8 @@ export function CookieConsent() {
         /* modo privado: a escolha vale só para esta sessão */
       }
     }
+    // Clarity: aceite libera só a análise; recusa nega os dois (consentv2)
+    clarityConsent(choice);
     setVisible(false);
   };
 

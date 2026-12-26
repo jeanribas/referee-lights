@@ -7,7 +7,9 @@ import { FooterBadges } from '@/components/FooterBadges';
 import { FaqList } from '@/components/FaqList';
 import { getMessages } from '@/lib/i18n/messages';
 import { APP_LOCALES, type AppLocale } from '@/lib/i18n/config';
+import { GUIDE_PATHS, GUIDE_SLUGS, getGuide, getGuideUi } from '@/lib/content/guides';
 import { Seo } from '@/components/Seo';
+import packageJson from '../../package.json';
 
 /* ------------------------------------------------------------------ */
 /*  Step card                                                          */
@@ -242,12 +244,12 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title={`Referee Lights · ${t.metaTitle}`}
+        title={t.metaTitle}
         description={t.metaDescription}
         canonicalPath="/"
       />
       <Head>
-        <meta key="keywords" name="keywords" content="referee lights, powerlifting, IPF, referee light system, luzes de arbitragem, sistema de arbitragem, luces de arbitraje, jueces powerlifting, competition management, real-time, open source, PWA, chroma key, OBS, streaming, QR code, penalty cards, cartões IPF, tarjetas IPF, cronômetro, timer, good lift, no lift" />
+        <meta key="keywords" name="keywords" content="referee lights, powerlifting, IPF, referee light system, luzes de arbitragem, sistema de arbitragem, luces de arbitraje, jueces powerlifting, competition management, real-time, open source, PWA, OBS, streaming, QR code, penalty cards, cartões IPF, tarjetas IPF, cronômetro, timer, good lift, no lift" />
         <meta key="robots" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <script
           type="application/ld+json"
@@ -260,7 +262,7 @@ export default function HomePage() {
               operatingSystem: 'Web, Windows, Docker',
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
               description: t.metaDescription,
-              softwareVersion: '1.2',
+              softwareVersion: packageJson.version,
               author: { '@type': 'Person', name: 'Jean Ribas' },
               url: 'https://github.com/jeanribas/referee-lights',
               downloadUrl: 'https://github.com/jeanribas/referee-lights/releases/latest/download/RefereeLights.exe',
@@ -272,9 +274,9 @@ export default function HomePage() {
               ],
               featureList: [
                 'Real-time referee light synchronization',
-                'IPF penalty cards (yellow, red, red+yellow)',
+                'IPF cards (red, blue, yellow)',
                 'Competition timer and interval management',
-                'Chroma key overlay for broadcasting',
+                'Transparent broadcast legend for OBS',
                 'QR code referee access',
                 'Progressive Web App (PWA)',
                 'Multi-language support (PT, EN, ES)',
@@ -470,11 +472,11 @@ export default function HomePage() {
             className="ss-showcase"
             style={{ maxWidth: 1000, margin: '0 auto', position: 'relative', height: 'clamp(380px, 55vw, 650px)' }}
           >
-            {/* Chroma key (green) — center top, 50% higher than the pair */}
+            {/* Legenda para transmissão — center top, 50% higher than the pair */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/screenshots/cromakey.jpg"
-              alt="Chroma Key — OBS Overlay"
+              alt="Referee Lights OBS overlay"
               className="ss-card ss-front"
               style={{
                 position: 'absolute',
@@ -747,6 +749,16 @@ export default function HomePage() {
             textAlign: 'center',
           }}
         >
+          <nav
+            aria-label={getGuideUi(locale).guidesTitle}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', justifyContent: 'center', marginBottom: 16 }}
+          >
+            {GUIDE_SLUGS.map((slug) => (
+              <Link key={slug} href={GUIDE_PATHS[slug]} style={{ color: '#94a3b8', fontSize: '0.8rem', textDecoration: 'none' }}>
+                {getGuide(slug, locale).navLabel}
+              </Link>
+            ))}
+          </nav>
           <FooterBadges alwaysVisible />
         </footer>
       </div>
