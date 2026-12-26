@@ -53,12 +53,12 @@ function LanguageSelector() {
   );
 }
 
-const H2 = { fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 700, textAlign: 'center' } as const;
+const H2 = { fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 700, textAlign: 'center', textWrap: 'balance' } as const;
 const CARD = { background: '#0f172a', border: '1px solid #1e293b', borderRadius: 12, padding: 24 } as const;
 const CARD_TEXT = { color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.6 } as const;
 const SHELL = { maxWidth: 1000, margin: '0 auto' } as const;
 const GRID_BULLETS = 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))';
-const RELATED_LINK = { color: '#94a3b8', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 24 } as const;
+const RELATED_LINK = { color: '#cbd5e1', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 24 } as const;
 
 function gridOf(min: number) {
   return { display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))`, gap: 16 } as const;
@@ -74,7 +74,7 @@ function SectionBody({ section }: { section: GuideSection }) {
         {paragraphs.length > 0 ? (
           <div style={{ display: 'grid', gap: 12, maxWidth: 480, margin: '0 auto 40px' }}>
             {paragraphs.map((p) => (
-              <p key={p} style={{ color: '#94a3b8', textAlign: 'center', margin: 0 }}>{p}</p>
+              <p key={p} style={{ color: '#94a3b8', textAlign: 'center', textWrap: 'balance', margin: 0 }}>{p}</p>
             ))}
           </div>
         ) : null}
@@ -288,10 +288,10 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
         {/* Header */}
         <section style={{ padding: '40px 24px 32px', textAlign: 'center' }}>
           <div style={{ maxWidth: 700, margin: '0 auto' }}>
-            <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: 12 }}>
+            <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: 12, textWrap: 'balance' }}>
               {guide.h1}
             </h1>
-            <p style={{ color: '#94a3b8', fontSize: '1.05rem', maxWidth: 560, margin: '0 auto' }}>
+            <p style={{ color: '#94a3b8', fontSize: '1.05rem', maxWidth: 560, margin: '0 auto', textWrap: 'balance' }}>
               {guide.subtitle}
             </p>
           </div>
@@ -378,7 +378,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
               fontSize: '0.85rem',
             }}
           >
-            <span>{ui.relatedTitle}</span>
+            <span>{ui.relatedTitle}:</span>
             {otherGuides.map((s) => (
               <Link key={s} href={GUIDE_PATHS[s]} style={RELATED_LINK}>
                 {getGuide(s, locale).navLabel}
