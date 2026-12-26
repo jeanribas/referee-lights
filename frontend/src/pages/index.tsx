@@ -249,7 +249,7 @@ export default function HomePage() {
         canonicalPath="/"
       />
       <Head>
-        <meta key="keywords" name="keywords" content="referee lights, powerlifting, IPF, referee light system, luzes de arbitragem, sistema de arbitragem, luces de arbitraje, jueces powerlifting, competition management, real-time, open source, PWA, chroma key, OBS, streaming, QR code, penalty cards, cartões IPF, tarjetas IPF, cronômetro, timer, good lift, no lift" />
+        <meta key="keywords" name="keywords" content="referee lights, powerlifting, IPF, referee light system, luzes de arbitragem, sistema de arbitragem, luces de arbitraje, jueces powerlifting, competition management, real-time, open source, PWA, OBS, streaming, QR code, penalty cards, cartões IPF, tarjetas IPF, cronômetro, timer, good lift, no lift" />
         <meta key="robots" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <script
           type="application/ld+json"
@@ -270,13 +270,13 @@ export default function HomePage() {
                 'https://refereelights.app/screenshots/display.jpg',
                 'https://refereelights.app/screenshots/admin.jpg',
                 'https://refereelights.app/screenshots/display-2.jpg',
-                'https://refereelights.app/screenshots/cromakey.jpg',
+                'https://refereelights.app/screenshots/legend-overlay.jpg',
               ],
               featureList: [
                 'Real-time referee light synchronization',
                 'IPF cards (red, blue, yellow)',
                 'Competition timer and interval management',
-                'Chroma key overlay for broadcasting',
+                'Transparent broadcast legend for OBS',
                 'QR code referee access',
                 'Progressive Web App (PWA)',
                 'Multi-language support (PT, EN, ES)',
@@ -472,11 +472,11 @@ export default function HomePage() {
             className="ss-showcase"
             style={{ maxWidth: 1000, margin: '0 auto', position: 'relative', height: 'clamp(380px, 55vw, 650px)' }}
           >
-            {/* Chroma key (green) — center top, 50% higher than the pair */}
+            {/* Legenda para transmissão — center top, 50% higher than the pair */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/screenshots/cromakey.jpg"
-              alt="Chroma Key — OBS Overlay"
+              src="/screenshots/legend-overlay.jpg"
+              alt="Referee Lights OBS overlay"
               className="ss-card ss-front"
               style={{
                 position: 'absolute',

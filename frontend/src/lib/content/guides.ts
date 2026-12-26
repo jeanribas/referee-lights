@@ -80,7 +80,7 @@ const EN: Record<GuideSlug, Guide> = {
         paragraphs: [
           'Each referee taps GOOD LIFT for a white light, or card 1, 2 or 3 for a red light. There is no separate NO LIFT button: the card gives the red light and its reason. A referee can change the vote until the lights are shown.',
           'The three lights appear together once all three referees have voted. Until then, each vote shows as a pending ring on the admin panel, and its color stays hidden.',
-          'Two matching votes decide the result in the app: two white lights are a good lift; two red lights are no lift. The optional automatic key presses (F1 and F10) use this same rule.',
+          'Two matching votes decide the result in the app: two white lights are a good lift; two red lights are no lift.',
           'A referee can mark up to three numbered cards. The app shows them as colored squares: 1 is red, 2 is blue and 3 is yellow. Cards are recorded only on red lights and shown after the reveal.',
           'The decision clears by itself 10 seconds after it appears, and the next attempt starts with the timer back at 60 seconds.',
         ],
@@ -89,7 +89,7 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'equipment',
         title: 'What you need',
         paragraphs: [
-          'The app runs in the browser, so the list is about screens and connections, not software to buy.',
+          'The app runs in the browser. You need screens, phones and a connection.',
         ],
         table: {
           head: ['Item', 'What it is for'],
@@ -122,7 +122,7 @@ const EN: Record<GuideSlug, Guide> = {
           'Open the admin panel and create a session. It gives you a room code and an admin PIN. Write both down.',
           'On the admin panel, click Open Display and set it to full screen on the TV. If the TV is on another computer, copy that address to it.',
           'Show each referee their QR code. The referee scans it with the phone camera and the console opens in the browser.',
-          'Run a test attempt: the three referees vote, the lights appear together on the display, and the decision clears after 10 seconds.',
+          'Run a test attempt with all three referees.',
           'Set the timer on the admin panel. The main timer beeps in the last 10 seconds, and the interval countdown does too.',
           'Click once anywhere on the display page before the competition. Browsers only play sound after a click or a key press.',
         ],
@@ -137,14 +137,14 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'check',
         title: 'Check before the first attempt',
         paragraphs: [
-          'Run this list on the day, with the real phones and the real screen. A test at your desk is not enough.',
+          'Run this list on the day, with the real phones and the real screen.',
         ],
         bullets: [
           'Each QR code opens the correct console: left, center and right.',
-          'Each vote shows as a pending ring on the admin panel, and its color appears only when the three lights are shown.',
+          'A vote from each of the three positions reaches the panel.',
           'The display is full screen, and the lights can be read from the platform.',
-          'The lights appear on the display once all three have voted, and they clear 10 seconds later on their own.',
-          'The timer counts 60 seconds, and the sound plays after the first click.',
+          'The test decision shows on the display.',
+          'The timer counts 60 seconds and the sound comes out of the display.',
           'The room code and PIN are written down, and a second device has the admin panel open.',
         ],
       },
@@ -170,10 +170,6 @@ const EN: Record<GuideSlug, Guide> = {
         a: 'Yes. The display is a web page, so it works on any screen that a browser can show full screen. Open the page in the browser of the device connected to the TV, then turn on full screen.',
       },
       {
-        q: 'Why does the display page stay silent?',
-        a: 'Browsers block sound until the page receives a click or a key press. Click once on the display page before the first attempt.',
-      },
-      {
         q: 'What if the computer restarts in the middle of the competition?',
         a: 'Open the admin panel again and join the existing session with the room code and the PIN. Then reopen the display page, and send the QR codes again to any referee whose page was closed.',
       },
@@ -182,88 +178,66 @@ const EN: Record<GuideSlug, Guide> = {
   'obs-overlay': {
     navLabel: 'OBS overlay',
     metaTitle: 'Powerlifting OBS Overlay: Lights, Countdown',
-    metaDescription:
-      'Add referee lights and the interval countdown to a live stream: the legend page as an OBS browser source, cropping, background and a delay check.',
+    metaDescription: 'Add referee lights and the interval countdown to your stream: the legend page as an OBS Browser Source with a transparent background, step by step.',
     h1: 'Powerlifting OBS overlay: lights and interval countdown on your live stream',
-    subtitle:
-      'The legend screen is built for broadcast. Set it up once for the room, add it to OBS, then test it with a real vote before the stream goes live.',
+    subtitle: 'The legend is the screen made for the stream. Add it to OBS once and test it with a real vote before going live.',
     sections: [
       {
         id: 'legend',
-        title: 'What the legend screen shows',
+        title: 'What the legend shows',
         paragraphs: [
-          'The legend screen shows the three referee lights and the interval countdown. The 60-second attempt clock appears on the display, not on the legend. The legend is a second view of the same room, so every vote and every countdown change reaches it in real time.',
-          'Settings are saved per room. When you click Save on the legend, the look applies to every legend in that room, so a reload or a second source shows the same result.',
-          'Before going live, click Hide frames and Hide dashed line, then click Save. The page also has a footer with “Open Source” and “assist.com.br”, so frame the bottom of the source as well as the top bar. Then only the lights and the interval countdown remain. Check that the room code in the address matches your display: a legend from another room shows another meet.',
-        ],
-      },
-      {
-        id: 'open',
-        title: 'Open the legend for your room',
-        steps: [
-          'In the admin panel, click Open Legend. The page opens with the room code and the PIN in its address.',
-          'Choose the look: background color, countdown color (labelled Timer in the palette), digit format (mm:ss or hh:mm:ss), the dashed line and the frames.',
-          'Click Save. The look is stored for the room.',
-        ],
-      },
-      {
-        id: 'obs',
-        title: 'Add it to OBS',
-        steps: [
-          'In OBS, add a Browser Source to the scene.',
-          'Paste the legend address. Copy it from the browser’s address bar, so the room code and PIN are in it.',
-          'Crop the top bar and the footer: hold Alt and drag the top and bottom edges of the source. The bar is the control strip of the app and should stay out of the stream.',
-          'Place the source over the video, or in the lower band of the scene where you want the lights and the countdown.',
-          'To change the look during the stream, right-click the source, choose Interact, make the change and click Save.',
-        ],
-      },
-      {
-        id: 'background',
-        title: 'Background: transparent or solid',
-        paragraphs: [
-          'The legend starts with a transparent background. If the scene already has an image or video behind the lights, keep it that way.',
-          'If you need a solid background to key out, click Background color, choose green under Custom color and click Save. Then apply OBS’s Chroma Key filter with that green. Avoid red, white, blue and yellow: the key would erase lights or cards. The capture below uses a green background.',
+          'The legend shows the three referee lights, with their cards, and the interval countdown, on a transparent background.',
+          'The display screen is for the audience in the room and also shows the 60-second attempt clock. The legend does not show that clock: it is only for the stream.',
         ],
         image: {
           src: '/screenshots/guides/legend-en.jpg',
           width: 1280,
           height: 720,
-          alt: 'Legend screen on a green background, with two white lights, one red light with its card and the interval countdown',
-          caption: 'Legend screen on a green background, ready for Chroma Key.',
+          alt: 'Legend over a dark video scene: two white lights, one red light with its card and the interval countdown',
+          caption: 'The legend over a video scene: only the lights and the countdown appear.',
         },
       },
       {
-        id: 'delay',
-        title: 'Test the delay before going live',
-        paragraphs: [
-          'Open OBS on the computer you will use on the day, with the same scene and the same source. Then run a short private stream or a local recording.',
-          'Ask a referee to vote, then compare the moment the light changes on the display with the moment it appears in the recording. That gap is the delay of your setup: the browser, the network and your streaming service all add to it.',
-          'Run the test on the connection you will use on the day. A test on a different connection won’t tell you much.',
+        id: 'obs',
+        title: 'Add it to OBS, step by step',
+        steps: [
+          'In the admin panel, click Open Legend. Copy the address from the browser’s address bar: it carries the room code and the PIN.',
+          'In OBS, add a Browser Source to the scene and paste that address.',
+          'Trim the edges: hold Alt and drag the top and bottom of the source, to leave out the control bar and the “Open Source” footer.',
+          'Place the source over the video. The background is transparent, so there is nothing else to cut out.',
         ],
       },
       {
-        id: 'steady',
-        title: 'Keep the stream steady',
-        bullets: [
-          'You do not need to keep a browser tab open: the Browser Source loads the legend inside OBS.',
-          'The legend asks the browser to keep the screen awake while the page is open.',
-          'Check the crop again whenever you change the scene or the canvas resolution.',
-          'Show the display page to the audience in the room, and use the legend only for the stream.',
+        id: 'look',
+        title: 'Adjust the look',
+        steps: [
+          'Click Hide frames and Hide dashed line so that nothing shows before a decision.',
+          'To change the countdown color, open Background color and use the field labelled Timer. The Digits button switches between mm:ss and hh:mm:ss.',
+          'Click Save. The look is stored for the room. Inside OBS, the same buttons are reached by right-clicking the source and choosing Interact.',
+        ],
+      },
+      {
+        id: 'test',
+        title: 'Test before going live',
+        steps: [
+          'On the computer you will use on the day, start a local recording in OBS.',
+          'Ask the referees to vote and check that the lights show up in the recording.',
+          'Compare the moment they light on the display with the moment in the recording: that is the delay of your setup.',
         ],
       },
     ],
     questions: [
       {
-        q: 'Does the browser source need internet?',
-        a: 'In the online version, yes: the legend loads from the server, so the computer running OBS must be able to reach it. With the Windows package, the address is on the local network, so OBS has to run on a machine that can reach that address on the same network.',
+        q: 'Does the Browser Source need internet?',
+        a: 'In the online version, yes: the legend loads from the server. With the Windows package, the address is on the local network, so the computer running OBS has to be on that network.',
       },
       {
-        q: 'Can the admin panel stay on the same computer as OBS?',
-        a: 'Yes. The admin panel and OBS run in separate windows on the same computer. The lights come from the referees, not from the OBS scene, so both just need to use the same room code.',
+        q: 'Can OBS run on the same computer as the admin panel?',
+        a: 'Yes. They run in separate windows on the same computer.',
       },
       {
-        q: 'What do I do if the lights stop updating in the stream?',
-        a: 'If the lights stop, open the source properties in OBS, use “Refresh cache of current page” and cast a test vote. To see the connection status, use Interact.',
+        q: 'What if the lights stop updating in the stream?',
+        a: 'Open the source properties in OBS, use “Refresh cache of current page” and cast a test vote. To see the connection status, use Interact.',
       },
     ],
   },
@@ -380,7 +354,7 @@ const PT: Record<GuideSlug, Guide> = {
         paragraphs: [
           'Cada árbitro toca em GOOD LIFT para a luz branca, ou no cartão 1, 2 ou 3 para a luz vermelha. Não há um botão NO LIFT: o cartão já dá a luz vermelha e mostra o motivo. Enquanto as luzes não forem mostradas, o árbitro pode mudar o voto.',
           'As três luzes aparecem juntas depois que os três votam. Até lá, cada voto aparece como um anel pendente no painel administrativo, e a cor fica oculta.',
-          'Dois votos iguais decidem no app: duas luzes brancas validam o movimento; duas vermelhas invalidam. O envio automático de teclas (F1 e F10), opcional, usa a mesma regra.',
+          'Dois votos iguais decidem no app: duas luzes brancas validam o movimento; duas vermelhas invalidam.',
           'O árbitro pode marcar até três cartões numerados. O app mostra cada um como um quadrado colorido: 1 é vermelho, 2 é azul e 3 é amarelo. Os cartões são registrados só nas luzes vermelhas e aparecem depois da revelação.',
           'A decisão some sozinha 10 segundos depois de aparecer, e a próxima tentativa começa com o cronômetro de volta em 60 segundos.',
         ],
@@ -389,7 +363,7 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'equipamento',
         title: 'O que levar',
         paragraphs: [
-          'O app roda no navegador, então a lista é sobre telas e conexões, não sobre software para comprar.',
+          'O app roda no navegador. Você precisa de telas, celulares e conexão.',
         ],
         table: {
           head: ['Item', 'Para que serve'],
@@ -422,7 +396,7 @@ const PT: Record<GuideSlug, Guide> = {
           'Abra o painel e crie a sessão. Ele gera o código da sala e o PIN administrativo. Anote os dois.',
           'No painel, clique em “Ir para Display” e coloque em tela cheia na TV. Se a TV está em outro computador, copie esse endereço para ele.',
           'Mostre a cada árbitro o seu QR Code. Ele aponta a câmera do celular e o console abre no navegador.',
-          'Faça uma tentativa de teste: os três árbitros votam, e as luzes aparecem juntas na tela de exibição.',
+          'Faça uma tentativa de teste com os três árbitros.',
           'Ajuste o cronômetro no painel. O principal emite bipes nos últimos 10 segundos, e a contagem do intervalo também.',
           'Clique uma vez na tela de exibição antes da competição. Os navegadores só tocam som depois de um clique ou de uma tecla.',
         ],
@@ -437,14 +411,14 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'conferencia',
         title: 'Conferência antes da primeira tentativa',
         paragraphs: [
-          'Faça esta lista no dia, com os celulares e a tela reais. Testar na mesa do escritório não basta.',
+          'Faça esta lista no dia, com os celulares e a tela reais.',
         ],
         bullets: [
           'Cada QR Code abre o console certo: esquerda, centro e direita.',
-          'Cada voto aparece como um anel pendente no painel, e a cor só aparece quando as três luzes são mostradas.',
+          'O voto das três posições chega ao painel.',
           'A tela de exibição está em tela cheia e as luzes podem ser lidas da plataforma.',
-          'As luzes aparecem na tela depois que os três votam, e somem sozinhas 10 segundos depois.',
-          'O cronômetro conta 60 segundos, e o som toca depois do primeiro clique.',
+          'A decisão do teste aparece na tela de exibição.',
+          'O cronômetro conta 60 segundos e o som sai pela tela de exibição.',
           'O código da sala e o PIN estão anotados, e há um segundo aparelho com o painel aberto.',
         ],
       },
@@ -470,10 +444,6 @@ const PT: Record<GuideSlug, Guide> = {
         a: 'Pode. A tela de exibição é uma página web, então funciona em qualquer tela que um navegador consiga mostrar em tela cheia. Abra a página no navegador do aparelho ligado à TV e ative a tela cheia.',
       },
       {
-        q: 'Por que a tela de exibição não toca nenhum som?',
-        a: 'Porque o navegador bloqueia o som até a página receber um clique ou uma tecla. Clique uma vez na tela de exibição antes da primeira tentativa.',
-      },
-      {
         q: 'E se o computador reiniciar no meio da competição?',
         a: 'Abra o painel de novo e entre na sessão existente com o código da sala e o PIN. Depois reabra a tela de exibição e, se alguma página de árbitro foi fechada, envie o QR Code de novo para aquele árbitro.',
       },
@@ -482,88 +452,66 @@ const PT: Record<GuideSlug, Guide> = {
   'obs-overlay': {
     navLabel: 'Overlay no OBS',
     metaTitle: 'Overlay OBS powerlifting: luzes e intervalo',
-    metaDescription:
-      'Leve as luzes e a contagem do intervalo para a live: a legenda como fonte de navegador no OBS, recorte, fundo e teste de atraso.',
+    metaDescription: 'Leve as luzes e a contagem do intervalo para a live: a legenda como Fonte de Navegador no OBS, com fundo transparente, passo a passo.',
     h1: 'Overlay de powerlifting no OBS: luzes e contagem do intervalo na sua live',
-    subtitle:
-      'A tela de legenda foi feita para transmissão. Configure uma vez por sala, adicione no OBS e teste com um voto real antes de entrar no ar.',
+    subtitle: 'A legenda é a tela feita para a transmissão. Adicione no OBS uma vez e teste com um voto real antes de entrar no ar.',
     sections: [
       {
         id: 'legenda',
         title: 'O que a legenda mostra',
         paragraphs: [
-          'A tela de legenda mostra as três luzes dos árbitros e a contagem do intervalo. O minuto da tentativa aparece no display, não na legenda. A legenda é uma segunda visão da mesma sala: cada voto e cada mudança no intervalo chegam a ela em tempo real.',
-          'As configurações ficam salvas por sala. Ao clicar em Salvar na legenda, o visual vale para todas as legendas daquela sala, então um recarregamento ou uma segunda fonte mostram o mesmo resultado.',
-          'Antes de entrar no ar, clique em “Ocultar Molduras” e “Ocultar Linha” e depois em Salvar. A página também tem um rodapé com “Open Source” e “assist.com.br”, então enquadre a parte de baixo da fonte, além da barra de cima. Assim só ficam as luzes e a contagem do intervalo. Confira se o código da sala no endereço é o mesmo da sua tela de exibição: uma legenda de outra sala mostra outra competição.',
-        ],
-      },
-      {
-        id: 'abrir',
-        title: 'Abra a legenda da sua sala',
-        steps: [
-          'No painel administrativo, clique no botão Legenda. A página abre com o código da sala e o PIN no endereço.',
-          'Escolha o visual: cor de fundo, cor da contagem (na paleta, “Cronômetro”), formato dos dígitos (mm:ss ou hh:mm:ss), linha tracejada e molduras.',
-          'Clique em Salvar. O visual fica gravado para a sala.',
-        ],
-      },
-      {
-        id: 'obs',
-        title: 'Adicione no OBS',
-        steps: [
-          'No OBS, adicione uma Fonte de Navegador à cena.',
-          'Cole o endereço da legenda. Copie-o da barra de endereço do navegador, para que o código da sala e o PIN estejam nele.',
-          'Recorte a barra superior e o rodapé: segure Alt e arraste as bordas de cima e de baixo da fonte. A barra é o painel de controle do app e deve ficar fora da transmissão.',
-          'Posicione a fonte sobre o vídeo, ou na faixa inferior da cena, onde as luzes e a contagem devem aparecer.',
-          'Para mudar o visual durante a live, clique com o botão direito na fonte, escolha Interagir, faça a mudança e clique em Salvar.',
-        ],
-      },
-      {
-        id: 'fundo',
-        title: 'Fundo: transparente ou sólido',
-        paragraphs: [
-          'A legenda começa com fundo transparente. Se a cena já tem imagem ou vídeo por baixo das luzes, mantenha assim.',
-          'Se você precisar de um fundo sólido para recortar, clique em “Cor de Fundo”, escolha verde em “Cor custom” e clique em Salvar. Depois aplique o filtro Chroma Key do OBS com esse verde. Evite vermelho, branco, azul e amarelo: o filtro apagaria luzes ou cartões. A captura abaixo usa fundo verde.',
+          'A legenda mostra as três luzes dos árbitros, com os cartões, e a contagem do intervalo, sobre fundo transparente.',
+          'A tela de exibição é para o público do local e mostra também o cronômetro de 60 segundos da tentativa. A legenda não mostra esse cronômetro: ela serve só para a transmissão.',
         ],
         image: {
           src: '/screenshots/guides/legend-pt.jpg',
           width: 1280,
           height: 720,
-          alt: 'Tela de legenda sobre fundo verde, com duas luzes brancas, uma vermelha com o cartão e a contagem do intervalo',
-          caption: 'Tela de legenda sobre fundo verde, pronta para o Chroma Key.',
+          alt: 'Legenda sobre uma cena de vídeo escura: duas luzes brancas, uma vermelha com o cartão e a contagem do intervalo',
+          caption: 'A legenda sobre uma cena de vídeo: só aparecem as luzes e a contagem.',
         },
       },
       {
-        id: 'atraso',
-        title: 'Teste o atraso antes de entrar no ar',
-        paragraphs: [
-          'Abra o OBS no computador que será usado no dia, com a mesma cena e a mesma fonte. Faça uma transmissão privada curta ou uma gravação local.',
-          'Peça um voto a um árbitro e compare o momento em que a luz muda na tela de exibição com o momento em que ela aparece na gravação. Essa diferença é o atraso da sua montagem: o navegador, a rede e o serviço de transmissão somam tempo.',
-          'Faça o teste com a conexão que será usada no dia. Um teste em outra conexão não diz nada sobre a sua.',
+        id: 'obs',
+        title: 'Coloque no OBS, passo a passo',
+        steps: [
+          'No painel, clique em “Legenda”. Copie o endereço da barra do navegador: ele leva o código da sala e o PIN.',
+          'No OBS, adicione uma Fonte de Navegador à cena e cole esse endereço.',
+          'Apare as bordas: segure Alt e arraste o topo e a base da fonte, para deixar de fora a barra de controles e o rodapé “Open Source”.',
+          'Posicione a fonte sobre o vídeo. O fundo é transparente, então não há mais nada para recortar.',
         ],
       },
       {
-        id: 'estavel',
-        title: 'Para a transmissão ficar estável',
-        bullets: [
-          'Não é preciso deixar aba aberta no navegador: a Fonte de Navegador carrega a legenda dentro do OBS.',
-          'A legenda pede ao navegador que mantenha a tela acesa enquanto a página estiver aberta.',
-          'Confira o recorte de novo sempre que mudar a cena ou a resolução da tela do OBS.',
-          'Mostre a tela de exibição para a plateia na sala, e use a legenda só para a transmissão.',
+        id: 'aparencia',
+        title: 'Ajuste a aparência',
+        steps: [
+          'Clique em “Ocultar Molduras” e “Ocultar Linha” para não aparecer nada antes da decisão.',
+          'Para mudar a cor da contagem, abra “Cor de Fundo” e use o campo “Cronômetro”. O botão “Dígitos” alterna entre mm:ss e hh:mm:ss.',
+          'Clique em “Salvar”. A aparência fica gravada na sala. Dentro do OBS, os mesmos botões aparecem com o botão direito na fonte, em Interagir.',
+        ],
+      },
+      {
+        id: 'teste',
+        title: 'Teste antes de entrar no ar',
+        steps: [
+          'No computador que será usado no dia, comece uma gravação local no OBS.',
+          'Peça o voto dos árbitros e confira se as luzes aparecem na gravação.',
+          'Compare o momento em que elas acendem na exibição com o momento na gravação: essa é a diferença da sua montagem.',
         ],
       },
     ],
     questions: [
       {
-        q: 'A fonte de navegador precisa de internet?',
-        a: 'Na versão online, sim: a legenda carrega do servidor, então o computador com o OBS precisa alcançá-lo. No pacote do Windows, o endereço fica na rede local, e o OBS precisa estar numa máquina que alcance esse endereço na mesma rede.',
+        q: 'A Fonte de Navegador precisa de internet?',
+        a: 'Na versão online, sim: a legenda carrega do servidor. No pacote do Windows, o endereço fica na rede local, então o computador do OBS precisa estar nessa rede.',
       },
       {
-        q: 'Posso deixar o painel administrativo no mesmo computador do OBS?',
-        a: 'Pode. O painel e o OBS rodam em janelas separadas no mesmo computador. As luzes vêm dos árbitros, e não da cena do OBS, então os dois só precisam usar o mesmo código de sala.',
+        q: 'O OBS pode ficar no mesmo computador do painel?',
+        a: 'Pode. Os dois ficam em janelas separadas no mesmo computador.',
       },
       {
-        q: 'O que faço se as luzes pararem de mudar na transmissão?',
-        a: 'Se as luzes pararem, abra as propriedades da fonte no OBS, use “Atualizar cache da página atual” e faça um voto de teste. Para ver o status da conexão, use Interagir.',
+        q: 'E se as luzes pararem de mudar na transmissão?',
+        a: 'Abra as propriedades da fonte no OBS, use “Atualizar cache da página atual” e faça um voto de teste. Para ver o status da conexão, use Interagir.',
       },
     ],
   },
@@ -680,7 +628,7 @@ const ES: Record<GuideSlug, Guide> = {
         paragraphs: [
           'Cada juez toca GOOD LIFT para la luz blanca, o la tarjeta 1, 2 o 3 para la luz roja. No hay un botón NO LIFT: la tarjeta ya da la luz roja e indica el motivo. Mientras las luces no se hayan mostrado, el juez puede cambiar su voto.',
           'Las tres luces aparecen juntas cuando los tres han votado. Hasta entonces, cada voto aparece como un anillo pendiente en el panel de administración, y el color queda oculto.',
-          'Dos votos iguales deciden en la app: dos luces blancas dan el levantamiento por válido, y dos rojas lo dan por no válido. El envío automático de teclas (F1 y F10), opcional, usa esta misma regla.',
+          'Dos votos iguales deciden en la app: dos luces blancas dan el levantamiento por válido, y dos rojas lo dan por no válido.',
           'El juez puede marcar hasta tres tarjetas numeradas. La app las muestra como cuadrados de color: 1 es rojo, 2 es azul y 3 es amarillo. Las tarjetas solo se registran en las luces rojas y aparecen después de la revelación.',
           'La decisión desaparece sola 10 segundos después de aparecer, y el siguiente intento empieza con el cronómetro de nuevo en 60 segundos.',
         ],
@@ -689,7 +637,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'equipo',
         title: 'Qué necesitas',
         paragraphs: [
-          'La app se ejecuta en el navegador, así que la lista trata de pantallas y conexiones, no de software para comprar.',
+          'La app se ejecuta en el navegador. Necesitas pantallas, celulares y conexión.',
         ],
         table: {
           head: ['Elemento', 'Para qué sirve'],
@@ -722,7 +670,7 @@ const ES: Record<GuideSlug, Guide> = {
           'Abre el panel y crea la sesión. Te dará un código de sala y un PIN de administrador. Anota los dos.',
           'En el panel, haz clic en “Abrir display” y ponlo a pantalla completa en la TV. Si la TV está en otra computadora, copia allí esa dirección.',
           'Muestra a cada juez su código QR. Lo escanea con la cámara del celular y la consola se abre en el navegador.',
-          'Haz un intento de prueba: los tres jueces votan y las luces aparecen juntas en la pantalla de exhibición.',
+          'Haz un intento de prueba con los tres jueces.',
           'Ajusta el cronómetro en el panel. El principal emite pitidos en los últimos 10 segundos, y la cuenta del intervalo también.',
           'Haz clic una vez en la pantalla de exhibición antes de la competencia. Los navegadores solo reproducen sonido después de un clic o de una tecla.',
         ],
@@ -737,14 +685,14 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'revision',
         title: 'Revisión antes del primer intento',
         paragraphs: [
-          'Haz esta lista el día de la competencia, con los celulares y la pantalla reales. Probar solo en la oficina no basta.',
+          'Haz esta lista el día de la competencia, con los celulares y la pantalla reales.',
         ],
         bullets: [
           'Cada código QR abre la consola correcta: izquierda, centro y derecha.',
-          'Cada voto aparece como un anillo pendiente en el panel, y el color solo se ve cuando aparecen las tres luces.',
+          'El voto de las tres posiciones llega al panel.',
           'La pantalla de exhibición está a pantalla completa y las luces se pueden leer desde la plataforma.',
-          'Las luces aparecen en la pantalla cuando los tres han votado, y desaparecen solas 10 segundos después.',
-          'El cronómetro cuenta 60 segundos, y el sonido se oye después del primer clic.',
+          'La decisión de la prueba aparece en la pantalla de exhibición.',
+          'El cronómetro cuenta 60 segundos y el sonido sale por la pantalla de exhibición.',
           'El código de sala y el PIN están anotados, y hay un segundo dispositivo con el panel abierto.',
         ],
       },
@@ -770,10 +718,6 @@ const ES: Record<GuideSlug, Guide> = {
         a: 'Sí. La pantalla de exhibición es una página web, así que funciona en cualquier pantalla que un navegador pueda mostrar a pantalla completa. Abre la página en el navegador del equipo conectado a la TV y activa la pantalla completa.',
       },
       {
-        q: '¿Por qué la pantalla de exhibición no reproduce ningún sonido?',
-        a: 'Porque el navegador bloquea el sonido hasta que la página recibe un clic o una tecla. Haz clic una vez en la pantalla de exhibición antes del primer intento.',
-      },
-      {
         q: '¿Y si la computadora se reinicia en medio de la competencia?',
         a: 'Vuelve a abrir el panel y entra en la sesión existente con el código de sala y el PIN. Luego reabre la pantalla de exhibición y, si alguna página de juez se cerró, envía de nuevo el código QR a ese juez.',
       },
@@ -782,88 +726,66 @@ const ES: Record<GuideSlug, Guide> = {
   'obs-overlay': {
     navLabel: 'Overlay en OBS',
     metaTitle: 'Overlay OBS powerlifting: luces y intervalo',
-    metaDescription:
-      'Lleva las luces y la cuenta del intervalo al directo: la leyenda como fuente de navegador en OBS, recorte, fondo y prueba de retardo.',
+    metaDescription: 'Lleva las luces y la cuenta del intervalo al directo: la leyenda como Fuente de navegador en OBS, con fondo transparente, paso a paso.',
     h1: 'Overlay de powerlifting en OBS: luces y cuenta del intervalo en tu directo',
-    subtitle:
-      'La pantalla de leyenda está pensada para transmisión. Configúrala una vez por sala, agrégala a OBS y prueba con un voto real antes de salir al aire.',
+    subtitle: 'La leyenda es la pantalla hecha para la transmisión. Agrégala a OBS una vez y prueba con un voto real antes de salir al aire.',
     sections: [
       {
         id: 'leyenda',
         title: 'Qué muestra la leyenda',
         paragraphs: [
-          'La pantalla de leyenda muestra las tres luces de los jueces y la cuenta del intervalo. El minuto del intento aparece en la pantalla de exhibición, no en la leyenda. La leyenda es una segunda vista de la misma sala: cada voto y cada cambio del intervalo llegan en tiempo real.',
-          'La configuración queda guardada por sala. Al hacer clic en Guardar en la leyenda, el aspecto vale para todas las leyendas de esa sala, así que una recarga o una segunda fuente muestran el mismo resultado.',
-          'Antes de salir al aire, haz clic en “Ocultar marcos” y “Ocultar línea” y después en Guardar. La página también tiene un pie con “Open Source” y “assist.com.br”, así que encuadra la parte de abajo de la fuente, además de la barra de arriba. Así solo quedan las luces y la cuenta del intervalo. Revisa que el código de sala de la dirección coincida con tu pantalla de exhibición: una leyenda de otra sala muestra otra competencia.',
-        ],
-      },
-      {
-        id: 'abrir',
-        title: 'Abre la leyenda de tu sala',
-        steps: [
-          'En el panel de administración, haz clic en “Abrir leyenda”. La página se abre con el código de sala y el PIN en la dirección.',
-          'Elige el aspecto: color de fondo, color de la cuenta (en la paleta, “Cronómetro”), formato de los dígitos (mm:ss o hh:mm:ss), línea punteada y marcos.',
-          'Haz clic en Guardar. El aspecto queda grabado para la sala.',
-        ],
-      },
-      {
-        id: 'obs',
-        title: 'Agrégala en OBS',
-        steps: [
-          'En OBS, agrega una Fuente de navegador a la escena.',
-          'Pega la dirección de la leyenda. Cópiala de la barra de direcciones del navegador, para que el código de sala y el PIN estén incluidos.',
-          'Recorta la barra superior y el pie: mantén Alt y arrastra los bordes de arriba y de abajo de la fuente. La barra es el panel de control de la app y debe quedar fuera de la transmisión.',
-          'Coloca la fuente sobre el video, o en la franja inferior de la escena, donde deben aparecer las luces y la cuenta.',
-          'Para cambiar el aspecto durante el directo, haz clic derecho en la fuente, elige Interactuar, haz el cambio y pulsa Guardar.',
-        ],
-      },
-      {
-        id: 'fondo',
-        title: 'Fondo: transparente o sólido',
-        paragraphs: [
-          'La leyenda empieza con fondo transparente. Si la escena ya tiene una imagen o un video detrás de las luces, déjalo así.',
-          'Si necesitas un fondo sólido para recortar, haz clic en “Color de fondo”, elige verde en “Color personalizado” y haz clic en Guardar. Después aplica el filtro Chroma Key de OBS con ese verde. Evita rojo, blanco, azul y amarillo: el filtro borraría luces o tarjetas. La captura de abajo usa fondo verde.',
+          'La leyenda muestra las tres luces de los jueces, con las tarjetas, y la cuenta del intervalo, sobre fondo transparente.',
+          'La pantalla de exhibición es para el público del lugar y muestra además el reloj de 60 segundos del intento. La leyenda no muestra ese reloj: sirve solo para la transmisión.',
         ],
         image: {
           src: '/screenshots/guides/legend-es.jpg',
           width: 1280,
           height: 720,
-          alt: 'Pantalla de leyenda sobre fondo verde, con dos luces blancas, una roja con su tarjeta y la cuenta del intervalo',
-          caption: 'Pantalla de leyenda sobre fondo verde, lista para el Chroma Key.',
+          alt: 'Leyenda sobre una escena de video oscura: dos luces blancas, una roja con su tarjeta y la cuenta del intervalo',
+          caption: 'La leyenda sobre una escena de video: solo aparecen las luces y la cuenta.',
         },
       },
       {
-        id: 'retardo',
-        title: 'Prueba el retardo antes de salir al aire',
-        paragraphs: [
-          'Abre OBS en la computadora que usarás el día de la competencia, con la misma escena y la misma fuente. Haz una transmisión privada corta o una grabación local.',
-          'Pide un voto a un juez y compara el momento en que la luz cambia en la pantalla de exhibición con el momento en que aparece en la grabación. Esa diferencia es el retardo de tu montaje: el navegador, la red y el servicio de transmisión suman tiempo.',
-          'Haz la prueba con la conexión que usarás el día. Una prueba con otra conexión no dice nada sobre la tuya.',
+        id: 'obs',
+        title: 'Agrégala a OBS, paso a paso',
+        steps: [
+          'En el panel, haz clic en “Abrir leyenda”. Copia la dirección de la barra del navegador: lleva el código de sala y el PIN.',
+          'En OBS, agrega una Fuente de navegador a la escena y pega esa dirección.',
+          'Recorta los bordes: mantén Alt y arrastra la parte de arriba y la de abajo de la fuente, para dejar fuera la barra de controles y el pie “Open Source”.',
+          'Coloca la fuente sobre el video. El fondo es transparente, así que no hay nada más que recortar.',
         ],
       },
       {
-        id: 'estable',
-        title: 'Para que la transmisión sea estable',
-        bullets: [
-          'No hace falta dejar una pestaña abierta en el navegador: la Fuente de navegador carga la leyenda dentro de OBS.',
-          'La leyenda pide al navegador que mantenga la pantalla encendida mientras la página esté abierta.',
-          'Revisa el recorte cada vez que cambies la escena o la resolución del lienzo.',
-          'Muestra la pantalla de exhibición al público de la sala, y usa la leyenda solo para el directo.',
+        id: 'aspecto',
+        title: 'Ajusta el aspecto',
+        steps: [
+          'Haz clic en “Ocultar marcos” y “Ocultar línea” para que no aparezca nada antes de la decisión.',
+          'Para cambiar el color de la cuenta, abre “Color de fondo” y usa el campo “Cronómetro”. El botón “Dígitos” alterna entre mm:ss y hh:mm:ss.',
+          'Haz clic en “Guardar”. El aspecto queda grabado en la sala. Dentro de OBS, los mismos botones aparecen con clic derecho en la fuente, en Interactuar.',
+        ],
+      },
+      {
+        id: 'prueba',
+        title: 'Prueba antes de salir al aire',
+        steps: [
+          'En la computadora que usarás ese día, inicia una grabación local en OBS.',
+          'Pide el voto de los jueces y revisa que las luces aparezcan en la grabación.',
+          'Compara el momento en que se encienden en la exhibición con el momento en la grabación: esa es la demora de tu montaje.',
         ],
       },
     ],
     questions: [
       {
-        q: '¿La fuente de navegador necesita internet?',
-        a: 'En la versión en línea, sí: la leyenda se carga desde el servidor, así que la computadora con OBS debe poder alcanzarlo. Con el paquete de Windows, la dirección está en la red local, y OBS tiene que funcionar en un equipo que llegue a esa dirección dentro de la misma red.',
+        q: '¿La Fuente de navegador necesita internet?',
+        a: 'En la versión en línea, sí: la leyenda se carga desde el servidor. Con el paquete de Windows, la dirección está en la red local, así que la computadora con OBS tiene que estar en esa red.',
       },
       {
-        q: '¿Puedo tener el panel de administración en la misma computadora que OBS?',
-        a: 'Sí. El panel y OBS funcionan en ventanas separadas en la misma computadora. Las luces vienen de los jueces y no de la escena de OBS, así que ambos solo necesitan usar el mismo código de sala.',
+        q: '¿OBS puede estar en la misma computadora que el panel?',
+        a: 'Sí. Funcionan en ventanas separadas en la misma computadora.',
       },
       {
-        q: '¿Qué hago si las luces dejan de cambiar en la transmisión?',
-        a: 'Si las luces se detienen, abre las propiedades de la fuente en OBS, usa “Actualizar caché de la página actual” y haz un voto de prueba. Para ver el estado de la conexión, usa Interactuar.',
+        q: '¿Y si las luces dejan de cambiar en la transmisión?',
+        a: 'Abre las propiedades de la fuente en OBS, usa “Actualizar caché de la página actual” y haz un voto de prueba. Para ver el estado de la conexión, usa Interactuar.',
       },
     ],
   },

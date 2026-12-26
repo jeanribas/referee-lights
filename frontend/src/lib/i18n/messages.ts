@@ -396,7 +396,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u{1F4F1}', title: 'Distribua os QR Codes', desc: 'Cada árbitro escaneia o QR Code correspondente (esquerdo, central, direito) com a câmera do celular. O console do árbitro abre direto no navegador — sem baixar aplicativo.' },
         { icon: '\u{1F4FA}', title: 'Abra o Display', desc: 'No painel admin, clique em "Ir para Display" e coloque essa tela no telão ou projetor. As luzes dos árbitros aparecem aqui em tempo real.' },
         { icon: '\u2705', title: 'Comece a competição', desc: 'Os árbitros votam pelo celular. As luzes (branca = válido, vermelha = inválido) aparecem no display quando todos votam. Use o timer e os intervalos pelo painel admin.' },
-        { icon: '\u{1F3A5}', title: 'Transmissão ao vivo (opcional)', desc: 'Abra a tela de Legenda/Chroma Key e capture no OBS Studio para sobrepor as luzes na sua live.' },
+        { icon: '\u{1F3A5}', title: 'Transmissão ao vivo (opcional)', desc: 'Abra a tela de legenda para transmissão e capture no OBS Studio para sobrepor as luzes na sua live.' },
       ],
       screensTitle: 'Telas da plataforma',
       screensSubtitle: 'Cada tela tem uma função específica. Clique para saber mais.',
@@ -404,7 +404,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { path: '/admin', title: 'Painel Admin', desc: 'Criar sessões, QR codes, timer, intervalos', href: '/admin' },
         { path: '/display', title: 'Display', desc: 'Luzes dos árbitros, timer e alertas sonoros', href: '/display' },
         { path: '/ref/:posição', title: 'Console do Árbitro', desc: 'Botões de voto e cartões IPF no celular', href: '/ref' },
-        { path: '/legend', title: 'Legenda / Chroma Key', desc: 'Overlay para transmissão ao vivo', href: '/legend' },
+        { path: '/legend', title: 'Legenda para transmissão', desc: 'Overlay para transmissão ao vivo', href: '/legend' },
         { path: '/timer', title: 'Cronômetro', desc: 'Painel standalone de timer e intervalos', href: '/timer' },
       ],
       featuresTitle: 'Por que usar o Referee Lights?',
@@ -412,7 +412,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u26A1', title: 'Tempo real', desc: 'Sincronização instantânea entre todos os dispositivos. Sem delay.' },
         { icon: '\u{1F4F1}', title: 'Sem instalar nada', desc: 'Funciona direto no navegador do celular. Os árbitros só escaneiam o QR Code.' },
         { icon: '\u{1F3F4}', title: 'Cartões IPF', desc: 'Vermelho (1), azul (2) e amarelo (3): o motivo da luz vermelha.' },
-        { icon: '\u{1F3A5}', title: 'Pronto para live', desc: 'Tela de chroma key para OBS Studio ou qualquer software de streaming.' },
+        { icon: '\u{1F3A5}', title: 'Pronto para live', desc: 'Legenda para OBS Studio ou qualquer software de streaming.' },
         { icon: '\u{1F512}', title: 'Sessões seguras', desc: 'PIN administrativo + tokens JWT rotativos para cada árbitro.' },
         { icon: '\u{1F30E}', title: '3 idiomas', desc: 'Português, inglês e espanhol com detecção automática.' },
       ],
@@ -465,7 +465,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Como uso as luzes na transmissão ao vivo (OBS)?',
-          a: 'A tela de Legenda/Chroma Key mostra as três luzes e a contagem do intervalo, com fundo transparente por padrão; o minuto da tentativa aparece no display. Adicione o endereço dela como Fonte de Navegador no OBS Studio ou em outro software de streaming. Se precisar de um fundo para recortar, escolha verde na legenda e aplique o filtro de chroma key.',
+          a: 'A tela de legenda para transmissão mostra as três luzes e a contagem do intervalo, com fundo transparente por padrão; o minuto da tentativa aparece no display. Adicione o endereço dela como Fonte de Navegador no OBS Studio ou em outro software de streaming.',
         },
         {
           q: 'Como reporto um bug ou peço uma funcionalidade?',
@@ -477,7 +477,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Qual a diferença do Referee Lights para outros sistemas de luzes?',
-          a: 'O Referee Lights é gratuito, roda direto no navegador sem instalar aplicativo, não exige cadastro e tem o código público no GitHub. Ele reúne em uma só plataforma as luzes, os cartões IPF, o cronômetro, o modo offline para Windows e o overlay de chroma key para transmissões — sem hardware dedicado e sem mensalidade.',
+          a: 'O Referee Lights é gratuito, roda direto no navegador sem instalar aplicativo, não exige cadastro e tem o código público no GitHub. Ele reúne em uma só plataforma as luzes, os cartões IPF, o cronômetro, o modo offline para Windows e a legenda para transmissão ao vivo — sem hardware dedicado e sem mensalidade.',
         },
       ],
     },
@@ -668,7 +668,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     legend: {
       metaDescription:
-        'Painel complementar com timer customizável, modo chroma key e status em tempo real para transmissões IPF.',
+        'Painel complementar com timer customizável, fundo transparente e status em tempo real para transmissões IPF.',
       title: 'Legenda',
       statusRoomSuffix: ' - Sala {roomId}',
       missingCredentials: 'Informe `roomId` e `pin` na URL para conectar.',
@@ -819,7 +819,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u{1F4F1}', title: 'Share the QR Codes', desc: 'Each referee scans their corresponding QR Code (left, center, right) with their phone camera. The referee console opens directly in the browser \u2014 no app download needed.' },
         { icon: '\u{1F4FA}', title: 'Open the Display', desc: 'In the admin panel, click "Open Display" and put this screen on the projector or TV. Referee lights appear here in real time.' },
         { icon: '\u2705', title: 'Start the competition', desc: 'Referees vote on their phones. The lights (white = valid, red = invalid) appear on the display once all votes are in. Use the timer and intervals from the admin panel.' },
-        { icon: '\u{1F3A5}', title: 'Live streaming (optional)', desc: 'Open the Legend/Chroma Key screen and capture it in OBS Studio to overlay referee decisions on your live stream.' },
+        { icon: '\u{1F3A5}', title: 'Live streaming (optional)', desc: 'Open the broadcast legend screen and capture it in OBS Studio to overlay referee decisions on your live stream.' },
       ],
       screensTitle: 'Platform screens',
       screensSubtitle: 'Each screen has a specific role. Click to learn more.',
@@ -827,7 +827,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { path: '/admin', title: 'Admin Panel', desc: 'Create sessions, QR codes, timer, intervals', href: '/admin' },
         { path: '/display', title: 'Display', desc: 'Referee lights, timer, and audio alerts', href: '/display' },
         { path: '/ref/:position', title: 'Referee Console', desc: 'Vote buttons and IPF cards on mobile', href: '/ref' },
-        { path: '/legend', title: 'Legend / Chroma Key', desc: 'Overlay for live broadcasting', href: '/legend' },
+        { path: '/legend', title: 'Broadcast legend', desc: 'Overlay for live broadcasting', href: '/legend' },
         { path: '/timer', title: 'Timer', desc: 'Standalone timer and interval panel', href: '/timer' },
       ],
       featuresTitle: 'Why use Referee Lights?',
@@ -835,7 +835,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u26A1', title: 'Real-time', desc: 'Instant synchronization across all devices. No delay.' },
         { icon: '\u{1F4F1}', title: 'No installation', desc: 'Works directly in the phone browser. Referees just scan the QR Code.' },
         { icon: '\u{1F3F4}', title: 'IPF Cards', desc: 'Red (1), blue (2) and yellow (3): the reason for a red light.' },
-        { icon: '\u{1F3A5}', title: 'Stream-ready', desc: 'Chroma key screen for OBS Studio or any streaming software.' },
+        { icon: '\u{1F3A5}', title: 'Stream-ready', desc: 'Broadcast legend for OBS Studio or any streaming software.' },
         { icon: '\u{1F512}', title: 'Secure sessions', desc: 'Admin PIN + rotating JWT tokens for each referee.' },
         { icon: '\u{1F30E}', title: '3 languages', desc: 'Portuguese, English, and Spanish with automatic detection.' },
       ],
@@ -888,7 +888,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How do I show the lights on a live stream (OBS)?',
-          a: 'The Legend/Chroma Key screen shows the three lights and the interval countdown on a transparent background by default; the 60-second attempt clock appears on the display. Add its address as a Browser Source in OBS Studio or other streaming software. If you need a background to key out, pick green on the legend and apply a chroma key filter.',
+          a: 'The broadcast legend screen shows the three lights and the interval countdown on a transparent background by default; the 60-second attempt clock appears on the display. Add its address as a Browser Source in OBS Studio or other streaming software.',
         },
         {
           q: 'How do I report a bug or request a feature?',
@@ -900,7 +900,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How is Referee Lights different from other referee light systems?',
-          a: 'Referee Lights is free, runs directly in the browser with no app install, requires no account, and its code is public on GitHub. It bundles the lights, IPF penalty cards, timer, offline Windows mode, and chroma key broadcast overlay into a single platform — no dedicated hardware and no subscription.',
+          a: 'Referee Lights is free, runs directly in the browser with no app install, requires no account, and its code is public on GitHub. It bundles the lights, IPF penalty cards, timer, offline Windows mode, and a broadcast legend into a single platform — no dedicated hardware and no subscription.',
         },
       ],
     },
@@ -1091,7 +1091,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     legend: {
       metaDescription:
-        'Companion screen with customizable timer, chroma key background, and real-time status for IPF broadcasts.',
+        'Companion screen with customizable timer, transparent background, and real-time status for IPF broadcasts.',
       title: 'Legend',
       statusRoomSuffix: ' - Room {roomId}',
       missingCredentials: 'Add `roomId` and `pin` to the URL to connect.',
@@ -1242,7 +1242,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u{1F4F1}', title: 'Distribuye los c\u00f3digos QR', desc: 'Cada juez escanea el c\u00f3digo QR correspondiente (izquierdo, central, derecho) con la c\u00e1mara de su celular. La consola del juez se abre directo en el navegador \u2014 sin descargar aplicaci\u00f3n.' },
         { icon: '\u{1F4FA}', title: 'Abre el Display', desc: 'En el panel admin, haz clic en "Abrir Display" y coloca esa pantalla en el proyector o televisor. Las luces de los jueces aparecen aqu\u00ed en tiempo real.' },
         { icon: '\u2705', title: 'Comienza la competencia', desc: 'Los jueces votan desde su celular. Las luces (blanca = v\u00e1lido, roja = inv\u00e1lido) aparecen en el display cuando todos votan. Usa el timer y los intervalos desde el panel admin.' },
-        { icon: '\u{1F3A5}', title: 'Transmisi\u00f3n en vivo (opcional)', desc: 'Abre la pantalla de Leyenda/Chroma Key y cap\u00farala en OBS Studio para superponer las luces en tu transmisi\u00f3n.' },
+        { icon: '\u{1F3A5}', title: 'Transmisi\u00f3n en vivo (opcional)', desc: 'Abre la pantalla de leyenda para transmisión y cap\u00farala en OBS Studio para superponer las luces en tu transmisi\u00f3n.' },
       ],
       screensTitle: 'Pantallas de la plataforma',
       screensSubtitle: 'Cada pantalla tiene una funci\u00f3n espec\u00edfica. Haz clic para saber m\u00e1s.',
@@ -1250,7 +1250,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { path: '/admin', title: 'Panel Admin', desc: 'Crear sesiones, c\u00f3digos QR, timer, intervalos', href: '/admin' },
         { path: '/display', title: 'Display', desc: 'Luces de los jueces, timer y alertas sonoras', href: '/display' },
         { path: '/ref/:posici\u00f3n', title: 'Consola del Juez', desc: 'Botones de voto y tarjetas IPF en el celular', href: '/ref' },
-        { path: '/legend', title: 'Leyenda / Chroma Key', desc: 'Overlay para transmisi\u00f3n en vivo', href: '/legend' },
+        { path: '/legend', title: 'Leyenda para transmisión', desc: 'Overlay para transmisi\u00f3n en vivo', href: '/legend' },
         { path: '/timer', title: 'Cron\u00f3metro', desc: 'Panel standalone de timer e intervalos', href: '/timer' },
       ],
       featuresTitle: '\u00bfPor qu\u00e9 usar Referee Lights?',
@@ -1258,7 +1258,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         { icon: '\u26A1', title: 'Tiempo real', desc: 'Sincronizaci\u00f3n instant\u00e1nea entre todos los dispositivos. Sin delay.' },
         { icon: '\u{1F4F1}', title: 'Sin instalar nada', desc: 'Funciona directo en el navegador del celular. Los jueces solo escanean el c\u00f3digo QR.' },
         { icon: '\u{1F3F4}', title: 'Tarjetas IPF', desc: 'Roja (1), azul (2) y amarilla (3): el motivo de la luz roja.' },
-        { icon: '\u{1F3A5}', title: 'Listo para streaming', desc: 'Pantalla de chroma key para OBS Studio o cualquier software de streaming.' },
+        { icon: '\u{1F3A5}', title: 'Listo para streaming', desc: 'Leyenda para OBS Studio o cualquier software de streaming.' },
         { icon: '\u{1F512}', title: 'Sesiones seguras', desc: 'PIN administrativo + tokens JWT rotativos para cada juez.' },
         { icon: '\u{1F30E}', title: '3 idiomas', desc: 'Portugu\u00e9s, ingl\u00e9s y espa\u00f1ol con detecci\u00f3n autom\u00e1tica.' },
       ],
@@ -1311,7 +1311,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfC\u00f3mo muestro las luces en una transmisi\u00f3n en vivo (OBS)?',
-          a: 'La pantalla de Leyenda/Chroma Key muestra las tres luces y la cuenta del intervalo, con fondo transparente por defecto; el minuto del intento aparece en la pantalla de exhibición. Agrega su dirección como Fuente de navegador en OBS Studio u otro software de streaming. Si necesitas un fondo para recortar, elige verde en la leyenda y aplica el filtro de chroma key.',
+          a: 'La pantalla de leyenda para transmisión muestra las tres luces y la cuenta del intervalo, con fondo transparente por defecto; el minuto del intento aparece en la pantalla de exhibición. Agrega su dirección como Fuente de navegador en OBS Studio u otro software de streaming.',
         },
         {
           q: '\u00bfC\u00f3mo reporto un error o pido una funcionalidad?',
@@ -1323,7 +1323,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfEn qu\u00e9 se diferencia Referee Lights de otros sistemas de luces?',
-          a: 'Referee Lights es gratuito, funciona directo en el navegador sin instalar aplicaciones, no exige registro y su c\u00f3digo es p\u00fablico en GitHub. Re\u00fane en una sola plataforma las luces, las tarjetas IPF, el cron\u00f3metro, el modo offline para Windows y el overlay de chroma key para transmisiones \u2014 sin hardware dedicado y sin mensualidades.',
+          a: 'Referee Lights es gratuito, funciona directo en el navegador sin instalar aplicaciones, no exige registro y su c\u00f3digo es p\u00fablico en GitHub. Re\u00fane en una sola plataforma las luces, las tarjetas IPF, el cron\u00f3metro, el modo offline para Windows y la leyenda para transmisión en vivo \u2014 sin hardware dedicado y sin mensualidades.',
         },
       ],
     },
@@ -1514,7 +1514,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     legend: {
       metaDescription:
-        'Pantalla complementaria con temporizador personalizable, fondo chroma key y estado en tiempo real para transmisiones IPF.',
+        'Pantalla complementaria con temporizador personalizable, fondo transparente y estado en tiempo real para transmisiones IPF.',
       title: 'Leyenda',
       statusRoomSuffix: ' - Sala {roomId}',
       missingCredentials: 'Agrega `roomId` y `pin` a la URL para conectar.',
