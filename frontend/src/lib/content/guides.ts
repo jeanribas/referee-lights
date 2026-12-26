@@ -123,7 +123,7 @@ const EN: Record<GuideSlug, Guide> = {
           'On the admin panel, click Open Display and set it to full screen on the TV. If the TV is on another computer, copy that address to it.',
           'Show each referee their QR code. The referee scans it with the phone camera and the console opens in the browser.',
           'Run a test attempt with all three referees.',
-          'Set the timer on the admin panel. The main timer beeps in the last 10 seconds, and the interval countdown does too.',
+          'Set the timer in the panel. It beeps during the last 10 seconds of the attempt, and so does the interval countdown.',
           'Click once anywhere on the display page before the competition. Browsers only play sound after a click or a key press.',
         ],
         image: {
@@ -188,13 +188,14 @@ const EN: Record<GuideSlug, Guide> = {
         paragraphs: [
           'The legend shows the three referee lights, with their cards, and the interval countdown, on a transparent background.',
           'The display screen is for the audience in the room and also shows the 60-second attempt clock. The legend does not show that clock: it is only for the stream.',
+          'In a regular browser, the page shows a dark blue background so you can see the controls. Inside OBS that background disappears on its own. Just keep the custom CSS that OBS already fills in for the Browser Source.',
         ],
         image: {
           src: '/screenshots/guides/legend-en.jpg',
           width: 1280,
           height: 720,
-          alt: 'Legend over a dark video scene: two white lights, one red light with its card and the interval countdown',
-          caption: 'The legend over a video scene: only the lights and the countdown appear.',
+          alt: 'Legend with transparent background over a sample image: two white lights, one red light with its card and the interval countdown',
+          caption: 'The legend with a transparent background over a sample image: only the lights and the countdown show.',
         },
       },
       {
@@ -211,7 +212,7 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'look',
         title: 'Adjust the look',
         steps: [
-          'Click Hide frames and Hide dashed line so that nothing shows before a decision.',
+          'Click “Hide frames” and “Hide dashed line” to hide the empty frames before the decision. The interval countdown stays visible, even at zero.',
           'To change the countdown color, open Background color and use the field labelled Timer. The Digits button switches between mm:ss and hh:mm:ss.',
           'Click Save. The look is stored for the room. Inside OBS, the same buttons are reached by right-clicking the source and choosing Interact.',
         ],
@@ -397,7 +398,7 @@ const PT: Record<GuideSlug, Guide> = {
           'No painel, clique em “Ir para Display” e coloque em tela cheia na TV. Se a TV está em outro computador, copie esse endereço para ele.',
           'Mostre a cada árbitro o seu QR Code. Ele aponta a câmera do celular e o console abre no navegador.',
           'Faça uma tentativa de teste com os três árbitros.',
-          'Ajuste o cronômetro no painel. O principal emite bipes nos últimos 10 segundos, e a contagem do intervalo também.',
+          'Ajuste o cronômetro no painel. Ele emite bipes nos últimos 10 segundos da tentativa, e a contagem do intervalo também.',
           'Clique uma vez na tela de exibição antes da competição. Os navegadores só tocam som depois de um clique ou de uma tecla.',
         ],
         image: {
@@ -462,13 +463,14 @@ const PT: Record<GuideSlug, Guide> = {
         paragraphs: [
           'A legenda mostra as três luzes dos árbitros, com os cartões, e a contagem do intervalo, sobre fundo transparente.',
           'A tela de exibição é para o público do local e mostra também o cronômetro de 60 segundos da tentativa. A legenda não mostra esse cronômetro: ela serve só para a transmissão.',
+          'No navegador comum, a página aparece com fundo azul-escuro, para você enxergar os controles. Dentro do OBS esse fundo some sozinho. Só não apague o CSS personalizado que o OBS já traz preenchido na Fonte de Navegador.',
         ],
         image: {
           src: '/screenshots/guides/legend-pt.jpg',
           width: 1280,
           height: 720,
-          alt: 'Legenda sobre uma cena de vídeo escura: duas luzes brancas, uma vermelha com o cartão e a contagem do intervalo',
-          caption: 'A legenda sobre uma cena de vídeo: só aparecem as luzes e a contagem.',
+          alt: 'Legenda com fundo transparente sobre uma imagem de exemplo: duas luzes brancas, uma vermelha com o cartão e a contagem do intervalo',
+          caption: 'A legenda com fundo transparente sobre uma imagem de exemplo: só aparecem as luzes e a contagem.',
         },
       },
       {
@@ -485,7 +487,7 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'aparencia',
         title: 'Ajuste a aparência',
         steps: [
-          'Clique em “Ocultar Molduras” e “Ocultar Linha” para não aparecer nada antes da decisão.',
+          'Clique em “Ocultar Molduras” e “Ocultar Linha” para esconder os quadros vazios antes da decisão. A contagem do intervalo continua visível, mesmo zerada.',
           'Para mudar a cor da contagem, abra “Cor de Fundo” e use o campo “Cronômetro”. O botão “Dígitos” alterna entre mm:ss e hh:mm:ss.',
           'Clique em “Salvar”. A aparência fica gravada na sala. Dentro do OBS, os mesmos botões aparecem com o botão direito na fonte, em Interagir.',
         ],
@@ -530,7 +532,7 @@ const PT: Record<GuideSlug, Guide> = {
           rows: [
             ['Painel', 'Comanda o tempo oficial e o intervalo, acompanha os votos que chegam e mostra os QR Codes quando alguém precisa reabrir a própria tela.'],
             ['Exibição', 'A tela voltada para o público. Mostra o tempo, as luzes e, quando o intervalo é iniciado, a contagem dele.'],
-            ['Árbitro central', 'Vota no próprio celular e também inicia, pausa e reseta o tempo oficial.'],
+            ['Árbitro central', 'Vota no próprio celular e também inicia, pausa e zera o tempo oficial.'],
             ['Árbitros laterais', 'Votam no próprio celular, um à esquerda e outro à direita.'],
             ['Transmissão', 'Cuida da legenda no OBS, adicionada como Fonte de Navegador: fundo transparente por padrão, com as luzes e a contagem do intervalo.'],
           ],
@@ -671,7 +673,7 @@ const ES: Record<GuideSlug, Guide> = {
           'En el panel, haz clic en “Abrir display” y ponlo a pantalla completa en la TV. Si la TV está en otra computadora, copia allí esa dirección.',
           'Muestra a cada juez su código QR. Lo escanea con la cámara del celular y la consola se abre en el navegador.',
           'Haz un intento de prueba con los tres jueces.',
-          'Ajusta el cronómetro en el panel. El principal emite pitidos en los últimos 10 segundos, y la cuenta del intervalo también.',
+          'Ajusta el cronómetro en el panel. Emite pitidos en los últimos 10 segundos del intento, y la cuenta del intervalo también.',
           'Haz clic una vez en la pantalla de exhibición antes de la competencia. Los navegadores solo reproducen sonido después de un clic o de una tecla.',
         ],
         image: {
@@ -736,13 +738,14 @@ const ES: Record<GuideSlug, Guide> = {
         paragraphs: [
           'La leyenda muestra las tres luces de los jueces, con las tarjetas, y la cuenta del intervalo, sobre fondo transparente.',
           'La pantalla de exhibición es para el público del lugar y muestra además el reloj de 60 segundos del intento. La leyenda no muestra ese reloj: sirve solo para la transmisión.',
+          'En un navegador común, la página aparece con fondo azul oscuro, para que veas los controles. Dentro de OBS ese fondo desaparece solo. Solo no borres el CSS personalizado que OBS ya trae en la Fuente de navegador.',
         ],
         image: {
           src: '/screenshots/guides/legend-es.jpg',
           width: 1280,
           height: 720,
-          alt: 'Leyenda sobre una escena de video oscura: dos luces blancas, una roja con su tarjeta y la cuenta del intervalo',
-          caption: 'La leyenda sobre una escena de video: solo aparecen las luces y la cuenta.',
+          alt: 'Leyenda con fondo transparente sobre una imagen de ejemplo: dos luces blancas, una roja con su tarjeta y la cuenta del intervalo',
+          caption: 'La leyenda con fondo transparente sobre una imagen de ejemplo: solo aparecen las luces y la cuenta.',
         },
       },
       {
@@ -759,7 +762,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'aspecto',
         title: 'Ajusta el aspecto',
         steps: [
-          'Haz clic en “Ocultar marcos” y “Ocultar línea” para que no aparezca nada antes de la decisión.',
+          'Haz clic en “Ocultar marcos” y “Ocultar línea” para ocultar los cuadros vacíos antes de la decisión. La cuenta del intervalo sigue visible, aunque esté en cero.',
           'Para cambiar el color de la cuenta, abre “Color de fondo” y usa el campo “Cronómetro”. El botón “Dígitos” alterna entre mm:ss y hh:mm:ss.',
           'Haz clic en “Guardar”. El aspecto queda grabado en la sala. Dentro de OBS, los mismos botones aparecen con clic derecho en la fuente, en Interactuar.',
         ],
