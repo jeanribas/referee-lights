@@ -23,7 +23,7 @@ Cada sesión tiene `roomId` y PIN administrativo. El panel genera automáticamen
 ![Pantalla con cronómetro](screenshots/display-2.jpg)
 ![Vista de intervalo – etapa 1](screenshots/intervalo-1.jpg)
 ![Vista de intervalo – etapa 2](screenshots/intervalo-2.jpg)
-![Leyenda para transmisión](frontend/public/screenshots/guides/legend-es.jpg)
+![Leyenda para transmisión](frontend/public/screenshots/cromakey.jpg)
 
 ## Ejecutar en Windows (sin instalación)
 

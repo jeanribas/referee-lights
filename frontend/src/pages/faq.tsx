@@ -7,8 +7,7 @@ import { FaqList } from '@/components/FaqList';
 import { getMessages } from '@/lib/i18n/messages';
 import { APP_LOCALES, type AppLocale } from '@/lib/i18n/config';
 import { Seo } from '@/components/Seo';
-import { Fragment, useEffect, useState } from 'react';
-import { GUIDE_PATHS, GUIDE_SLUGS, getGuide, getGuideUi } from '@/lib/content/guides';
+import { useEffect, useState } from 'react';
 
 function LanguageSelector() {
   const router = useRouter();
@@ -178,17 +177,6 @@ export default function FaqPage() {
         <section style={{ padding: '0 24px 64px' }}>
           <div style={{ maxWidth: 720, margin: '0 auto' }}>
             <FaqList items={t.items} />
-            <p style={{ marginTop: 28, color: '#94a3b8', fontSize: '0.9rem', textAlign: 'center' }}>
-              {getGuideUi(locale).faqGuidesLabel}{' '}
-              {GUIDE_SLUGS.map((slug, i) => (
-                <Fragment key={slug}>
-                  {i > 0 ? ' · ' : ''}
-                  <Link href={GUIDE_PATHS[slug]} style={{ color: '#cbd5e1', fontWeight: 600 }}>
-                    {getGuide(slug, locale).navLabel}
-                  </Link>
-                </Fragment>
-              ))}
-            </p>
           </div>
         </section>
 

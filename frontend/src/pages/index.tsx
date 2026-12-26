@@ -270,7 +270,7 @@ export default function HomePage() {
                 'https://refereelights.app/screenshots/display.jpg',
                 'https://refereelights.app/screenshots/admin.jpg',
                 'https://refereelights.app/screenshots/display-2.jpg',
-                'https://refereelights.app/screenshots/legend-overlay.jpg',
+                'https://refereelights.app/screenshots/cromakey.jpg',
               ],
               featureList: [
                 'Real-time referee light synchronization',
@@ -475,7 +475,7 @@ export default function HomePage() {
             {/* Legenda para transmissão — center top, 50% higher than the pair */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/screenshots/legend-overlay.jpg"
+              src="/screenshots/cromakey.jpg"
               alt="Referee Lights OBS overlay"
               className="ss-card ss-front"
               style={{
@@ -663,38 +663,6 @@ export default function HomePage() {
                   <div style={{ fontWeight: 600, marginBottom: 4 }}>{f.title}</div>
                   <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: 0 }}>{f.desc}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Guias (páginas de conteúdo, mesmo caminho em cada idioma) ── */}
-        <section style={{ padding: '64px 24px' }}>
-          <div style={{ maxWidth: 900, margin: '0 auto' }}>
-            <h2 className="fade-in" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 700, textAlign: 'center', marginBottom: 12 }}>
-              {getGuideUi(locale).guidesTitle}
-            </h2>
-            <p style={{ color: '#94a3b8', textAlign: 'center', maxWidth: 480, margin: '0 auto 40px' }}>
-              {getGuideUi(locale).guidesDesc}
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
-              {GUIDE_SLUGS.map((slug) => (
-                <Link
-                  key={slug}
-                  href={GUIDE_PATHS[slug]}
-                  style={{
-                    background: '#0f172a',
-                    border: '1px solid #1e293b',
-                    borderRadius: 12,
-                    padding: 24,
-                    color: '#f1f5f9',
-                    textDecoration: 'none',
-                    display: 'block',
-                  }}
-                >
-                  <div style={{ fontWeight: 600, marginBottom: 4 }}>{getGuide(slug, locale).navLabel}</div>
-                  <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: 0 }}>{getGuideUi(locale).guidesDescItems[slug]}</p>
-                </Link>
               ))}
             </div>
           </div>

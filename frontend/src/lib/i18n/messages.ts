@@ -316,7 +316,6 @@ type WindowsMessages = {
  */
 type ConsentMessages = {
   ariaLabel: string;
-  title: string;
   text: string;
   accept: string;
   reject: string;
@@ -338,10 +337,9 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'pt-BR': {
     consent: {
       ariaLabel: 'Aviso de privacidade',
-      title: 'Usamos cookies',
-      text: 'Utilizamos cookies e ferramentas de análise para melhorar sua experiência. Você pode aceitar ou recusar o uso de cookies não essenciais.',
+      text: 'Usamos cookies para melhorar a sua experiência.',
       accept: 'Aceitar',
-      reject: 'Recusar'
+      reject: 'Somente essenciais'
     },
     common: {
       labels: {
@@ -761,10 +759,9 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'en-US': {
     consent: {
       ariaLabel: 'Privacy notice',
-      title: 'We use cookies',
-      text: 'We use cookies and analytics tools to improve your experience. You can accept or reject non-essential cookies.',
+      text: 'We use cookies to improve your experience.',
       accept: 'Accept',
-      reject: 'Reject'
+      reject: 'Essential only'
     },
     common: {
       labels: {
@@ -1184,10 +1181,9 @@ const MESSAGES: Record<AppLocale, Messages> = {
   'es-ES': {
     consent: {
       ariaLabel: 'Aviso de privacidad',
-      title: 'Usamos cookies',
-      text: 'Utilizamos cookies y herramientas de análisis para mejorar tu experiencia. Puedes aceptar o rechazar las cookies no esenciales.',
+      text: 'Usamos cookies para mejorar tu experiencia.',
       accept: 'Aceptar',
-      reject: 'Rechazar'
+      reject: 'Solo esenciales'
     },
     common: {
       labels: {

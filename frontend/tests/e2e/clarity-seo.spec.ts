@@ -257,6 +257,10 @@ test.describe('barra de consentimento em 390 px', () => {
     expect(box).not.toBeNull();
     expect(box!.height).toBeLessThan(844 * 0.4);
     expect(box!.width).toBeLessThanOrEqual(390);
+    const m = getMessages('pt-BR').consent;
+    await expect(bar.getByRole('button', { name: m.accept, exact: true })).toBeVisible();
+    await expect(bar.getByRole('button', { name: m.reject, exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Recusar', exact: true })).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath('barra-390.png') });
   });
 });

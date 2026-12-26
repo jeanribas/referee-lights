@@ -23,7 +23,7 @@ Cada sessão possui `roomId` e PIN. O painel gera automaticamente os QR Codes do
 ![Display com timer](screenshots/display-2.jpg)
 ![Visual de intervalo – etapa 1](screenshots/intervalo-1.jpg)
 ![Visual de intervalo – etapa 2](screenshots/intervalo-2.jpg)
-![Legenda para transmissão](frontend/public/screenshots/guides/legend-pt.jpg)
+![Legenda para transmissão](frontend/public/screenshots/cromakey.jpg)
 
 ## Rodar no Windows (sem instalação)
 

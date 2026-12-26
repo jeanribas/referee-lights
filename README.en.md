@@ -23,7 +23,7 @@ Each session has a `roomId` and an admin PIN. The panel automatically generates 
 ![Display with timer](screenshots/display-2.jpg)
 ![Interval view – stage 1](screenshots/intervalo-1.jpg)
 ![Interval view – stage 2](screenshots/intervalo-2.jpg)
-![Broadcast legend](frontend/public/screenshots/guides/legend-en.jpg)
+![Broadcast legend](frontend/public/screenshots/cromakey.jpg)
 
 ## Run on Windows (no install)
 
