@@ -114,8 +114,8 @@
       ]
     },
     {
-      "path": "/small-meets",
-      "source": "src/pages/small-meets.tsx",
+      "path": "/any-competition",
+      "source": "src/pages/any-competition.tsx",
       "marketing": true,
       "extraSources": [
         "src/components/GuidePage.tsx"
@@ -123,15 +123,15 @@
       "texts": [
         {
           "file": "src/lib/content/guides.ts",
-          "select": "EN.small-meets"
+          "select": "EN.any-competition"
         },
         {
           "file": "src/lib/content/guides.ts",
-          "select": "PT.small-meets"
+          "select": "PT.any-competition"
         },
         {
           "file": "src/lib/content/guides.ts",
-          "select": "ES.small-meets"
+          "select": "ES.any-competition"
         },
         {
           "file": "src/lib/content/guides.ts",

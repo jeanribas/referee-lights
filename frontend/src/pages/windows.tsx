@@ -232,7 +232,7 @@ export default function WindowsPage() {
         {/* padding por fora, como as seções vizinhas: o link alinha com os cartões */}
         <div style={{ padding: '0 24px 40px' }}>
           <div style={{ maxWidth: 640, margin: '0 auto' }}>
-            <Link href={GUIDE_PATHS['small-meets']} style={{ color: '#cbd5e1', fontWeight: 600, fontSize: '0.9rem' }}>
+            <Link href={GUIDE_PATHS['any-competition']} style={{ color: '#cbd5e1', fontWeight: 600, fontSize: '0.9rem' }}>
               {getGuideUi(locale).windowsOfflineLinkLabel} &rarr;
             </Link>
           </div>

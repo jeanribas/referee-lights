@@ -2,7 +2,7 @@ import type { AppLocale } from '@/lib/i18n/config';
 
 /*
  * Textos das três páginas de guia (/powerlifting-light-system, /obs-overlay,
- * /small-meets) e dos blocos que apontam para elas. Ficam fora de messages.ts:
+ * /any-competition) e dos blocos que apontam para elas. Ficam fora de messages.ts:
  * são textos longos, só destas páginas.
  *
  * Regra de conteúdo: só fato verificável no repositório (README, FAQ, código,
@@ -10,13 +10,13 @@ import type { AppLocale } from '@/lib/i18n/config';
  * usuário, campeonato atendido, depoimento, comparação, preço ou latência.
  */
 
-export const GUIDE_SLUGS = ['powerlifting-light-system', 'obs-overlay', 'small-meets'] as const;
+export const GUIDE_SLUGS = ['powerlifting-light-system', 'obs-overlay', 'any-competition'] as const;
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
 export const GUIDE_PATHS: Record<GuideSlug, string> = {
   'powerlifting-light-system': '/powerlifting-light-system',
   'obs-overlay': '/obs-overlay',
-  'small-meets': '/small-meets',
+  'any-competition': '/any-competition',
 };
 
 export type GuideTable = { head: [string, string]; rows: [string, string][] };
@@ -89,7 +89,7 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'equipment',
         title: 'What you need',
         paragraphs: [
-          'Most meets need very little. The app runs in the browser, so the list is about screens and connections, not software to buy.',
+          'The app runs in the browser, so the list is about screens and connections, not software to buy.',
         ],
         table: {
           head: ['Item', 'What it is for'],
@@ -105,7 +105,7 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'roles',
         title: 'Who does what',
         paragraphs: [
-          'Decide the roles before the day. In a small crew, one person can take more than one of them.',
+          'Decide the roles before the day.',
         ],
         bullets: [
           'Operator: creates the session, watches the admin panel and runs the timer and the intervals.',
@@ -160,7 +160,7 @@ const EN: Record<GuideSlug, Guide> = {
         id: 'offline',
         title: 'If the internet fails',
         paragraphs: [
-          'The online version needs internet on the computer and on the phones. The Windows package runs the whole system on the local Wi-Fi network without internet, so it is the backup to plan for. The install steps are on the Windows page, and the plan for small meets with a minimal kit is on its own page.',
+          'The online version needs internet on the computer and on the phones. The Windows package runs the whole system on the local Wi-Fi network without internet, so it is the backup to plan for. The install steps are on the Windows page.',
         ],
       },
     ],
@@ -267,100 +267,98 @@ const EN: Record<GuideSlug, Guide> = {
       },
     ],
   },
-  'small-meets': {
-    navLabel: 'Small meets',
-    metaTitle: 'Small Powerlifting Meets: Minimum Setup',
-    metaDescription:
-      'Running a small powerlifting meet on a tight budget? The minimum equipment, the roles, and a backup plan for when the internet goes down.',
-    h1: 'Referee lights for a small powerlifting meet',
-    subtitle:
-      'For organizers with a small crew and a small budget: what you really need, who does what, and a plan that still works without internet.',
+  'any-competition': {
+    navLabel: 'Any competition',
+    metaTitle: 'Any powerlifting meet, attempt by attempt',
+    metaDescription: 'Referee Lights serves any powerlifting competition: see the app through every attempt, the intervals, the broadcast and without internet.',
+    h1: 'Referee lights for any competition',
+    subtitle: 'Referee Lights serves any powerlifting competition. Here is what it does while the meet is running, from the first lifter to the last.',
     sections: [
       {
-        id: 'kit',
-        title: 'The minimum kit',
+        id: 'who-operates',
+        title: 'Who operates what',
         table: {
-          head: ['Item', 'What it is for'],
+          head: ['Station', 'What it does'],
           rows: [
-            ['One computer with a browser', 'Runs the admin panel: session, timer and intervals, and shows the lights as they come.'],
-            ['One screen for the display', 'A TV, projector or monitor, with the display page in full screen.'],
-            ['Phones for the referees', 'Three devices with a browser. The referees can use their own phones.'],
-            ['A Wi-Fi network', 'Connects the phones. The online version needs internet; the Windows package only needs the local network.'],
-            ['A spare phone', 'Keeps a second browser ready if a referee’s phone fails.'],
+            ['Admin panel', 'Runs the official time and the interval, follows the votes as they arrive and brings up the QR codes when someone needs to reopen their screen.'],
+            ['Display', 'The screen facing the audience. It shows the time, the lights and, once the interval is started, its countdown.'],
+            ['Center referee', 'Votes on their own phone and can also start, pause and reset the official time.'],
+            ['Side referees', 'Vote on their own phones, one on the left and one on the right.'],
+            ['Broadcast', 'Looks after the legend page in OBS, added as a Browser Source: transparent background by default, with the lights and the interval countdown.'],
           ],
         },
       },
       {
-        id: 'roles',
-        title: 'Who does what with few people',
-        paragraphs: [
-          'With a small crew, one person can run the panel and the timer. The display should sit on its own screen, so nobody has to touch it during an attempt.',
-        ],
-        bullets: [
-          'Operator: creates the session, keeps the room code and PIN, and runs the timer and the intervals from the admin panel.',
-          'Three referees: one phone each, at the left, center and right consoles. The center referee can also start, pause and reset the time.',
-          'Display: a screen that stays on the display page, in full screen.',
-          'Timekeeper: optional. It can be the operator, or someone on the timer page on a second device.',
-        ],
-      },
-      {
-        id: 'online',
-        title: 'Online plan, step by step',
+        id: 'each-attempt',
+        title: 'What happens on every attempt',
         steps: [
-          'Create the session in the admin panel and write down the room code and the PIN.',
-          'On the panel, click Open Display and set it to full screen. If the TV is on another computer, copy that address to it.',
-          'Show each referee their QR code, and test each phone before the meet starts.',
-          'Run one test attempt: the three referees vote, and the lights appear together on the display.',
-          'Click once on the display page so the sound can play.',
+          'The 60-second clock is started from the panel or by the center referee. The display beeps through the final 10 seconds.',
+          'Each referee taps the white light (GOOD LIFT) or a card (1 red, 2 blue, 3 yellow), which counts as a red light. The panel shows who has voted without revealing the color.',
+          'On the third vote all three lights come on at once, together with any cards marked.',
+          'After 10 seconds the decision goes dark and the clock returns to 1:00, stopped, ready for the next call.',
         ],
         image: {
           src: '/screenshots/guides/display-en.jpg',
           width: 1280,
           height: 720,
-          alt: 'Display screen with two white lights and one red light with its card after three votes',
+          alt: 'Display screen with the decision on an attempt: two white lights, one red light with its card and the clock',
         },
       },
       {
-        id: 'offline',
-        title: 'Backup plan: no internet',
+        id: 'intervals',
+        title: 'Between blocks: the interval',
         paragraphs: [
-          'If the venue has no reliable internet, use the Windows package. One computer in the hall serves every screen over Wi-Fi, so an outage does not stop the lights.',
-          'Use a router, or any Wi-Fi network the computer and the phones can join. Test with the real devices before the day: a network that works in the office can behave differently in the hall.',
-          'On the computer, install following the Windows guide: download the file, open it, and allow access on private networks when the firewall asks. The referees then scan the QR codes on that same network.',
-          'Check the address before you share it: when the usual port is taken, the app starts on another one. The panel always shows the current address.',
+          'On the panel, fill in hours, minutes and seconds in the Interval block and click Set. The lights stay on the display until you click Start.',
+          'During the interval there are two countdowns: one to the next round and one to the close of attempt changes, which ends three minutes earlier. When the interval reaches zero, the display goes back to the lights by itself.',
         ],
       },
       {
-        id: 'before',
-        title: 'Before the day',
+        id: 'before-you-start',
+        title: 'Before calling the first lifter',
         bullets: [
-          'Rehearse with the real phones, the real Wi-Fi and the real screen, using volunteers as referees.',
-          'Charge the phones and the computer, and bring the chargers.',
-          'Keep the room code and the PIN in two places.',
-          'Open the referee address on each phone before the meet, and check that it shows Connected.',
-          'Write down the referee addresses, in case a QR code cannot be scanned.',
+          'All three consoles show Connected.',
+          'The clock reads 1:00 and any planned interval is set but not started.',
+          'Someone has clicked once on the display screen so the browser allows sound.',
+          'Whoever is on the panel knows that Generate new links disconnects the referees: leave it alone during the meet unless you mean it.',
         ],
       },
       {
-        id: 'license',
-        title: 'Using it for free',
+        id: 'phone-drops',
+        title: 'If a referee\'s phone drops',
         paragraphs: [
-          'Referee Lights is free for clubs, federations, associations and non-profit organizations running competitions, and for personal and educational use. Selling the system or offering it as a paid service needs written permission: contato@assist.com.br.',
+          'The console says it has no connection, locks its buttons and keeps trying on its own. A vote that had already arrived still counts.',
+          'If the device does not come back, take another one and scan the same QR code for that position, under Show QR Codes on the panel. The link is unchanged and the other two referees stay connected.',
+          'If the console says a tap was not recorded or got no response, the referee checks whether the button is marked before tapping again.',
+        ],
+      },
+      {
+        id: 'internet-drops',
+        title: 'If the internet drops',
+        paragraphs: [
+          'The screens report that they have lost the server and reconnect when the network returns. The room is still held there, and a clock that was running keeps counting.',
+          'To avoid depending on the internet, run the competition with the Windows package on the venue Wi-Fi. It is a server of its own: create the session on it before you begin and hand out the QR codes from that session.',
+        ],
+      },
+      {
+        id: 'online-or-windows',
+        title: 'Online or on Windows',
+        paragraphs: [
+          'Online, each screen opens in the browser with nothing to install. The Windows version, RefereeLights.exe, runs the whole system from one computer on the local network, with no internet. The panel, display, referees and broadcast work from that computer’s address.',
         ],
       },
     ],
     questions: [
       {
-        q: 'Can one person run the whole meet?',
-        a: 'The admin panel shows the lights and runs the timer and the intervals, so one operator can handle them from one computer. The display still needs a screen of its own, and it is worth having a second person watch the phones.',
+        q: 'The lights did not come on. What should we look at first?',
+        a: 'They need all three votes. Check on the panel which position has not voted yet and look at that referee’s phone.',
       },
       {
-        q: 'A referee cannot scan the QR code. What now?',
-        a: 'Each QR code carries a link. If the scan fails, the operator sends that link, shown under the QR code, and the referee taps it.',
+        q: 'Can a referee change a vote?',
+        a: 'Yes, as long as the three lights are not showing. After that the color is locked; a referee who gave red can still adjust the card while the decision is on screen.',
       },
       {
-        q: 'What stays on the computer after the meet?',
-        a: 'On Windows, the rooms are stored in a data folder for your user, and they survive updates. To remove them, use “Remove data and quit” in the icon next to the clock, then delete the program file.',
+        q: 'Can the clock be run from another device?',
+        a: 'Yes. The timer page, /timer, opened with the room code and PIN, also starts and stops the time and the interval.',
       },
     ],
   },
@@ -391,7 +389,7 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'equipamento',
         title: 'O que levar',
         paragraphs: [
-          'A maioria dos campeonatos precisa de pouco. O app roda no navegador, então a lista é sobre telas e conexões, não sobre software para comprar.',
+          'O app roda no navegador, então a lista é sobre telas e conexões, não sobre software para comprar.',
         ],
         table: {
           head: ['Item', 'Para que serve'],
@@ -407,7 +405,7 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'papeis',
         title: 'Quem faz o quê',
         paragraphs: [
-          'Defina os papéis antes do dia. Em equipe pequena, uma pessoa pode acumular mais de um.',
+          'Defina os papéis antes do dia.',
         ],
         bullets: [
           'Operador: cria a sessão, acompanha as luzes no painel administrativo e controla o cronômetro e os intervalos.',
@@ -462,7 +460,7 @@ const PT: Record<GuideSlug, Guide> = {
         id: 'sem-internet',
         title: 'Se a internet cair',
         paragraphs: [
-          'A versão online precisa de internet no computador e nos celulares. O pacote do Windows roda o sistema inteiro na rede Wi-Fi local, sem internet, então é o plano de contingência. Os passos de instalação estão na página do Windows, e o plano para campeonatos pequenos, com o kit mínimo, tem página própria.',
+          'A versão online precisa de internet no computador e nos celulares. O pacote do Windows roda o sistema inteiro na rede Wi-Fi local, sem internet, então é o plano de contingência. Os passos de instalação estão na página do Windows.',
         ],
       },
     ],
@@ -569,100 +567,98 @@ const PT: Record<GuideSlug, Guide> = {
       },
     ],
   },
-  'small-meets': {
-    navLabel: 'Campeonatos pequenos',
-    metaTitle: 'Campeonatos pequenos: o mínimo necessário',
-    metaDescription:
-      'Campeonato pequeno, com pouca gente e pouco dinheiro? O equipamento mínimo, os papéis e um plano B com as luzes de arbitragem para quando faltar internet.',
-    h1: 'Luzes de arbitragem para um campeonato pequeno',
-    subtitle:
-      'Para quem organiza com poucas pessoas e pouco orçamento: o que é realmente necessário, quem faz o quê e um plano que funciona mesmo sem internet.',
+  'any-competition': {
+    navLabel: 'Qualquer competição',
+    metaTitle: 'Qualquer competição, tentativa a tentativa',
+    metaDescription: 'O Referee Lights atende qualquer competição de powerlifting: veja o app em cada tentativa, nos intervalos, na transmissão e sem internet.',
+    h1: 'Luzes de arbitragem para qualquer competição',
+    subtitle: 'O Referee Lights atende qualquer competição de powerlifting. Veja o que ele faz com a prova em andamento, do primeiro atleta ao último.',
     sections: [
       {
-        id: 'kit',
-        title: 'O kit mínimo',
+        id: 'quem-opera',
+        title: 'Quem opera o quê',
         table: {
-          head: ['Item', 'Para que serve'],
+          head: ['Posto', 'O que faz'],
           rows: [
-            ['Um computador com navegador', 'Roda o painel administrativo: sessão, cronômetro e intervalos, e mostra as luzes que chegam.'],
-            ['Uma tela para a exibição', 'TV, projetor ou monitor, com a tela de exibição em tela cheia.'],
-            ['Celulares para os árbitros', 'Três aparelhos com navegador. Os próprios árbitros podem usar os seus.'],
-            ['Uma rede Wi-Fi', 'Liga os celulares. A versão online precisa de internet; o pacote do Windows só precisa da rede local.'],
-            ['Um celular reserva', 'Deixa outro navegador pronto caso o celular de um árbitro falhe.'],
+            ['Painel', 'Comanda o tempo oficial e o intervalo, acompanha os votos que chegam e mostra os QR Codes quando alguém precisa reabrir a própria tela.'],
+            ['Exibição', 'A tela voltada para o público. Mostra o tempo, as luzes e, quando o intervalo é iniciado, a contagem dele.'],
+            ['Árbitro central', 'Vota no próprio celular e também inicia, pausa e reseta o tempo oficial.'],
+            ['Árbitros laterais', 'Votam no próprio celular, um à esquerda e outro à direita.'],
+            ['Transmissão', 'Cuida da legenda no OBS, adicionada como Fonte de Navegador: fundo transparente por padrão, com as luzes e a contagem do intervalo.'],
           ],
         },
       },
       {
-        id: 'papeis',
-        title: 'Quem faz o quê com pouca gente',
-        paragraphs: [
-          'Com equipe pequena, uma pessoa pode operar o painel e o cronômetro. A tela de exibição deve ficar numa tela própria, para ninguém precisar mexer nela durante a tentativa.',
-        ],
-        bullets: [
-          'Operador: cria a sessão, guarda o código da sala e o PIN e controla o cronômetro e os intervalos pelo painel.',
-          'Três árbitros: um celular cada, nos consoles da esquerda, do centro e da direita. O árbitro central também inicia, pausa e zera o tempo.',
-          'Exibição: uma tela fixa na página de exibição, em tela cheia.',
-          'Cronometrista: opcional. Pode ser o próprio operador, ou alguém na página de cronômetro em outro aparelho.',
-        ],
-      },
-      {
-        id: 'online',
-        title: 'Versão online, passo a passo',
+        id: 'cada-tentativa',
+        title: 'O que acontece em cada tentativa',
         steps: [
-          'Crie a sessão no painel e anote o código da sala e o PIN.',
-          'No painel, clique em “Ir para Display” e coloque em tela cheia. Se a TV está em outro computador, copie esse endereço para ele.',
-          'Mostre o QR Code a cada árbitro e teste cada celular antes do início.',
-          'Faça uma tentativa de teste: os três árbitros votam e as luzes aparecem juntas na tela de exibição.',
-          'Clique uma vez na tela de exibição para liberar o som.',
+          'O tempo de 60 segundos é iniciado pelo painel ou pelo árbitro central. A exibição bipa nos 10 segundos finais.',
+          'Cada árbitro toca na luz branca (GOOD LIFT) ou em um cartão (1 vermelho, 2 azul, 3 amarelo), que vale luz vermelha. No painel aparece quem já votou, sem revelar a cor.',
+          'Com o terceiro voto, as três luzes se acendem de uma vez, junto com os cartões marcados.',
+          'Depois de 10 segundos a decisão se apaga e o tempo volta para 1:00, parado, à espera da próxima chamada.',
         ],
         image: {
           src: '/screenshots/guides/display-pt.jpg',
           width: 1280,
           height: 720,
-          alt: 'Tela de exibição com duas luzes brancas e uma vermelha com o cartão, depois dos três votos',
+          alt: 'Tela de exibição com a decisão de uma tentativa: duas luzes brancas, uma vermelha com o cartão e o tempo',
         },
       },
       {
-        id: 'plano-b',
-        title: 'Plano B: sem internet',
+        id: 'intervalos',
+        title: 'Entre um bloco e outro: o intervalo',
         paragraphs: [
-          'Se o local não tem internet confiável, use o pacote do Windows. Um computador no ginásio atende todas as telas pelo Wi-Fi, então a queda da internet não apaga as luzes.',
-          'Use um roteador, ou qualquer rede Wi-Fi à qual o computador e os celulares consigam se conectar. Teste com os aparelhos reais antes do dia: uma rede que funciona no escritório pode se comportar de outro jeito no ginásio.',
-          'No computador, instale seguindo o guia do Windows: baixe o arquivo, abra e permita o acesso nas redes privadas quando o firewall perguntar. Os árbitros então leem os QR Codes dentro da mesma rede.',
-          'Confira o endereço antes de passar adiante: com a porta de sempre ocupada, o programa abre em outra. O painel mostra sempre o endereço atual.',
+          'No painel, preencha horas, minutos e segundos no bloco Intervalo e clique em Definir. As luzes continuam na exibição até você clicar em Iniciar.',
+          'Durante o intervalo aparecem duas contagens: a do próximo round e a da troca das pedidas, que termina três minutos antes. Quando o intervalo chega a zero, a exibição volta sozinha para as luzes.',
         ],
       },
       {
-        id: 'antes',
-        title: 'Antes do dia',
+        id: 'antes-de-comecar',
+        title: 'Antes de chamar o primeiro atleta',
         bullets: [
-          'Faça um ensaio com os celulares, o Wi-Fi e a tela reais, com voluntários fazendo o papel de árbitros.',
-          'Carregue os celulares e o computador, e leve os carregadores.',
-          'Guarde o código da sala e o PIN em dois lugares.',
-          'Abra o endereço de cada árbitro em cada celular antes do campeonato e confira se aparece Conectado.',
-          'Anote os endereços dos árbitros, caso algum QR Code não consiga ser lido.',
+          'Os três consoles mostram Conectado.',
+          'O tempo está em 1:00 e o intervalo, se já houver um previsto, está definido mas não iniciado.',
+          'Alguém clicou uma vez na tela de exibição, para o navegador liberar o som.',
+          'Quem está no painel sabe que o botão Gerar novos links desconecta os árbitros: não é para usar no meio da prova sem motivo.',
         ],
       },
       {
-        id: 'licenca',
-        title: 'Uso gratuito',
+        id: 'celular-caiu',
+        title: 'Se o celular de um árbitro cair',
         paragraphs: [
-          'O Referee Lights é gratuito para clubes, federações, associações e entidades sem fins lucrativos que organizam competições, e para uso pessoal e educacional. Vender o sistema ou oferecê-lo como serviço pago exige autorização por escrito: contato@assist.com.br.',
+          'O console avisa que está sem conexão, trava os botões e tenta voltar sozinho. Um voto que já tinha chegado continua valendo.',
+          'Se o aparelho não voltar, pegue outro e leia o mesmo QR Code daquela posição, no botão Mostrar QR Codes do painel. O link não muda, e os outros dois árbitros seguem conectados.',
+          'Se o console disser que o toque não foi registrado ou ficou sem resposta, o árbitro confere se o botão está marcado antes de tocar de novo.',
+        ],
+      },
+      {
+        id: 'internet-caiu',
+        title: 'Se a internet cair',
+        paragraphs: [
+          'As telas avisam que perderam o servidor e reconectam quando a rede volta. A sala continua guardada nele, e o tempo que estava correndo segue contando.',
+          'Para não depender de internet, rode a competição com o pacote do Windows, na rede Wi-Fi do local. Ele é um servidor próprio: crie a sessão nele antes de começar e distribua os QR Codes dessa sessão.',
+        ],
+      },
+      {
+        id: 'online-ou-windows',
+        title: 'Online ou no Windows',
+        paragraphs: [
+          'Na versão online, cada tela abre no navegador, sem nada para instalar. A versão para Windows, o RefereeLights.exe, roda o sistema inteiro a partir de um computador na rede local, sem internet. Painel, exibição, árbitros e transmissão passam a usar o endereço dele.',
         ],
       },
     ],
     questions: [
       {
-        q: 'Uma pessoa sozinha consegue conduzir o campeonato inteiro?',
-        a: 'O painel mostra as luzes e controla o cronômetro e os intervalos, então um operador pode conduzir tudo a partir de um computador. A tela de exibição continua precisando de uma tela própria, e vale ter outra pessoa de olho nos celulares.',
+        q: 'As luzes não apareceram. O que olhar primeiro?',
+        a: 'Elas dependem dos três votos. Veja no painel qual posição ainda não votou e confira o celular daquele árbitro.',
       },
       {
-        q: 'Um árbitro não consegue ler o QR Code. E agora?',
-        a: 'Cada QR Code leva a um endereço. Se a leitura falhar, o operador envia esse mesmo endereço ao árbitro, que toca no link para abrir.',
+        q: 'Um árbitro pode mudar o voto?',
+        a: 'Enquanto as três luzes não apareceram, sim. Depois disso a cor fica travada; quem deu vermelho ainda consegue ajustar o cartão enquanto a decisão está na tela.',
       },
       {
-        q: 'O que fica no computador depois do campeonato?',
-        a: 'No Windows, as salas ficam numa pasta de dados do seu usuário e sobrevivem às atualizações. Para apagar tudo, use “Remover dados e sair” no ícone ao lado do relógio e depois exclua o arquivo do programa.',
+        q: 'Dá para controlar o tempo de outro aparelho?',
+        a: 'Sim. A página de cronômetro, em /timer, aberta com o código e o PIN da sala, também inicia e para o tempo e o intervalo.',
       },
     ],
   },
@@ -693,7 +689,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'equipo',
         title: 'Qué necesitas',
         paragraphs: [
-          'La mayoría de las competencias necesita poco. La app se ejecuta en el navegador, así que la lista trata de pantallas y conexiones, no de software para comprar.',
+          'La app se ejecuta en el navegador, así que la lista trata de pantallas y conexiones, no de software para comprar.',
         ],
         table: {
           head: ['Elemento', 'Para qué sirve'],
@@ -709,7 +705,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'roles',
         title: 'Quién hace qué',
         paragraphs: [
-          'Define los roles antes del día. En un equipo pequeño, una persona puede cumplir más de uno.',
+          'Define los roles antes del día.',
         ],
         bullets: [
           'Operador: crea la sesión, sigue las luces en el panel de administración y controla el cronómetro y los intervalos.',
@@ -764,7 +760,7 @@ const ES: Record<GuideSlug, Guide> = {
         id: 'sin-internet',
         title: 'Si falla internet',
         paragraphs: [
-          'La versión en línea necesita internet en la computadora y en los celulares. El paquete de Windows ejecuta el sistema completo en la red Wi-Fi local, sin internet, así que es el plan de contingencia. Los pasos de instalación están en la página de Windows, y el plan para competencias pequeñas, con el kit mínimo, tiene página propia.',
+          'La versión en línea necesita internet en la computadora y en los celulares. El paquete de Windows ejecuta el sistema completo en la red Wi-Fi local, sin internet, así que es el plan de contingencia. Los pasos de instalación están en la página de Windows.',
         ],
       },
     ],
@@ -871,100 +867,98 @@ const ES: Record<GuideSlug, Guide> = {
       },
     ],
   },
-  'small-meets': {
-    navLabel: 'Competencias pequeñas',
-    metaTitle: 'Competencias pequeñas: lo mínimo necesario',
-    metaDescription:
-      '¿Competencia pequeña, con poca gente y poco presupuesto? El equipo mínimo, los roles y un plan B con luces de arbitraje para cuando falle internet.',
-    h1: 'Luces de arbitraje para una competencia pequeña',
-    subtitle:
-      'Para quien organiza con pocas personas y poco presupuesto: lo que realmente hace falta, quién hace qué y un plan que funciona aunque no haya internet.',
+  'any-competition': {
+    navLabel: 'Cualquier competencia',
+    metaTitle: 'Cualquier competencia, intento a intento',
+    metaDescription: 'Referee Lights sirve para cualquier competencia de powerlifting: mira la app en cada intento, en los intervalos, en la transmisión y sin internet.',
+    h1: 'Luces de arbitraje para cualquier competencia',
+    subtitle: 'Referee Lights sirve para cualquier competencia de powerlifting. Esto es lo que hace con la prueba en marcha, del primer atleta al último.',
     sections: [
       {
-        id: 'kit',
-        title: 'El kit mínimo',
+        id: 'quien-opera',
+        title: 'Quién maneja qué',
         table: {
-          head: ['Elemento', 'Para qué sirve'],
+          head: ['Puesto', 'Qué hace'],
           rows: [
-            ['Una computadora con navegador', 'Ejecuta el panel de administración: sesión, cronómetro e intervalos, y muestra las luces que llegan.'],
-            ['Una pantalla para la exhibición', 'TV, proyector o monitor, con la pantalla de exhibición a pantalla completa.'],
-            ['Celulares para los jueces', 'Tres equipos con navegador. Los jueces pueden usar los suyos.'],
-            ['Una red Wi-Fi', 'Conecta los celulares. La versión en línea necesita internet; el paquete de Windows solo necesita la red local.'],
-            ['Un celular de repuesto', 'Deja otro navegador listo si falla el celular de un juez.'],
+            ['Panel', 'Gobierna el tiempo oficial y el intervalo, sigue los votos que llegan y muestra los códigos QR cuando alguien necesita reabrir su pantalla.'],
+            ['Exhibición', 'La pantalla de cara al público. Muestra el tiempo, las luces y, cuando se inicia el intervalo, su cuenta.'],
+            ['Juez central', 'Vota desde su celular y además inicia, pausa y reinicia el tiempo oficial.'],
+            ['Jueces laterales', 'Votan desde sus celulares, uno a la izquierda y otro a la derecha.'],
+            ['Transmisión', 'Se ocupa de la leyenda en OBS, agregada como Fuente de navegador: fondo transparente por defecto, con las luces y la cuenta del intervalo.'],
           ],
         },
       },
       {
-        id: 'roles',
-        title: 'Quién hace qué con poca gente',
-        paragraphs: [
-          'Con un equipo pequeño, una persona puede manejar el panel y el cronómetro. La pantalla de exhibición debe estar en una pantalla propia, para que nadie tenga que tocarla durante el intento.',
-        ],
-        bullets: [
-          'Operador: crea la sesión, guarda el código de sala y el PIN y controla el cronómetro y los intervalos desde el panel.',
-          'Tres jueces: un celular cada uno, en las consolas izquierda, centro y derecha. El juez central también inicia, pausa y reinicia el tiempo.',
-          'Exhibición: una pantalla fija en la página de exhibición, a pantalla completa.',
-          'Cronometrador: opcional. Puede ser el propio operador, o alguien en la página de cronómetro desde otro equipo.',
-        ],
-      },
-      {
-        id: 'online',
-        title: 'Versión en línea, paso a paso',
+        id: 'cada-intento',
+        title: 'Qué pasa en cada intento',
         steps: [
-          'Crea la sesión en el panel y anota el código de sala y el PIN.',
-          'En el panel, haz clic en “Abrir display” y ponlo a pantalla completa. Si la TV está en otra computadora, copia allí esa dirección.',
-          'Muestra el código QR a cada juez y prueba cada celular antes del inicio.',
-          'Haz un intento de prueba: los tres jueces votan y las luces aparecen juntas en la pantalla.',
-          'Haz clic una vez en la pantalla de exhibición para habilitar el sonido.',
+          'El reloj de 60 segundos se inicia desde el panel o lo inicia el juez central. La exhibición pita durante los 10 segundos finales.',
+          'Cada juez toca la luz blanca (GOOD LIFT) o una tarjeta (1 roja, 2 azul, 3 amarilla), que equivale a luz roja. El panel muestra quién ya votó sin revelar el color.',
+          'Con el tercer voto se encienden las tres luces a la vez, junto con las tarjetas marcadas.',
+          'Pasados 10 segundos la decisión se apaga y el reloj vuelve a 1:00, detenido, a la espera del siguiente llamado.',
         ],
         image: {
           src: '/screenshots/guides/display-es.jpg',
           width: 1280,
           height: 720,
-          alt: 'Pantalla de exhibición con dos luces blancas y una roja con su tarjeta, después de los tres votos',
+          alt: 'Pantalla de exhibición con la decisión de un intento: dos luces blancas, una roja con su tarjeta y el reloj',
         },
       },
       {
-        id: 'plan-b',
-        title: 'Plan B: sin internet',
+        id: 'intervalos',
+        title: 'Entre un bloque y otro: el intervalo',
         paragraphs: [
-          'Si el lugar no tiene internet confiable, usa el paquete de Windows. Una computadora en el gimnasio atiende todas las pantallas por Wi-Fi, así que un corte de internet no apaga las luces.',
-          'Usa un router, o cualquier red Wi-Fi a la que la computadora y los celulares puedan conectarse. Prueba con los equipos reales antes del día: una red que funciona en la oficina puede comportarse distinto en el gimnasio.',
-          'En la computadora, instala siguiendo la guía de Windows: descarga el archivo, ábrelo y permite el acceso en redes privadas cuando el firewall lo pida. Después, los jueces escanean los códigos QR dentro de esa misma red.',
-          'Revisa la dirección antes de compartirla: si el puerto habitual está ocupado, el programa abre en otro. El panel siempre muestra la dirección actual.',
+          'En el panel, completa horas, minutos y segundos en el bloque Intervalo y haz clic en Fijar. Las luces siguen en la exhibición hasta que hagas clic en Iniciar.',
+          'Durante el intervalo hay dos cuentas: la del próximo round y la del cierre de cambios de intento, que termina tres minutos antes. Cuando el intervalo llega a cero, la exhibición vuelve sola a las luces.',
         ],
       },
       {
-        id: 'antes',
-        title: 'Antes del día',
+        id: 'antes-de-empezar',
+        title: 'Antes de llamar al primer atleta',
         bullets: [
-          'Haz un ensayo con los celulares, el Wi-Fi y la pantalla reales, con voluntarios haciendo de jueces.',
-          'Carga los celulares y la computadora, y lleva los cargadores.',
-          'Guarda el código de sala y el PIN en dos lugares.',
-          'Abre la dirección de cada juez en cada celular antes de la competencia y revisa que aparezca Conectado.',
-          'Anota las direcciones de los jueces, por si algún código QR no se puede leer.',
+          'Las tres consolas muestran Conectado.',
+          'El reloj marca 1:00 y el intervalo previsto, si lo hay, está fijado pero sin iniciar.',
+          'Alguien hizo clic una vez en la pantalla de exhibición, para que el navegador permita el sonido.',
+          'Quien está en el panel sabe que Generar nuevos enlaces desconecta a los jueces: no se toca en plena competencia sin motivo.',
         ],
       },
       {
-        id: 'licencia',
-        title: 'Uso gratuito',
+        id: 'celular-falla',
+        title: 'Si se cae el celular de un juez',
         paragraphs: [
-          'Referee Lights es gratuito para clubes, federaciones, asociaciones y entidades sin fines de lucro que organizan competencias, y para uso personal y educativo. Vender el sistema o ofrecerlo como servicio pagado requiere autorización por escrito: contato@assist.com.br.',
+          'La consola avisa que está sin conexión, bloquea los botones e intenta volver sola. Un voto que ya había llegado sigue valiendo.',
+          'Si el equipo no vuelve, toma otro y escanea el mismo código QR de esa posición, en Mostrar códigos QR del panel. El enlace no cambia y los otros dos jueces siguen conectados.',
+          'Si la consola dice que el toque no se registró o quedó sin respuesta, el juez mira si el botón está marcado antes de tocar otra vez.',
+        ],
+      },
+      {
+        id: 'internet-falla',
+        title: 'Si se cae internet',
+        paragraphs: [
+          'Las pantallas avisan que perdieron el servidor y se reconectan cuando vuelve la red. La sala sigue guardada allí, y un reloj que estaba corriendo continúa contando.',
+          'Para no depender de internet, lleva la competencia con el paquete de Windows, en la red Wi-Fi del lugar. Es un servidor propio: crea la sesión en él antes de empezar y reparte los códigos QR de esa sesión.',
+        ],
+      },
+      {
+        id: 'online-o-windows',
+        title: 'En línea o en Windows',
+        paragraphs: [
+          'En la versión en línea, cada pantalla se abre en el navegador, sin nada que instalar. La versión para Windows, RefereeLights.exe, ejecuta el sistema completo desde una computadora en la red local, sin internet. Panel, exhibición, jueces y transmisión pasan a usar su dirección.',
         ],
       },
     ],
     questions: [
       {
-        q: '¿Una sola persona puede conducir toda la competencia?',
-        a: 'El panel muestra las luces y controla el cronómetro y los intervalos, así que un operador puede manejarlos desde una computadora. La pantalla de exhibición sigue necesitando una pantalla propia, y conviene que otra persona vigile los celulares.',
+        q: 'Las luces no aparecieron. ¿Qué mirar primero?',
+        a: 'Necesitan los tres votos. Mira en el panel qué posición no ha votado todavía y revisa el celular de ese juez.',
       },
       {
-        q: 'Un juez no puede leer el código QR. ¿Qué hago?',
-        a: 'Cada código QR lleva a una dirección. Si la lectura falla, el operador envía ese enlace, que aparece debajo del código QR, y el juez lo toca para abrirlo.',
+        q: '¿Un juez puede cambiar su voto?',
+        a: 'Mientras no se muestren las tres luces, sí. Después el color queda fijo; quien dio rojo aún puede ajustar la tarjeta mientras la decisión está en pantalla.',
       },
       {
-        q: '¿Qué queda en la computadora después de la competencia?',
-        a: 'En Windows, las salas se guardan en una carpeta de datos de tu usuario y sobreviven a las actualizaciones. Para borrarlas, usa “Eliminar datos y salir” en el icono junto al reloj y luego borra el archivo del programa.',
+        q: '¿Se puede controlar el reloj desde otro equipo?',
+        a: 'Sí. La página de cronómetro, en /timer, abierta con el código y el PIN de la sala, también inicia y detiene el tiempo y el intervalo.',
       },
     ],
   },
@@ -981,49 +975,49 @@ const UI: Record<AppLocale, GuideUi> = {
     home: 'Home',
     backHome: 'Back to Home',
     guidesTitle: 'Guides for organizers',
-    guidesDesc: 'Step-by-step pages for the referee lights, the OBS overlay and small meets.',
+    guidesDesc: 'Step-by-step pages for the referee lights, the OBS overlay and the app in any competition.',
     guidesDescItems: {
       'powerlifting-light-system': 'Equipment, roles and the check before the first attempt.',
       'obs-overlay': 'Lights and interval countdown as a browser source in your live stream.',
-      'small-meets': 'The minimum kit and a backup plan for when the internet fails.',
+      'any-competition': 'The app on every attempt, during intervals and when something fails.',
     },
     questionsTitle: 'More questions',
     cta: 'Create session now',
     relatedTitle: 'Other guides',
     faqGuidesLabel: 'Practical guides:',
-    windowsOfflineLinkLabel: 'Meet without internet? Read the backup plan',
+    windowsOfflineLinkLabel: 'What if the internet drops during the competition?',
   },
   'pt-BR': {
     home: 'Início',
     backHome: 'Voltar ao início',
     guidesTitle: 'Guias para organizadores',
-    guidesDesc: 'Passo a passo para montar as luzes, a transmissão no OBS e campeonatos pequenos.',
+    guidesDesc: 'Passo a passo para montar as luzes, a transmissão no OBS e o app em qualquer competição.',
     guidesDescItems: {
       'powerlifting-light-system': 'Equipamento, papéis e a conferência antes da primeira tentativa.',
       'obs-overlay': 'Luzes e contagem do intervalo como fonte de navegador na sua live.',
-      'small-meets': 'Kit mínimo e plano B para quando faltar internet.',
+      'any-competition': 'O app em cada tentativa, nos intervalos e quando algo falha.',
     },
     questionsTitle: 'Mais perguntas',
     cta: 'Criar sessão agora',
     relatedTitle: 'Outros guias',
     faqGuidesLabel: 'Guias práticos:',
-    windowsOfflineLinkLabel: 'Campeonato sem internet? Veja o plano B',
+    windowsOfflineLinkLabel: 'E se a internet cair no meio da competição?',
   },
   'es-ES': {
     home: 'Inicio',
     backHome: 'Volver al inicio',
     guidesTitle: 'Guías para organizadores',
-    guidesDesc: 'Pasos para armar las luces de arbitraje, la transmisión en OBS y competencias pequeñas.',
+    guidesDesc: 'Pasos para armar las luces de arbitraje, la transmisión en OBS y la app en cualquier competencia.',
     guidesDescItems: {
       'powerlifting-light-system': 'Equipo, roles y revisión antes del primer intento.',
       'obs-overlay': 'Luces y cuenta del intervalo como fuente de navegador en tu directo.',
-      'small-meets': 'Kit mínimo y plan B para cuando falle internet.',
+      'any-competition': 'La app en cada intento, en los intervalos y cuando algo falla.',
     },
     questionsTitle: 'Más preguntas',
     cta: 'Crear sesión ahora',
     relatedTitle: 'Otras guías',
     faqGuidesLabel: 'Guías prácticas:',
-    windowsOfflineLinkLabel: '¿Competencia sin internet? Mira el plan B',
+    windowsOfflineLinkLabel: '¿Y si se cae internet en plena competencia?',
   },
 };
 

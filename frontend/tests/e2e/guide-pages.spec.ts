@@ -1,4 +1,4 @@
-// Páginas de guia (/powerlifting-light-system, /obs-overlay, /small-meets):
+// Páginas de guia (/powerlifting-light-system, /obs-overlay, /any-competition):
 // abrem nos três idiomas, têm um H1 e título/descrição únicos e dentro do
 // limite, as seções batem entre idiomas, os links internos existem, a home,
 // a /faq e a /windows apontam para elas, e o texto não copia a home, a /faq
@@ -141,7 +141,7 @@ test.describe('páginas de guia', () => {
         await expect(page.locator(`a[href$="${GUIDE_PATHS[slug]}"]`).first()).toBeAttached();
       }
       await page.goto(localePath(locale, '/windows'));
-      await expect(page.locator(`a[href$="${GUIDE_PATHS['small-meets']}"]`).first()).toBeAttached();
+      await expect(page.locator(`a[href$="${GUIDE_PATHS['any-competition']}"]`).first()).toBeAttached();
     }
   });
 
