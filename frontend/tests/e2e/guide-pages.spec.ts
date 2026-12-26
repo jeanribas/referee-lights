@@ -1,7 +1,7 @@
 // Páginas de guia (/powerlifting-light-system, /obs-overlay, /any-competition):
 // abrem nos três idiomas, têm um H1 e título/descrição únicos e dentro do
-// limite, as seções batem entre idiomas, os links internos existem, a home,
-// a /faq e a /windows apontam para elas, e o texto não copia a home, a /faq
+// limite, as seções batem entre idiomas, os links internos existem, a home
+// aponta para elas (no rodapé), e o texto não copia a home, a /faq
 // nem a /windows (trecho de 8 palavras acima de 5% falha).
 import { GUIDE_PATHS, GUIDE_SLUGS, getGuide } from '../../src/lib/content/guides';
 import { LOCALES, expect, localePath, test } from './helpers';
@@ -66,7 +66,7 @@ test.describe('páginas de guia', () => {
       for (const locale of LOCALES) {
         await page.goto(localePath(locale, GUIDE_PATHS[slug]));
         const sections = page.locator('article > section');
-        const headings = page.locator('article > section > h2');
+        const headings = page.locator('article > section h2');
         const n = await sections.count();
         expect(await headings.count(), `h2 ${locale} ${slug}`).toBe(n);
         expect(n, `seções ${locale} ${slug}`).toBe(getGuide(slug, locale).sections.length);
@@ -86,27 +86,30 @@ test.describe('páginas de guia', () => {
           s.paragraphs?.length ?? 0,
           s.steps?.length ?? 0,
           s.bullets?.length ?? 0,
-          s.table?.rows.length ?? 0,
-          s.image ? 1 : 0
+          s.cards?.length ?? 0,
         ]);
       for (const locale of LOCALES) expect(shape(locale), `${slug} ${locale}`).toEqual(shape('pt-BR'));
     }
   });
 
-  test('cada guia tem uma captura da interface atual no idioma, até 150 KB', async ({ request }) => {
-    const lang = { 'pt-BR': 'pt', 'en-US': 'en', 'es-ES': 'es' } as const;
+  test('as capturas originais do projeto aparecem só em dois guias, com o mesmo arquivo nos três idiomas', async ({ request }) => {
+    const expected: Partial<Record<(typeof GUIDE_SLUGS)[number], string>> = {
+      'powerlifting-light-system': '/screenshots/admin.jpg',
+      'any-competition': '/screenshots/display.jpg',
+    };
     for (const slug of GUIDE_SLUGS) {
       for (const locale of LOCALES) {
-        const images = getGuide(slug, locale).sections.flatMap((s) => (s.image ? [s.image] : []));
-        expect(images, `${slug} ${locale}`).toHaveLength(1);
-        const [image] = images;
-        expect(image.src).toMatch(new RegExp(`^/screenshots/guides/[a-z]+-${lang[locale]}\\.jpg$`));
-        expect(image.alt.length).toBeGreaterThan(20);
-        expect(image.width).toBeGreaterThan(0);
-        expect(image.height).toBeGreaterThan(0);
-        const res = await request.get(image.src);
-        expect(res.status(), image.src).toBe(200);
-        expect((await res.body()).length, image.src).toBeLessThanOrEqual(150 * 1024);
+        const guide = getGuide(slug, locale);
+        const want = expected[slug];
+        if (!want) {
+          expect(guide.image, `${slug} ${locale} não tem captura`).toBeUndefined();
+          continue;
+        }
+        expect(guide.image?.src, `${slug} ${locale}`).toBe(want);
+        expect(guide.image!.alt.length).toBeGreaterThan(20);
+        const res = await request.get(want);
+        expect(res.status(), want).toBe(200);
+        expect((await res.body()).length, want).toBeLessThanOrEqual(150 * 1024);
       }
     }
   });
@@ -130,18 +133,12 @@ test.describe('páginas de guia', () => {
     }
   });
 
-  test('home, /faq e /windows apontam para as três páginas nos três idiomas', async ({ page }) => {
+  test('a home aponta para as três páginas nos três idiomas (no rodapé)', async ({ page }) => {
     for (const locale of LOCALES) {
       await page.goto(localePath(locale, '/'));
       for (const slug of GUIDE_SLUGS) {
         await expect(page.locator(`a[href$="${GUIDE_PATHS[slug]}"]`).first()).toBeAttached();
       }
-      await page.goto(localePath(locale, '/faq'));
-      for (const slug of GUIDE_SLUGS) {
-        await expect(page.locator(`a[href$="${GUIDE_PATHS[slug]}"]`).first()).toBeAttached();
-      }
-      await page.goto(localePath(locale, '/windows'));
-      await expect(page.locator(`a[href$="${GUIDE_PATHS['any-competition']}"]`).first()).toBeAttached();
     }
   });
 

@@ -19,14 +19,11 @@ export const GUIDE_PATHS: Record<GuideSlug, string> = {
   'any-competition': '/any-competition',
 };
 
-export type GuideTable = { head: [string, string]; rows: [string, string][] };
-
 export type GuideImage = {
   src: string;
   width: number;
   height: number;
   alt: string;
-  caption?: string;
 };
 
 export type GuideSection = {
@@ -35,8 +32,7 @@ export type GuideSection = {
   paragraphs?: string[];
   steps?: string[];
   bullets?: string[];
-  table?: GuideTable;
-  image?: GuideImage;
+  cards?: [string, string][];
 };
 
 export type GuideQuestion = { q: string; a: string };
@@ -47,21 +43,17 @@ export type Guide = {
   metaDescription: string;
   h1: string;
   subtitle: string;
+  image?: GuideImage;
   sections: GuideSection[];
   questions: GuideQuestion[];
 };
 
 export type GuideUi = {
   home: string;
-  backHome: string;
   guidesTitle: string;
-  guidesDesc: string;
-  guidesDescItems: Record<GuideSlug, string>;
   questionsTitle: string;
   cta: string;
   relatedTitle: string;
-  faqGuidesLabel: string;
-  windowsOfflineLinkLabel: string;
 };
 
 const EN: Record<GuideSlug, Guide> = {
@@ -73,6 +65,12 @@ const EN: Record<GuideSlug, Guide> = {
     h1: 'How to set up a powerlifting light system',
     subtitle:
       'A plan for three referees, one display and a free web app: the equipment, who does what, and the check to run before the first attempt.',
+    image: {
+      src: '/screenshots/admin.jpg',
+      width: 1600,
+      height: 940,
+      alt: 'Admin panel with the three lights, the timer and the interval',
+    },
     sections: [
       {
         id: 'how-the-lights-work',
@@ -91,15 +89,12 @@ const EN: Record<GuideSlug, Guide> = {
         paragraphs: [
           'The app runs in the browser. You need screens, phones and a connection.',
         ],
-        table: {
-          head: ['Item', 'What it is for'],
-          rows: [
-            ['A computer with a browser', 'Runs the admin panel, where you manage the session and the timer and follow the lights. Any computer with Chrome, Edge or Firefox works.'],
-            ['A TV or projector', 'Shows the display page full screen, so the audience and the lifter can see the decision.'],
-            ['Three phones', 'One per referee. Each one opens its console from a QR code. Nothing to install.'],
-            ['A connection', 'Internet for the online version. A local Wi-Fi network is enough for the Windows package, which runs without internet.'],
-          ],
-        },
+        cards: [
+          ['A computer with a browser', 'Runs the admin panel, where you manage the session and the timer and follow the lights. Any computer with Chrome, Edge or Firefox works.'],
+          ['A TV or projector', 'Shows the display page full screen, so the audience and the lifter can see the decision.'],
+          ['Three phones', 'One per referee. Each one opens its console from a QR code. Nothing to install.'],
+          ['A connection', 'Internet for the online version. A local Wi-Fi network is enough for the Windows package, which runs without internet.'],
+        ],
       },
       {
         id: 'roles',
@@ -107,12 +102,12 @@ const EN: Record<GuideSlug, Guide> = {
         paragraphs: [
           'Decide the roles before the day.',
         ],
-        bullets: [
-          'Operator: creates the session, watches the admin panel and runs the timer and the intervals.',
-          'Three referees: vote on their own phone, from the left, center and right consoles. The center referee can also start, pause and reset the time.',
-          'Timekeeper (optional): can use the standalone timer page, /timer, so the operator does not have to watch the clock.',
-          'Display: someone who keeps the TV on the display page, in full screen.',
-          'Broadcast (optional): whoever sets up the legend page in OBS. See the OBS guide.',
+        cards: [
+          ['Operator', 'Creates the session, watches the admin panel and runs the timer and the intervals.'],
+          ['Three referees', 'Vote on their own phone, from the left, center and right consoles. The center referee can also start, pause and reset the time.'],
+          ['Timekeeper (optional)', 'Can use the standalone timer page, /timer, so the operator does not have to watch the clock.'],
+          ['Display', 'Someone who keeps the TV on the display page, in full screen.'],
+          ['Broadcast (optional)', 'Whoever sets up the legend page in OBS. See the OBS guide.'],
         ],
       },
       {
@@ -126,12 +121,6 @@ const EN: Record<GuideSlug, Guide> = {
           'Set the timer in the panel. It beeps during the last 10 seconds of the attempt, and so does the interval countdown.',
           'Click once anywhere on the display page before the competition. Browsers only play sound after a click or a key press.',
         ],
-        image: {
-          src: '/screenshots/guides/panel-en.jpg',
-          width: 1280,
-          height: 800,
-          alt: 'Admin panel with the room code, the timer, the interval and the buttons for the QR codes, display and legend',
-        },
       },
       {
         id: 'check',
@@ -190,13 +179,6 @@ const EN: Record<GuideSlug, Guide> = {
           'The display screen is for the audience in the room and also shows the 60-second attempt clock. The legend does not show that clock: it is only for the stream.',
           'In a regular browser, the page shows a dark blue background so you can see the controls. Inside OBS that background disappears on its own. Just keep the custom CSS that OBS already fills in for the Browser Source.',
         ],
-        image: {
-          src: '/screenshots/guides/legend-en.jpg',
-          width: 1280,
-          height: 720,
-          alt: 'Legend with transparent background over a sample image: two white lights, one red light with its card and the interval countdown',
-          caption: 'The legend with a transparent background over a sample image: only the lights and the countdown show.',
-        },
       },
       {
         id: 'obs',
@@ -248,20 +230,23 @@ const EN: Record<GuideSlug, Guide> = {
     metaDescription: 'Referee Lights serves any powerlifting competition: see the app through every attempt, the intervals, the broadcast and without internet.',
     h1: 'Referee lights for any competition',
     subtitle: 'Referee Lights serves any powerlifting competition. Here is what it does while the meet is running, from the first lifter to the last.',
+    image: {
+      src: '/screenshots/display.jpg',
+      width: 1600,
+      height: 894,
+      alt: 'Display screen with three white lights and the timer',
+    },
     sections: [
       {
         id: 'who-operates',
         title: 'Who operates what',
-        table: {
-          head: ['Station', 'What it does'],
-          rows: [
-            ['Admin panel', 'Runs the official time and the interval, follows the votes as they arrive and brings up the QR codes when someone needs to reopen their screen.'],
-            ['Display', 'The screen facing the audience. It shows the time, the lights and, once the interval is started, its countdown.'],
-            ['Center referee', 'Votes on their own phone and can also start, pause and reset the official time.'],
-            ['Side referees', 'Vote on their own phones, one on the left and one on the right.'],
-            ['Broadcast', 'Looks after the legend page in OBS, added as a Browser Source: transparent background by default, with the lights and the interval countdown.'],
-          ],
-        },
+        cards: [
+          ['Admin panel', 'Runs the official time and the interval, follows the votes as they arrive and brings up the QR codes when someone needs to reopen their screen.'],
+          ['Display', 'The screen facing the audience. It shows the time, the lights and, once the interval is started, its countdown.'],
+          ['Center referee', 'Votes on their own phone and can also start, pause and reset the official time.'],
+          ['Side referees', 'Vote on their own phones, one on the left and one on the right.'],
+          ['Broadcast', 'Looks after the legend page in OBS, added as a Browser Source: transparent background by default, with the lights and the interval countdown.'],
+        ],
       },
       {
         id: 'each-attempt',
@@ -272,12 +257,6 @@ const EN: Record<GuideSlug, Guide> = {
           'On the third vote all three lights come on at once, together with any cards marked.',
           'After 10 seconds the decision goes dark and the clock returns to 1:00, stopped, ready for the next call.',
         ],
-        image: {
-          src: '/screenshots/guides/display-en.jpg',
-          width: 1280,
-          height: 720,
-          alt: 'Display screen with the decision on an attempt: two white lights, one red light with its card and the clock',
-        },
       },
       {
         id: 'intervals',
@@ -348,6 +327,12 @@ const PT: Record<GuideSlug, Guide> = {
     h1: 'Como montar um sistema de luzes de powerlifting',
     subtitle:
       'Um roteiro para três árbitros, uma tela de exibição e um app web gratuito: o que levar, quem faz o quê e a conferência antes da primeira tentativa.',
+    image: {
+      src: '/screenshots/admin.jpg',
+      width: 1600,
+      height: 940,
+      alt: 'Painel administrativo com as três luzes, o cronômetro e o intervalo',
+    },
     sections: [
       {
         id: 'como-funcionam-as-luzes',
@@ -366,15 +351,12 @@ const PT: Record<GuideSlug, Guide> = {
         paragraphs: [
           'O app roda no navegador. Você precisa de telas, celulares e conexão.',
         ],
-        table: {
-          head: ['Item', 'Para que serve'],
-          rows: [
-            ['Um computador com navegador', 'Roda o painel administrativo, onde se controlam a sessão e o cronômetro e se acompanham as luzes. Serve qualquer computador com Chrome, Edge ou Firefox.'],
-            ['Uma TV ou projetor', 'Mostra a tela de exibição em tela cheia, para a plateia e o atleta verem a decisão.'],
-            ['Três celulares', 'Um para cada árbitro. Cada um abre o seu console pelo QR Code. Não precisa instalar nada.'],
-            ['Uma conexão', 'Internet para a versão online. Para o pacote do Windows basta uma rede Wi-Fi local, que funciona sem internet.'],
-          ],
-        },
+        cards: [
+          ['Um computador com navegador', 'Roda o painel administrativo, onde se controlam a sessão e o cronômetro e se acompanham as luzes. Serve qualquer computador com Chrome, Edge ou Firefox.'],
+          ['Uma TV ou projetor', 'Mostra a tela de exibição em tela cheia, para a plateia e o atleta verem a decisão.'],
+          ['Três celulares', 'Um para cada árbitro. Cada um abre o seu console pelo QR Code. Não precisa instalar nada.'],
+          ['Uma conexão', 'Internet para a versão online. Para o pacote do Windows basta uma rede Wi-Fi local, que funciona sem internet.'],
+        ],
       },
       {
         id: 'papeis',
@@ -382,12 +364,12 @@ const PT: Record<GuideSlug, Guide> = {
         paragraphs: [
           'Defina os papéis antes do dia.',
         ],
-        bullets: [
-          'Operador: cria a sessão, acompanha as luzes no painel administrativo e controla o cronômetro e os intervalos.',
-          'Três árbitros: votam no próprio celular, nos consoles da esquerda, do centro e da direita. O árbitro central também inicia, pausa e zera o tempo.',
-          'Cronometrista (opcional): pode usar a tela de cronômetro independente, em /timer, para o operador não precisar acompanhar o relógio.',
-          'Responsável pela tela: garante que a TV continue na tela de exibição, em tela cheia.',
-          'Transmissão (opcional): quem monta a legenda no OBS. Veja o guia de OBS.',
+        cards: [
+          ['Operador', 'Cria a sessão, acompanha as luzes no painel administrativo e controla o cronômetro e os intervalos.'],
+          ['Três árbitros', 'Votam no próprio celular, nos consoles da esquerda, do centro e da direita. O árbitro central também inicia, pausa e zera o tempo.'],
+          ['Cronometrista (opcional)', 'Pode usar a tela de cronômetro independente, em /timer, para o operador não precisar acompanhar o relógio.'],
+          ['Responsável pela tela', 'Garante que a TV continue na tela de exibição, em tela cheia.'],
+          ['Transmissão (opcional)', 'Quem monta a legenda no OBS. Veja o guia de OBS.'],
         ],
       },
       {
@@ -401,12 +383,6 @@ const PT: Record<GuideSlug, Guide> = {
           'Ajuste o cronômetro no painel. Ele emite bipes nos últimos 10 segundos da tentativa, e a contagem do intervalo também.',
           'Clique uma vez na tela de exibição antes da competição. Os navegadores só tocam som depois de um clique ou de uma tecla.',
         ],
-        image: {
-          src: '/screenshots/guides/panel-pt.jpg',
-          width: 1280,
-          height: 800,
-          alt: 'Painel administrativo com o código da sala, o cronômetro, o intervalo e os botões de QR Code, display e legenda',
-        },
       },
       {
         id: 'conferencia',
@@ -465,13 +441,6 @@ const PT: Record<GuideSlug, Guide> = {
           'A tela de exibição é para o público do local e mostra também o cronômetro de 60 segundos da tentativa. A legenda não mostra esse cronômetro: ela serve só para a transmissão.',
           'No navegador comum, a página aparece com fundo azul-escuro, para você enxergar os controles. Dentro do OBS esse fundo some sozinho. Só não apague o CSS personalizado que o OBS já traz preenchido na Fonte de Navegador.',
         ],
-        image: {
-          src: '/screenshots/guides/legend-pt.jpg',
-          width: 1280,
-          height: 720,
-          alt: 'Legenda com fundo transparente sobre uma imagem de exemplo: duas luzes brancas, uma vermelha com o cartão e a contagem do intervalo',
-          caption: 'A legenda com fundo transparente sobre uma imagem de exemplo: só aparecem as luzes e a contagem.',
-        },
       },
       {
         id: 'obs',
@@ -523,20 +492,23 @@ const PT: Record<GuideSlug, Guide> = {
     metaDescription: 'O Referee Lights atende qualquer competição de powerlifting: veja o app em cada tentativa, nos intervalos, na transmissão e sem internet.',
     h1: 'Luzes de arbitragem para qualquer competição',
     subtitle: 'O Referee Lights atende qualquer competição de powerlifting. Veja o que ele faz com a prova em andamento, do primeiro atleta ao último.',
+    image: {
+      src: '/screenshots/display.jpg',
+      width: 1600,
+      height: 894,
+      alt: 'Tela de exibição com três luzes brancas e o cronômetro',
+    },
     sections: [
       {
         id: 'quem-opera',
         title: 'Quem opera o quê',
-        table: {
-          head: ['Posto', 'O que faz'],
-          rows: [
-            ['Painel', 'Comanda o tempo oficial e o intervalo, acompanha os votos que chegam e mostra os QR Codes quando alguém precisa reabrir a própria tela.'],
-            ['Exibição', 'A tela voltada para o público. Mostra o tempo, as luzes e, quando o intervalo é iniciado, a contagem dele.'],
-            ['Árbitro central', 'Vota no próprio celular e também inicia, pausa e zera o tempo oficial.'],
-            ['Árbitros laterais', 'Votam no próprio celular, um à esquerda e outro à direita.'],
-            ['Transmissão', 'Cuida da legenda no OBS, adicionada como Fonte de Navegador: fundo transparente por padrão, com as luzes e a contagem do intervalo.'],
-          ],
-        },
+        cards: [
+          ['Painel', 'Comanda o tempo oficial e o intervalo, acompanha os votos que chegam e mostra os QR Codes quando alguém precisa reabrir a própria tela.'],
+          ['Exibição', 'A tela voltada para o público. Mostra o tempo, as luzes e, quando o intervalo é iniciado, a contagem dele.'],
+          ['Árbitro central', 'Vota no próprio celular e também inicia, pausa e zera o tempo oficial.'],
+          ['Árbitros laterais', 'Votam no próprio celular, um à esquerda e outro à direita.'],
+          ['Transmissão', 'Cuida da legenda no OBS, adicionada como Fonte de Navegador: fundo transparente por padrão, com as luzes e a contagem do intervalo.'],
+        ],
       },
       {
         id: 'cada-tentativa',
@@ -547,12 +519,6 @@ const PT: Record<GuideSlug, Guide> = {
           'Com o terceiro voto, as três luzes se acendem de uma vez, junto com os cartões marcados.',
           'Depois de 10 segundos a decisão se apaga e o tempo volta para 1:00, parado, à espera da próxima chamada.',
         ],
-        image: {
-          src: '/screenshots/guides/display-pt.jpg',
-          width: 1280,
-          height: 720,
-          alt: 'Tela de exibição com a decisão de uma tentativa: duas luzes brancas, uma vermelha com o cartão e o tempo',
-        },
       },
       {
         id: 'intervalos',
@@ -623,6 +589,12 @@ const ES: Record<GuideSlug, Guide> = {
     h1: 'Cómo armar un sistema de luces para powerlifting',
     subtitle:
       'Un plan para tres árbitros, una pantalla de exhibición y una app web gratuita: qué llevar, quién hace qué y la revisión antes del primer intento.',
+    image: {
+      src: '/screenshots/admin.jpg',
+      width: 1600,
+      height: 940,
+      alt: 'Panel de administración con las tres luces, el temporizador y el intervalo',
+    },
     sections: [
       {
         id: 'como-funcionan-las-luces',
@@ -641,15 +613,12 @@ const ES: Record<GuideSlug, Guide> = {
         paragraphs: [
           'La app se ejecuta en el navegador. Necesitas pantallas, celulares y conexión.',
         ],
-        table: {
-          head: ['Elemento', 'Para qué sirve'],
-          rows: [
-            ['Una computadora con navegador', 'Ejecuta el panel de administración, desde donde se controlan la sesión y el cronómetro y se siguen las luces. Sirve cualquier equipo con Chrome, Edge o Firefox.'],
-            ['Una TV o un proyector', 'Muestra la pantalla de exhibición a pantalla completa, para que el público y el atleta vean la decisión.'],
-            ['Tres celulares', 'Uno por árbitro. Cada uno abre su consola con el código QR. No hay nada que instalar.'],
-            ['Una conexión', 'Internet para la versión en línea. Para el paquete de Windows basta una red Wi-Fi local, que funciona sin internet.'],
-          ],
-        },
+        cards: [
+          ['Una computadora con navegador', 'Ejecuta el panel de administración, desde donde se controlan la sesión y el cronómetro y se siguen las luces. Sirve cualquier equipo con Chrome, Edge o Firefox.'],
+          ['Una TV o un proyector', 'Muestra la pantalla de exhibición a pantalla completa, para que el público y el atleta vean la decisión.'],
+          ['Tres celulares', 'Uno por árbitro. Cada uno abre su consola con el código QR. No hay nada que instalar.'],
+          ['Una conexión', 'Internet para la versión en línea. Para el paquete de Windows basta una red Wi-Fi local, que funciona sin internet.'],
+        ],
       },
       {
         id: 'roles',
@@ -657,12 +626,12 @@ const ES: Record<GuideSlug, Guide> = {
         paragraphs: [
           'Define los roles antes del día.',
         ],
-        bullets: [
-          'Operador: crea la sesión, sigue las luces en el panel de administración y controla el cronómetro y los intervalos.',
-          'Tres árbitros: votan desde su propio celular, en las consolas izquierda, centro y derecha. El árbitro central también inicia, pausa y reinicia el tiempo.',
-          'Cronometrador (opcional): puede usar la página de cronómetro independiente, en /timer, para que el operador no tenga que mirar el reloj.',
-          'Responsable de la pantalla: se asegura de que la TV siga en la pantalla de exhibición, a pantalla completa.',
-          'Transmisión (opcional): quien arma la leyenda en OBS. Mira la guía de OBS.',
+        cards: [
+          ['Operador', 'Crea la sesión, sigue las luces en el panel de administración y controla el cronómetro y los intervalos.'],
+          ['Tres árbitros', 'Votan desde su propio celular, en las consolas izquierda, centro y derecha. El árbitro central también inicia, pausa y reinicia el tiempo.'],
+          ['Cronometrador (opcional)', 'Puede usar la página de cronómetro independiente, en /timer, para que el operador no tenga que mirar el reloj.'],
+          ['Responsable de la pantalla', 'Se asegura de que la TV siga en la pantalla de exhibición, a pantalla completa.'],
+          ['Transmisión (opcional)', 'Quien arma la leyenda en OBS. Mira la guía de OBS.'],
         ],
       },
       {
@@ -676,12 +645,6 @@ const ES: Record<GuideSlug, Guide> = {
           'Ajusta el cronómetro en el panel. Emite pitidos en los últimos 10 segundos del intento, y la cuenta del intervalo también.',
           'Haz clic una vez en la pantalla de exhibición antes de la competencia. Los navegadores solo reproducen sonido después de un clic o de una tecla.',
         ],
-        image: {
-          src: '/screenshots/guides/panel-es.jpg',
-          width: 1280,
-          height: 800,
-          alt: 'Panel de administración con el código de sala, el temporizador, el intervalo y los botones de códigos QR, display y leyenda',
-        },
       },
       {
         id: 'revision',
@@ -740,13 +703,6 @@ const ES: Record<GuideSlug, Guide> = {
           'La pantalla de exhibición es para el público del lugar y muestra además el reloj de 60 segundos del intento. La leyenda no muestra ese reloj: sirve solo para la transmisión.',
           'En un navegador común, la página aparece con fondo azul oscuro, para que veas los controles. Dentro de OBS ese fondo desaparece solo. Solo no borres el CSS personalizado que OBS ya trae en la Fuente de navegador.',
         ],
-        image: {
-          src: '/screenshots/guides/legend-es.jpg',
-          width: 1280,
-          height: 720,
-          alt: 'Leyenda con fondo transparente sobre una imagen de ejemplo: dos luces blancas, una roja con su tarjeta y la cuenta del intervalo',
-          caption: 'La leyenda con fondo transparente sobre una imagen de ejemplo: solo aparecen las luces y la cuenta.',
-        },
       },
       {
         id: 'obs',
@@ -798,20 +754,23 @@ const ES: Record<GuideSlug, Guide> = {
     metaDescription: 'Referee Lights sirve para cualquier competencia de powerlifting: mira la app en cada intento, en los intervalos, en la transmisión y sin internet.',
     h1: 'Luces de arbitraje para cualquier competencia',
     subtitle: 'Referee Lights sirve para cualquier competencia de powerlifting. Esto es lo que hace con la competencia en marcha, del primer atleta al último.',
+    image: {
+      src: '/screenshots/display.jpg',
+      width: 1600,
+      height: 894,
+      alt: 'Pantalla de exhibición con tres luces blancas y el temporizador',
+    },
     sections: [
       {
         id: 'quien-opera',
         title: 'Quién maneja qué',
-        table: {
-          head: ['Puesto', 'Qué hace'],
-          rows: [
-            ['Panel', 'Controla el tiempo oficial y el intervalo, sigue los votos que llegan y muestra los códigos QR cuando alguien necesita reabrir su pantalla.'],
-            ['Exhibición', 'La pantalla de cara al público. Muestra el tiempo, las luces y, cuando se inicia el intervalo, su cuenta.'],
-            ['Árbitro central', 'Vota desde su celular y además inicia, pausa y reinicia el tiempo oficial.'],
-            ['Árbitros laterales', 'Votan desde sus celulares, uno a la izquierda y otro a la derecha.'],
-            ['Transmisión', 'Se ocupa de la leyenda en OBS, agregada como Fuente de navegador: fondo transparente por defecto, con las luces y la cuenta del intervalo.'],
-          ],
-        },
+        cards: [
+          ['Panel', 'Controla el tiempo oficial y el intervalo, sigue los votos que llegan y muestra los códigos QR cuando alguien necesita reabrir su pantalla.'],
+          ['Exhibición', 'La pantalla de cara al público. Muestra el tiempo, las luces y, cuando se inicia el intervalo, su cuenta.'],
+          ['Árbitro central', 'Vota desde su celular y además inicia, pausa y reinicia el tiempo oficial.'],
+          ['Árbitros laterales', 'Votan desde sus celulares, uno a la izquierda y otro a la derecha.'],
+          ['Transmisión', 'Se ocupa de la leyenda en OBS, agregada como Fuente de navegador: fondo transparente por defecto, con las luces y la cuenta del intervalo.'],
+        ],
       },
       {
         id: 'cada-intento',
@@ -822,12 +781,6 @@ const ES: Record<GuideSlug, Guide> = {
           'Con el tercer voto se encienden las tres luces a la vez, junto con las tarjetas marcadas.',
           'Pasados 10 segundos la decisión se apaga y el reloj vuelve a 1:00, detenido, a la espera del siguiente llamado.',
         ],
-        image: {
-          src: '/screenshots/guides/display-es.jpg',
-          width: 1280,
-          height: 720,
-          alt: 'Pantalla de exhibición con la decisión de un intento: dos luces blancas, una roja con su tarjeta y el reloj',
-        },
       },
       {
         id: 'intervalos',
@@ -898,51 +851,24 @@ const GUIDES: Record<AppLocale, Record<GuideSlug, Guide>> = {
 const UI: Record<AppLocale, GuideUi> = {
   'en-US': {
     home: 'Home',
-    backHome: 'Back to Home',
     guidesTitle: 'Guides for organizers',
-    guidesDesc: 'Step-by-step pages for the referee lights, the OBS overlay and the app in any competition.',
-    guidesDescItems: {
-      'powerlifting-light-system': 'Equipment, roles and the check before the first attempt.',
-      'obs-overlay': 'Lights and interval countdown as a browser source in your live stream.',
-      'any-competition': 'The app on every attempt, during intervals and when something fails.',
-    },
     questionsTitle: 'More questions',
     cta: 'Create session now',
     relatedTitle: 'Other guides',
-    faqGuidesLabel: 'Practical guides:',
-    windowsOfflineLinkLabel: 'What if the internet drops during the competition?',
   },
   'pt-BR': {
     home: 'Início',
-    backHome: 'Voltar ao início',
     guidesTitle: 'Guias para organizadores',
-    guidesDesc: 'Passo a passo para montar as luzes, a transmissão no OBS e o app em qualquer competição.',
-    guidesDescItems: {
-      'powerlifting-light-system': 'Equipamento, papéis e a conferência antes da primeira tentativa.',
-      'obs-overlay': 'Luzes e contagem do intervalo como fonte de navegador na sua live.',
-      'any-competition': 'O app em cada tentativa, nos intervalos e quando algo falha.',
-    },
     questionsTitle: 'Mais perguntas',
     cta: 'Criar sessão agora',
     relatedTitle: 'Outros guias',
-    faqGuidesLabel: 'Guias práticos:',
-    windowsOfflineLinkLabel: 'E se a internet cair no meio da competição?',
   },
   'es-ES': {
     home: 'Inicio',
-    backHome: 'Volver al inicio',
     guidesTitle: 'Guías para organizadores',
-    guidesDesc: 'Pasos para armar las luces de arbitraje, la transmisión en OBS y la app en cualquier competencia.',
-    guidesDescItems: {
-      'powerlifting-light-system': 'Equipo, roles y revisión antes del primer intento.',
-      'obs-overlay': 'Luces y cuenta del intervalo como fuente de navegador en tu directo.',
-      'any-competition': 'La app en cada intento, en los intervalos y cuando algo falla.',
-    },
     questionsTitle: 'Más preguntas',
     cta: 'Crear sesión ahora',
     relatedTitle: 'Otras guías',
-    faqGuidesLabel: 'Guías prácticas:',
-    windowsOfflineLinkLabel: '¿Y si se cae internet en plena competencia?',
   },
 };
 

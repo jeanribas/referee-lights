@@ -20,14 +20,6 @@
         {
           "file": "src/lib/content/guides.ts",
           "select": "UI.*.guidesTitle"
-        },
-        {
-          "file": "src/lib/content/guides.ts",
-          "select": "UI.*.guidesDesc"
-        },
-        {
-          "file": "src/lib/content/guides.ts",
-          "select": "UI.*.guidesDescItems"
         }
       ]
     },
@@ -39,10 +31,6 @@
         {
           "file": "src/lib/i18n/messages.ts",
           "select": "MESSAGES.*.faq"
-        },
-        {
-          "file": "src/lib/content/guides.ts",
-          "select": "UI.*.faqGuidesLabel"
         }
       ]
     },
@@ -54,10 +42,6 @@
         {
           "file": "src/lib/i18n/messages.ts",
           "select": "MESSAGES.*.windows"
-        },
-        {
-          "file": "src/lib/content/guides.ts",
-          "select": "UI.*.windowsOfflineLinkLabel"
         }
       ]
     },
