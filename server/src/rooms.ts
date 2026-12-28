@@ -218,6 +218,7 @@ export class RoomManager {
     const room = this.rooms.get(roomId);
     if (!room) return null;
     room.refereeTokens = this.generateRefereeTokens();
+    room.state.discardPendingVotes();
     room.state.setAllConnected(false);
     this.store?.save({
       roomId: room.id,

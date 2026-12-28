@@ -48,7 +48,7 @@ export default function TimerPage() {
   const [intervalMinutes, setIntervalMinutes] = useState(10);
   const [intervalSeconds, setIntervalSeconds] = useState(0);
   const [qrOpen, setQrOpen] = useState(false);
-  const qr = useSessionQrTargets({ open: qrOpen, roomId, adminPin, labels: adminMessages.qrMenu.targets, shortLabels: adminMessages.qrMenu.shortTargets });
+  const qr = useSessionQrTargets({ open: qrOpen, roomId, adminPin, labels: adminMessages.qrMenu.targets, shortLabels: adminMessages.qrMenu.shortTargets, locale: state?.locale });
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -80,7 +80,7 @@ export default function TimerPage() {
   return (
     <>
       <Seo
-        title="Referee Lights · Timer"
+        title={`Referee Lights · ${adminMessages.timer.title}`}
         description="Controle do cronômetro da plataforma Referee Lights."
         canonicalPath="/timer"
         noIndex

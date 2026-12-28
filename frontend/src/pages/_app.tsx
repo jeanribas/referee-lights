@@ -11,6 +11,7 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { Seo } from '@/components/Seo';
 import { trackPageView } from '@/lib/api';
 import { installGlobalErrorReporting } from '@/lib/error-report';
+import SEO_PAGES from '@/lib/seo/pages.json';
 
 import '@/styles/globals.css';
 
@@ -34,7 +35,7 @@ const IS_OFFLINE_BUNDLE = process.env.NEXT_PUBLIC_OFFLINE_BUNDLE === '1';
  * de app (/admin, /display, /ref/*, …) ficam de fora — o uso delas já é
  * coberto pelo fluxo próprio do produto — e no bundle offline nada monta.
  */
-const MARKETING_ROUTES = ['/', '/faq', '/windows'];
+const MARKETING_ROUTES = SEO_PAGES.pages.filter((page) => page.marketing).map((page) => page.path);
 
 const VercelAnalytics = dynamic(
   () => import('@vercel/analytics/react').then((m) => m.Analytics),
@@ -92,7 +93,8 @@ export default function App({ Component, pageProps }: AppProps) {
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="apple-touch-icon" href="/images/icon-192.png" />
       </Head>
-      <Seo />
+      {/* 404 não tem canonical nem hreflang: a página declara só o noindex dela */}
+      {router.pathname !== '/404' && <Seo />}
       <ErrorBoundary>
         <Component {...pageProps} />
       </ErrorBoundary>
@@ -108,11 +110,6 @@ export default function App({ Component, pageProps }: AppProps) {
           <Script src="/_a/s.js" strategy="afterInteractive" data-site="refereelights" data-banner="0" data-paths={MARKETING_ROUTES.join(',')} data-strip-locale="pt-BR,en-US,es-ES" />
           <CookieConsent />
         </>
-      )}
-      {!IS_OFFLINE_BUNDLE && (
-        <Script id="microsoft-clarity" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","w1gy8xnf5m");`}
-        </Script>
       )}
     </>
   );

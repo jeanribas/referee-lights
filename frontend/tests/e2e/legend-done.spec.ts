@@ -53,3 +53,28 @@ test('legenda: abrir a tela (OBS novo, sem nada salvo no navegador) não muda a 
   await expect(admin.getByRole('button', { name: m.buttons.frameShow })).toBeVisible();
   await fresh.close();
 });
+
+// O guia do OBS promete fundo transparente. O corpo da página é azul-escuro no
+// navegador comum; quem o apaga é o CSS que o OBS já traz na Fonte de Navegador.
+test('legenda: com o CSS padrão do OBS, o fundo é transparente de verdade', async ({ page }) => {
+  const room = await createRoom('pt-BR');
+  await page.goto(urls.legend(room));
+  await expect(connectedBadge(page)).toBeVisible({ timeout: 15_000 });
+  const alfa = async () => {
+    const png = await page.screenshot({ omitBackground: true });
+    return page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const g = canvas.getContext('2d')!;
+      g.drawImage(img, 0, 0);
+      return g.getImageData(10, Math.round(img.height / 2), 1, 1).data[3];
+    }, `data:image/png;base64,${png.toString('base64')}`);
+  };
+  expect(await alfa()).toBe(255);
+  await page.addStyleTag({ content: 'body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }' });
+  await expect.poll(alfa).toBe(0);
+});

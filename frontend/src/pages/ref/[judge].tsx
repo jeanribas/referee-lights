@@ -45,6 +45,7 @@ const CARD_OPTIONS: Array<{ value: 1 | 2 | 3; color: string; glyph: string }> = 
 // inteiro aqui para o Tailwind gerá-las (ele lê o texto do arquivo):
 //   ativo: ring-4 ring-white/70 · início ativo: ring-4 ring-emerald-300/60
 //   pausa ativa: ring-4 ring-amber-200/70 · inativo: opacity-80
+//   console desligado (link trocado, sala encerrada): opacity-30
 const INACTIVE = 'opacity-80';
 const PAUSE_ACTIVE = 'ring-4 ring-amber-200/70';
 
@@ -75,8 +76,18 @@ export default function RefereeConsole({ judge, locale }: Props) {
     : judge === 'left'
       ? refereeMessages.side.leftTitle
       : refereeMessages.side.rightTitle;
+  const notices = refereeMessages.notices;
   const data = compatData(locale, {
     judge,
+    // no console, código recusado é sempre "leia o QR de novo"
+    errors: {
+      ...messages.common.errors,
+      // a faixa cobre o cabeçalho: o aviso diz qual dos três QR ler
+      invalid_token: notices.linkChanged.replace('{judge}', judgeTitle),
+      too_many_attempts: notices.tooManyAttempts,
+      rate_limited: notices.rateLimited
+    },
+    refusals: notices,
     designHeight: isCenter ? 780 : 620,
     connection: messages.common.connection
   });

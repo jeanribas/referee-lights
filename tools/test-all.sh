@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Bateria completa local: typecheck/lint/vitest do server, lint/build do
-# frontend, sobe API + frontend em portas próprias e roda o Playwright.
+# Bateria completa local: typecheck/lint/vitest do server, lint/unitários/build
+# do frontend, sobe API + frontend em portas próprias e roda o Playwright.
 # Tudo aponta para localhost; nada é enviado para servidores externos.
 #
 # Uso:  tools/test-all.sh [args extras do playwright]
@@ -64,8 +64,8 @@ done
 step "server: typecheck + lint + vitest"
 (cd "$ROOT/server" && npm run --silent typecheck && npm run --silent lint && npm test --silent)
 
-step "frontend: lint"
-(cd "$ROOT/frontend" && npm run --silent lint)
+step "frontend: lint + testes unitários"
+(cd "$ROOT/frontend" && npm run --silent lint && npm run --silent test:unit)
 
 if [ "${SKIP_BUILD:-0}" != "1" ]; then
   step "server + frontend: build (API em ${API_URL})"

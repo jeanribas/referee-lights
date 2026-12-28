@@ -1,4 +1,6 @@
 
 # gerado por scripts/build-compat.mjs
 /public/compat/display.js
+# gerado por scripts/build-medicao.mjs
+/src/lib/generated/
 /.compat-build/

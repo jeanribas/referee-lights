@@ -552,6 +552,9 @@
 
   RL.Socket = Socket;
 
+  /** Prazo para o servidor responder a um voto, cartão ou comando. */
+  var ANSWER_MS = 3000;
+
   /**
    * Sala: conecta, registra e mantém o estado — mesmo comportamento do
    * useRoomSocket (só envia depois do client:register aceito; erro de
@@ -565,11 +568,52 @@
       status: 'disconnected',
       error: null,
       state: null,
-      send: function (ev, payload) {
-        if (!socket.connected || !registered) return;
-        socket.emit(ev, payload);
+      /**
+       * Devolve false se nada saiu. `done` roda quando o envio deixa de estar
+       * pendente: respondido, ou abandonado porque a conexão caiu.
+       */
+      send: function (ev, payload, done) {
+        if (!socket.connected || !registered) return false;
+        var sent = { done: done };
+        sent.timer = setTimeout(function () {
+          if (handlers.silent) handlers.silent(true);
+        }, ANSWER_MS);
+        waiting.push(sent);
+        socket.emit(ev, payload, function (res) {
+          var i = waiting.indexOf(sent);
+          // as respostas vêm em ordem: esta encerra também os envios anteriores
+          if (i > -1) settle(i + 1);
+          refused(res);
+        });
+        return true;
       }
     };
+
+    /** Envios ainda sem resposta, do mais antigo ao mais novo. */
+    var waiting = [];
+    function settle(count) {
+      each(waiting.splice(0, count), function (sent) {
+        clearTimeout(sent.timer);
+        if (sent.done) sent.done();
+      });
+      if (!waiting.length && handlers.silent) handlers.silent(false);
+    }
+
+    /** Este código/sala não vale mais: encerra sem reconectar. */
+    function drop(error) {
+      registered = false;
+      settle(waiting.length);
+      room.error = error;
+      socket.close();
+      setStatus('disconnected');
+    }
+
+    /** Resposta do servidor a um voto, cartão ou comando. */
+    function refused(res) {
+      if (!res || !res.error || socket.closedByUser) return;
+      if (res.error === 'invalid_token' || res.error === 'room_not_found') drop(res.error);
+      else if (handlers.refused) handlers.refused(res.error);
+    }
 
     function setStatus(s) {
       room.status = s;
@@ -595,6 +639,7 @@
     });
     socket.on('disconnect', function () {
       registered = false;
+      settle(waiting.length);
       setStatus('disconnected');
     });
     socket.on('connect_error', function (message) {
@@ -602,6 +647,9 @@
       failed++;
       if (failed === 5) RL.reportError('socket_connect_loop', role + ': ' + message);
       setStatus('disconnected');
+    });
+    socket.on('ref:revoked', function () {
+      drop('invalid_token');
     });
     socket.on('state:update', function (snapshot) {
       room.state = snapshot;
@@ -688,6 +736,8 @@
     var timer = null;
     var shown = false;
     var everConnected = false;
+    var noticeTimer = null;
+    var kept = false;
 
     function render(text, withRetry) {
       var box = byId('rl-lost');
@@ -706,7 +756,33 @@
       box.removeAttribute('data-connection-lost');
     }
 
+    /**
+     * Aviso no mesmo lugar, com a conexão de pé: some sozinho ou, com `keep`,
+     * só no noticeDone / mudança de conexão. Sem texto (página e script de
+     * versões diferentes), nada aparece.
+     */
+    RL.notice = function (text, keep) {
+      if (!text) return;
+      if (noticeTimer) clearTimeout(noticeTimer);
+      noticeTimer = null;
+      kept = !!keep;
+      render(text, false);
+      if (!keep) noticeTimer = setTimeout(hide, 5000);
+    };
+
+    /** Tira o aviso que estava esperando. */
+    RL.noticeDone = function () {
+      if (!kept) return;
+      kept = false;
+      hide();
+    };
+
     return function update(status, error) {
+      kept = false;
+      if (noticeTimer) {
+        clearTimeout(noticeTimer);
+        noticeTimer = null;
+      }
       var t = RL.data.lost || {};
       var errors = RL.data.errors || {};
       if (timer) {

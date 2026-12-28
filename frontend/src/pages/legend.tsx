@@ -297,7 +297,7 @@ export default function LegendPage() {
         title={`Referee Lights · ${legendMessages.title}`}
         description={
           legendMessages.metaDescription ??
-          'Tela auxiliar com timer customizável, modo chroma e status sincronizado para transmissões de eventos IPF.'
+          'Tela auxiliar com timer customizável, legenda para transmissão e status sincronizado para transmissões de eventos IPF.'
         }
         canonicalPath="/legend"
         noIndex

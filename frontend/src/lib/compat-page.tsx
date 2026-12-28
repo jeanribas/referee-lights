@@ -29,6 +29,8 @@ export function compatData(locale: string, extra: Record<string, unknown>) {
     wsUrl: process.env.NEXT_PUBLIC_WS_URL ?? '',
     defaultBase: 'port3333',
     trackPages: true,
+    // tags de sala, tela e alvo no Clarity (rl.js), só quando o script aceitar
+    sessionTags: true,
     offline: IS_OFFLINE_BUNDLE,
     lost,
     errors: messages.common.errors,
@@ -86,19 +88,14 @@ export function CompatNoSleepVideo() {
 /**
  * Scripts de terceiros que o _app põe em todas as telas da web (não no
  * pacote offline). Nas telas universais o _app não roda no navegador, então
- * eles entram aqui como HTML puro.
+ * eles entram aqui como HTML puro. O Clarity não está aqui: carrega no
+ * _document (public/compat/clarity.js), para todas as telas.
  */
 export function CompatThirdParty() {
   if (IS_OFFLINE_BUNDLE) return null;
   return (
     <>
       <script defer src="/_vercel/insights/script.js" data-sdkn="@vercel/analytics/react" />
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","w1gy8xnf5m");'
-        }}
-      />
     </>
   );
 }

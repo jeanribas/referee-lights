@@ -233,7 +233,9 @@ describe('matriz de permissões', () => {
       url: `/rooms/${room.roomId}/refresh-ref-tokens`,
       payload: { adminPin: room.adminPin }
     });
-    expect(await emitAck(socket, 'ref:vote', { vote: 'white' })).toEqual({ error: 'invalid_token' });
+    // o servidor derruba a conexão: não há mais como votar por ela
+    await new Promise((r) => setTimeout(r, 200));
+    expect(socket.connected).toBe(false);
   });
 
   it('salas isoladas: voto na sala A não aparece na sala B', async () => {

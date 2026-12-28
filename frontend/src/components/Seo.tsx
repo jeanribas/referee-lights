@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { useMemo } from 'react';
 
 import { APP_LOCALES, DEFAULT_LOCALE } from '@/lib/i18n/config';
-import { SEO_DEFAULTS, SITE_URL, OG_IMAGE_URL } from '@/lib/seo/config';
+import { SEO_DEFAULTS, SITE_URL, OG_IMAGE_URL, X_DEFAULT_LOCALE } from '@/lib/seo/config';
 
 type SeoProps = {
   title?: string;
@@ -87,7 +87,7 @@ export function Seo({ title, description, canonicalPath, image, noIndex }: SeoPr
       {alternates.map((alt) => (
         <link key={`alt-${alt.hrefLang}`} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />
       ))}
-      <link key="alt-x-default" rel="alternate" hrefLang="x-default" href={`${SITE_URL}${buildLocalizedPath('pt-BR', normalizedPath)}`} />
+      <link key="alt-x-default" rel="alternate" hrefLang="x-default" href={`${SITE_URL}${buildLocalizedPath(X_DEFAULT_LOCALE, normalizedPath)}`} />
     </Head>
   );
 }

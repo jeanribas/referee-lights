@@ -23,7 +23,7 @@ Each session has a `roomId` and an admin PIN. The panel automatically generates 
 ![Display with timer](screenshots/display-2.jpg)
 ![Interval view – stage 1](screenshots/intervalo-1.jpg)
 ![Interval view – stage 2](screenshots/intervalo-2.jpg)
-![Chroma key screen](screenshots/cromakey.jpg)
+![Broadcast legend](frontend/public/screenshots/cromakey.jpg)
 
 ## Run on Windows (no install)
 
@@ -75,7 +75,7 @@ Open `http://localhost:3000` and navigate to the desired route.
 - **Create new session** – generates `roomId`, admin PIN, referee tokens, and direct display/legend links
 - **Join existing session** – reclaims a platform by entering `roomId` + PIN
 - **QR Codes** – shows each referee code, with a button to rotate links (confirmation required before revoking current tokens)
-- **Ready / Release / Clear** – controls the standard light flow and the 60 s timer
+- **Lights** – the three referees vote on their own phones; the lights appear together once all three have voted and clear by themselves after 10 s
 - **Timer** – start/stop/reset plus quick minute adjustments
 - **Interval** – schedules downtime, toggles between red warning and main panel
 
@@ -92,7 +92,7 @@ Open `http://localhost:3000` and navigate to the desired route.
 3. Share the QR codes with referees (each one opens their respective console).
 4. To rotate the crew, open the QR modal and confirm "Generate new links".
 5. Use the "Legend" button to open the companion screen (`/legend?roomId=ABCD&pin=1234`).
-6. Typical flow: Ready → referees vote → Release → decision revealed → Clear.
+6. Typical flow: the three referees vote → the lights appear together → they clear by themselves after 10 s.
 
 ## Quick customization
 
