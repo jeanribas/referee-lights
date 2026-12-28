@@ -95,13 +95,17 @@ for (const locale of LOCALES) {
     await expect(page.getByRole('link', { name: m.privacy.statementLabel })).toHaveAttribute('href', 'https://privacy.microsoft.com/privacystatement');
   });
 
-  test(`barra de cookies · ${locale}: "Saiba mais" leva ao aviso na home e não aparece no display`, async ({ page }) => {
+  test(`barra de cookies · ${locale}: "Saiba mais" leva ao aviso sem gravar escolha e a barra volta ao voltar`, async ({ page }) => {
     const m = msg(locale);
     await page.goto(localePath(locale, '/'));
     const bar = page.getByRole('dialog', { name: m.consent.ariaLabel });
     await expect(bar.getByRole('link', { name: m.consent.learnMore })).toHaveAttribute('href', localePath(locale, '/privacy'));
     await bar.getByRole('link', { name: m.consent.learnMore }).click();
     await expect(page).toHaveURL(new RegExp(`${localePath(locale, '/privacy').replace(/\//g, '\\/')}$`));
+    // Ler o aviso não é escolha: nada gravado em aa_consent.
+    expect(await page.evaluate(() => window.localStorage.getItem('aa_consent'))).toBeNull();
+    await page.goBack();
+    await expect(page.getByRole('dialog', { name: m.consent.ariaLabel })).toBeVisible();
   });
 }
 
@@ -111,7 +115,7 @@ test('barra de cookies não tem "Saiba mais" na tela de operação', async ({ pa
 });
 
 test('telas de app enviam X-Robots-Tag noindex', async ({ request }) => {
-  for (const path of ['/admin', '/display', '/legend', '/timer', '/ref/left']) {
+  for (const path of ['/admin', '/display', '/legend', '/timer', '/ref/left', '/privacy']) {
     const res = await request.get(path);
     expect(res.headers()['x-robots-tag'], path).toContain('noindex');
   }
