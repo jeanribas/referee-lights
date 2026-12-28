@@ -111,7 +111,8 @@ describe('client:register', () => {
     const room = await createRoom();
     for (const role of ['admin', 'display', 'left', 'center', 'right']) {
       const { ack } = await register(role, room);
-      expect(ack).toEqual({ ok: true });
+      // com o histórico ligado a resposta traz também `log`
+      expect(ack).toMatchObject({ ok: true });
     }
   });
 
@@ -422,6 +423,6 @@ describe('payloads malformados não derrubam o servidor', () => {
     const health = await app.inject({ method: 'GET', url: '/health' });
     expect(health.statusCode).toBe(200);
     const room = await createRoom();
-    expect((await register('admin', room)).ack).toEqual({ ok: true });
+    expect((await register('admin', room)).ack).toMatchObject({ ok: true });
   });
 });

@@ -66,10 +66,13 @@ export function RefereeQrModal({
       role="dialog"
       aria-modal="true"
       aria-label={messages.ariaLabel}
+      data-log-win="1"
+      data-log-scroll="2"
     >
       <div className="relative w-full max-w-5xl rounded-3xl border border-white/10 bg-[#0F141F] p-5 shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:p-8">
         <button
           type="button"
+          data-log="13"
           onClick={onClose}
           className="absolute right-4 top-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20 sm:right-6 sm:top-6"
         >
@@ -83,6 +86,7 @@ export function RefereeQrModal({
             <div className="mt-3 flex flex-wrap gap-3">
               <button
                 type="button"
+                data-log="15"
                 onClick={handleRefreshClick}
                 disabled={refreshing}
                 className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3.5 text-[14px] font-medium text-slate-200 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
@@ -113,6 +117,7 @@ export function RefereeQrModal({
                   type="button"
                   role="tab"
                   aria-selected={selected === target.judge}
+                  data-log="14"
                   onClick={() => setSelected(target.judge)}
                   className={`min-h-[52px] truncate whitespace-nowrap rounded-xl px-2 text-[15px] font-semibold transition ${
                     selected === target.judge ? 'bg-white text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'

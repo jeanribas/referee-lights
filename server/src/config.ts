@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 import { config as loadEnv } from 'dotenv';
 
 import { parseTrustProxyHops } from './client-ip.js';
@@ -38,6 +40,8 @@ export function parseRequestLog(raw: string | undefined): RequestLogMode {
   return value === 'compact' ? 'compact' : 'default';
 }
 
+const analyticsDbPath = process.env.ANALYTICS_DB_PATH ?? 'data/analytics.db';
+
 export const config = {
   PORT: Number(process.env.PORT ?? 3333),
   CORS_ORIGIN: process.env.CORS_ORIGIN ?? '*',
@@ -47,7 +51,11 @@ export const config = {
   // Chave de assinatura dos tokens administrativos, separada da senha: um token
   // capturado não pode mais ser usado para brute-forçar a senha offline.
   MASTER_TOKEN_SECRET: process.env.MASTER_TOKEN_SECRET ?? '',
-  ANALYTICS_DB_PATH: process.env.ANALYTICS_DB_PATH ?? 'data/analytics.db',
+  ANALYTICS_DB_PATH: analyticsDbPath,
+  // Histórico da sala por tela: desligado a menos que seja exatamente `on`.
+  ROOM_LOG: (process.env.ROOM_LOG ?? '').trim().toLowerCase() === 'on',
+  // Arquivo próprio, na mesma pasta do outro banco (o volume de dados).
+  ROOM_LOG_DB_PATH: path.join(path.dirname(analyticsDbPath), 'room-log.db'),
   TELEMETRY_URL: process.env.TELEMETRY_URL ?? 'https://api.refereelights.app',
   TELEMETRY_ENABLED: (process.env.TELEMETRY_ENABLED ?? 'true') === 'true',
   // GeoLite2 baixa ~70MB no primeiro boot; desligado no bundle Windows (LAN)

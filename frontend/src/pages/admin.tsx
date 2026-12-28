@@ -146,6 +146,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
         setRoomErrorCode(null);
       })
       .catch((error) => {
+        entryErrorsRef.current += 1;
         setRoomAccess(null);
         setRoomErrorCode(getErrorCode(error));
       })
@@ -272,19 +273,27 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
     void router.replace({ pathname: router.pathname, query: router.query }, undefined, { locale: targetLocale });
   }, [router, state?.locale]);
 
+  // Antes da sala: quanto tempo na tela de entrada e quantos erros (histórico)
+  const entryErrorsRef = useRef(0);
+  const markEntry = useCallback((how: number) => {
+    window.__rlEntry = { a: how, b: Math.round(window.performance?.now?.() ?? 0), c: entryErrorsRef.current };
+  }, []);
+
   const handleCreateSession = useCallback(async () => {
     setMutationLoading(true);
     try {
       const data = await createRoom(currentLocale);
+      markEntry(1);
       setRoomAccess(data);
       setRoomErrorCode(null);
       await router.replace({ pathname: '/admin', query: { roomId: data.roomId, pin: data.adminPin } });
     } catch (error) {
+      entryErrorsRef.current += 1;
       setRoomErrorCode(getErrorCode(error));
     } finally {
       setMutationLoading(false);
     }
-  }, [router, currentLocale]);
+  }, [router, currentLocale, markEntry]);
 
   /**
    * Máquina dedicada (bundle offline): abrir o /admin sem sessão salva já
@@ -311,6 +320,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
         const targetId = id.trim().toUpperCase();
         const targetPin = pin.trim();
         const data = await accessRoom(targetId, targetPin);
+        markEntry(2);
         setRoomAccess(data);
         setRoomErrorCode(null);
         await router.replace({ pathname: '/admin', query: { roomId: data.roomId, pin: data.adminPin } });
@@ -321,7 +331,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
         setMutationLoading(false);
       }
     },
-    [router]
+    [router, markEntry]
   );
 
   const handleRefreshTokens = useCallback(async () => {
@@ -469,6 +479,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
               </label>
               <select
                 id="locale-select"
+                data-log="18"
                 value={currentLocale}
                 onChange={handleLocaleChange}
                 className="min-w-32 rounded-xl border border-white/10 bg-[#1A2231] px-3 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-white [color-scheme:dark] shadow-sm transition focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
@@ -484,7 +495,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
         </header>
 
         <section className="grid min-h-0 w-full flex-1 gap-6 md:grid-cols-[360px_1fr]">
-          <aside className="flex flex-col gap-4 overflow-y-auto rounded-3xl border border-slate-800 bg-[#0B1019] p-5 shadow-2xl [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-700">
+          <aside data-log-scroll="1" className="flex flex-col gap-4 overflow-y-auto rounded-3xl border border-slate-800 bg-[#0B1019] p-5 shadow-2xl [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-700">
             {/* Mesmos cartões da tela do cronometrista */}
             <TimerCard
               messages={adminMessages.timer}
@@ -530,6 +541,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
                 {/* Teclas configuradas: abre a configuração (antes era um link pequeno no título) */}
                 <button
                   type="button"
+                  data-log="19"
                   onClick={() => setKrConfigOpen(true)}
                   className="flex h-10 items-center justify-between rounded-xl border border-slate-700 bg-slate-950 px-3 text-[13px] text-slate-400 transition hover:border-slate-500"
                 >
@@ -538,6 +550,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
                 </button>
                 <button
                   className={`${controlButton} ${keyRelayStatus?.active ? 'bg-red-500 text-white hover:bg-red-400' : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'}`}
+                  data-log="20"
                   onClick={handleKeyRelayToggle}
                 >
                   {keyRelayStatus?.active ? adminMessages.automation.disable : adminMessages.automation.enable}
@@ -572,6 +585,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
             <div className="pointer-events-none absolute bottom-6 right-6 flex flex-row items-center gap-3">
               <button
                 type="button"
+                data-log="12"
                 onClick={() => setQrMenuOpen(true)}
                 className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-white transition hover:bg-white/20"
               >
@@ -620,7 +634,7 @@ export default function AdminPage({ networkIps }: AdminPageProps) {
         <StatusBanner message={roomErrorMessage ?? socketErrorMessage ?? ''} />
       )}
       {krConfigOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => { setKrConfigOpen(false); setKrCapturing(null); }}>
+        <div data-log-win="3" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => { setKrConfigOpen(false); setKrCapturing(null); }}>
           <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-slate-900 p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-white">{adminMessages.automation.configTitle}</h2>
             <div className="flex flex-col gap-4">

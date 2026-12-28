@@ -122,6 +122,7 @@ function VoteButtons({ label }: { label: string }) {
     <>
       <button
         data-rl="valid"
+        data-log="40"
         disabled
         className={`w-full rounded-2xl bg-white py-9 text-2xl font-bold uppercase tracking-[0.3em] text-slate-900 shadow-xl transition ${INACTIVE}`}
       >
@@ -132,6 +133,7 @@ function VoteButtons({ label }: { label: string }) {
           key={option.value}
           data-rl="card"
           data-card={option.value}
+          data-log={40 + option.value}
           data-glyph={option.glyph}
           disabled
           className={`flex w-full items-center justify-center rounded-2xl py-9 text-2xl font-bold uppercase tracking-[0.3em] shadow-xl transition ${option.color} ${INACTIVE}`}
@@ -167,6 +169,7 @@ function CenterLayout({ locale }: { locale: string }) {
           <div className="flex w-full flex-wrap justify-center gap-3">
             <button
               data-rl="start"
+              data-log="44"
               disabled
               className={`flex-1 transform rounded-xl bg-emerald-500 px-4 py-3 font-semibold text-slate-900 transition duration-150 active:scale-95 active:brightness-95 ${INACTIVE}`}
             >
@@ -174,6 +177,7 @@ function CenterLayout({ locale }: { locale: string }) {
             </button>
             <button
               data-rl="pause"
+              data-log="45"
               disabled
               className={`flex-1 transform rounded-xl bg-amber-400 px-4 py-3 font-semibold text-slate-900 transition duration-150 active:scale-95 active:brightness-95 ${PAUSE_ACTIVE}`}
             >
@@ -181,6 +185,7 @@ function CenterLayout({ locale }: { locale: string }) {
             </button>
             <button
               data-rl="reset"
+              data-log="46"
               disabled
               className="flex-1 transform rounded-xl bg-red-500 px-4 py-3 font-semibold text-white transition duration-150 active:scale-95 active:brightness-95"
             >

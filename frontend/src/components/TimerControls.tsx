@@ -23,12 +23,15 @@ type ShortLabels = Messages['referee']['center'];
  * Campo numérico com a unidade dentro da caixa ("10 min"): sem rótulo solto
  * em cima, mesma altura dos botões. O nome completo vai para leitor de tela.
  */
-function UnitField(props: { label: string; unit: string; value: number; step?: number; onChange: (value: number) => void }) {
-  const { label, unit, value, step, onChange } = props;
+function UnitField(props: { label: string; unit: string; value: number; step?: number; onChange: (value: number) => void; field: number }) {
+  const { label, unit, value, step, onChange, field } = props;
   return (
     <label className="flex h-12 min-w-0 cursor-text items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-950 px-2 transition focus-within:border-sky-400 focus-within:ring-2 focus-within:ring-sky-400/30">
       <input
         type="number"
+        // campo 1-4 do histórico da sala; o toque nele é o botão 21-24
+        data-log={20 + field}
+        data-log-field={field}
         inputMode="decimal"
         min={0}
         step={step}
@@ -82,21 +85,21 @@ export function TimerCard(props: {
       </div>
 
       <div className="grid grid-cols-3 gap-2">
-        <button className={`${button} bg-emerald-500 text-slate-950 hover:bg-emerald-400`} onClick={props.onStart}>
+        <button className={`${button} bg-emerald-500 text-slate-950 hover:bg-emerald-400`} data-log="1" onClick={props.onStart}>
           {t.start}
         </button>
-        <button className={`${button} bg-amber-400 text-slate-950 hover:bg-amber-300`} onClick={props.onStop}>
+        <button className={`${button} bg-amber-400 text-slate-950 hover:bg-amber-300`} data-log="2" onClick={props.onStop}>
           {t.stop}
         </button>
-        <button className={`${button} bg-slate-700 text-white hover:bg-slate-600`} onClick={props.onReset}>
+        <button className={`${button} bg-slate-700 text-white hover:bg-slate-600`} data-log="3" onClick={props.onReset}>
           {t.resetDefault}
         </button>
       </div>
 
       {/* Mesmas colunas dos botões de cima */}
       <div className="grid grid-cols-3 gap-2">
-        <UnitField label={t.minutesLabel} unit="min" step={0.5} value={props.minutes} onChange={props.onMinutesChange} />
-        <button className={`${button} col-span-2 border border-slate-600 bg-slate-800 text-white hover:bg-slate-700`} onClick={props.onSet}>
+        <UnitField field={1} label={t.minutesLabel} unit="min" step={0.5} value={props.minutes} onChange={props.onMinutesChange} />
+        <button className={`${button} col-span-2 border border-slate-600 bg-slate-800 text-white hover:bg-slate-700`} data-log="4" onClick={props.onSet}>
           {t.set}
         </button>
       </div>
@@ -155,23 +158,24 @@ export function IntervalCard(props: {
       {/* h/m/s + Definir numa linha; em cartão estreito (coluna do admin) o Definir desce */}
       <div className="flex flex-wrap gap-2">
         <div className="grid min-w-0 flex-[3_1_13rem] grid-cols-3 gap-2">
-          <UnitField label={t.hours} unit="h" value={props.hours} onChange={props.onHoursChange} />
-          <UnitField label={t.minutes} unit="m" value={props.minutes} onChange={props.onMinutesChange} />
-          <UnitField label={t.seconds} unit="s" value={props.seconds} onChange={props.onSecondsChange} />
+          <UnitField field={2} label={t.hours} unit="h" value={props.hours} onChange={props.onHoursChange} />
+          <UnitField field={3} label={t.minutes} unit="m" value={props.minutes} onChange={props.onMinutesChange} />
+          <UnitField field={4} label={t.seconds} unit="s" value={props.seconds} onChange={props.onSecondsChange} />
         </div>
-        <button className={`${button} flex-[1_1_5rem] border border-slate-600 bg-slate-800 px-4 text-white hover:bg-slate-700`} onClick={props.onSet}>
+        <button className={`${button} flex-[1_1_5rem] border border-slate-600 bg-slate-800 px-4 text-white hover:bg-slate-700`} data-log="5" onClick={props.onSet}>
           {t.set}
         </button>
       </div>
 
       {pending ? (
         // Mesma altura da linha normal: confirmar não faz a tela pular
-        <div className="grid grid-cols-[1fr_2fr] gap-2" role="group">
-          <button className={`${button} border border-slate-600 bg-slate-800 text-white hover:bg-slate-700`} onClick={() => setPending(null)}>
+        <div className="grid grid-cols-[1fr_2fr] gap-2" role="group" data-log-win="2" data-log-confirm={pending === 'start' ? 1 : 2}>
+          <button className={`${button} border border-slate-600 bg-slate-800 text-white hover:bg-slate-700`} data-log="11" onClick={() => setPending(null)}>
             {t.cancel}
           </button>
           <button
             className={`${button} ${pending === 'start' ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-red-500 text-white hover:bg-red-400'}`}
+            data-log={pending === 'start' ? 9 : 10}
             onClick={confirm}
             autoFocus
           >
@@ -181,13 +185,13 @@ export function IntervalCard(props: {
       ) : (
         // Rótulos curtos (o cartão já diz "Intervalo"); o nome completo vai para leitor de tela
         <div className="grid grid-cols-3 gap-2">
-          <button className={`${button} bg-emerald-500 text-slate-950 hover:bg-emerald-400`} aria-label={t.start} onClick={() => setPending('start')}>
+          <button className={`${button} bg-emerald-500 text-slate-950 hover:bg-emerald-400`} aria-label={t.start} data-log="6" onClick={() => setPending('start')}>
             {shortLabels.start}
           </button>
-          <button className={`${button} bg-amber-400 text-slate-950 hover:bg-amber-300`} aria-label={t.pause} onClick={props.onPause}>
+          <button className={`${button} bg-amber-400 text-slate-950 hover:bg-amber-300`} aria-label={t.pause} data-log="7" onClick={props.onPause}>
             {shortLabels.pause}
           </button>
-          <button className={`${button} bg-slate-700 text-white hover:bg-slate-600`} aria-label={t.reset} onClick={() => setPending('reset')}>
+          <button className={`${button} bg-slate-700 text-white hover:bg-slate-600`} aria-label={t.reset} data-log="8" onClick={() => setPending('reset')}>
             {shortLabels.reset}
           </button>
         </div>

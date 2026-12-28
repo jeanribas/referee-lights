@@ -77,6 +77,10 @@ export default function DisplayPage() {
 
   // Tela sempre acordada, sem botão: a TV/monitor do display nunca deve apagar
   const wakeActive = useWakeLock(true);
+  useEffect(() => {
+    window.__rlAwake = wakeActive ? 1 : 0;
+    window.RLLog?.awake(wakeActive);
+  }, [wakeActive]);
 
   useEffect(() => {
     if (!router.isReady) return;

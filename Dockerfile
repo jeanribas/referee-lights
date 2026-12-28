@@ -17,6 +17,8 @@ ENV TRACK_ALLOWED_ORIGINS=https://refereelights.app
 # Assist Stats: host e site (o token de serviço fica nas envs do Dokploy, nunca aqui).
 ENV STATS_API_URL=https://stats.assist.com.br
 ENV STATS_SITE_ID=refereelights
+# Histórico técnico das salas (arquivo próprio no volume de dados).
+ENV ROOM_LOG=on
 WORKDIR /app
 COPY --from=builder /app/package*.json ./
 RUN npm ci --omit=dev

@@ -15,6 +15,8 @@ export interface LegendConfig {
 }
 
 export interface AppState {
+  /** Número da mudança; só vem com o histórico da sala ligado. */
+  rev?: number;
   phase: Phase;
   votes: Record<Judge, VoteValue>;
   cards: Record<Judge, CardValue[]>;

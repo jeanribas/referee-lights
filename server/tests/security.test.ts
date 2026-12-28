@@ -121,7 +121,7 @@ describe('força bruta de PIN/token via socket', () => {
     // Atrás do proxy (hops=1), o cliente real (valor à direita) tem balde próprio
     cfg.TRUST_PROXY_HOPS = 1;
     const other = await connect({ 'x-forwarded-for': '200.20.20.20' });
-    expect(await emitAck(other, 'client:register', { role: 'admin', roomId: room.roomId, pin: room.adminPin })).toEqual({
+    expect(await emitAck(other, 'client:register', { role: 'admin', roomId: room.roomId, pin: room.adminPin })).toMatchObject({
       ok: true
     });
   });
@@ -193,7 +193,7 @@ describe('flood de eventos no socket', () => {
     cfg.TRUST_PROXY_HOPS = 1;
     const room = await createRoom();
     const admin = await connect({ 'x-forwarded-for': freshIp() });
-    expect(await emitAck(admin, 'client:register', { role: 'admin', roomId: room.roomId, pin: room.adminPin })).toEqual({ ok: true });
+    expect(await emitAck(admin, 'client:register', { role: 'admin', roomId: room.roomId, pin: room.adminPin })).toMatchObject({ ok: true });
     const attacker = await connect({ 'x-forwarded-for': freshIp() });
     const disconnected = new Promise<void>((resolve) => attacker.once('disconnect', () => resolve()));
     const acks: Ack[] = [];
@@ -212,6 +212,6 @@ describe('flood de eventos no socket', () => {
     await closed;
     const room = await createRoom();
     const ok = await connect({ 'x-forwarded-for': freshIp() });
-    expect(await emitAck(ok, 'client:register', { role: 'admin', roomId: room.roomId, pin: room.adminPin })).toEqual({ ok: true });
+    expect(await emitAck(ok, 'client:register', { role: 'admin', roomId: room.roomId, pin: room.adminPin })).toMatchObject({ ok: true });
   });
 });

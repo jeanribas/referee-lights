@@ -102,6 +102,7 @@ export default function TimerPage() {
                   precisa parar para reabrir a página de um árbitro */}
               <button
                 type="button"
+                data-log="12"
                 onClick={() => setQrOpen(true)}
                 className="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-slate-800 px-4 text-[15px] font-semibold text-white shadow-md transition hover:bg-slate-700 active:bg-slate-600"
                 aria-label={adminMessages.preview.showQr}

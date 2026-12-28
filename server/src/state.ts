@@ -78,6 +78,18 @@ export class RoomState {
    */
   constructor(locale: Locale = DEFAULT_LOCALE) {
     this.state.locale = locale;
+    this.lastSignature = JSON.stringify(this.getSnapshot());
+  }
+
+  private revisionNumber = 0;
+  private lastSignature: string;
+
+  /**
+   * Número da mudança: sobe quando o estado muda, não pela passagem do tempo.
+   * Fica fora do snapshot de propósito.
+   */
+  get revision(): number {
+    return this.revisionNumber;
   }
 
   private tickInterval: NodeJS.Timeout | null = null;
@@ -212,7 +224,10 @@ export class RoomState {
   }
 
   startTimerWithSeconds(seconds: number) {
-    this.state.timerMs = Math.max(0, seconds * 1000);
+    const ms = Math.max(0, seconds * 1000);
+    // Com o cronômetro já rodando não há notify: a mudança sai no próximo tick.
+    if (this.state.running && ms !== this.state.timerMs) this.revisionNumber += 1;
+    this.state.timerMs = ms;
     this.startTimer();
   }
 
@@ -324,8 +339,11 @@ export class RoomState {
     this.notify();
   }
 
-  private notify() {
+  private notify(timeOnly = false) {
     const snapshot = this.getSnapshot();
+    const signature = JSON.stringify(snapshot);
+    if (!timeOnly && signature !== this.lastSignature) this.revisionNumber += 1;
+    this.lastSignature = signature;
     for (const listener of this.subscribers) {
       listener(snapshot);
     }
@@ -396,10 +414,11 @@ export class RoomState {
     const delta = now - last;
     this.state.lastTickAt = now;
     this.state.timerMs = Math.max(0, this.state.timerMs - delta);
-    if (this.state.timerMs === 0) {
+    const ended = this.state.timerMs === 0;
+    if (ended) {
       this.stopTimerInternal();
     }
-    this.notify();
+    this.notify(!ended);
   }
 
   private runIntervalTick() {
@@ -409,10 +428,11 @@ export class RoomState {
     const delta = now - last;
     this.intervalLastTickAt = now;
     this.state.intervalMs = Math.max(0, this.state.intervalMs - delta);
-    if (this.state.intervalMs === 0) {
+    const ended = this.state.intervalMs === 0;
+    if (ended) {
       this.stopIntervalInternal();
       this.state.intervalVisible = false;
     }
-    this.notify();
+    this.notify(!ended);
   }
 }

@@ -321,20 +321,21 @@ export default function LegendPage() {
                   {routerReady && (!roomId || !adminPin) ? <span className="text-amber-200"> · {legendMessages.missingCredentials}</span> : null}
                 </span>
               </div>
-              <button type="button" onPointerDown={(e) => e.stopPropagation()} onClick={() => setMenuOpen((prev) => !prev)} className={`${toolButton} ${menuOpen ? 'bg-white text-slate-950 hover:bg-white' : ''}`} aria-expanded={menuOpen}>
+              <button type="button" onPointerDown={(e) => e.stopPropagation()} data-log="50" onClick={() => setMenuOpen((prev) => !prev)} className={`${toolButton} ${menuOpen ? 'bg-white text-slate-950 hover:bg-white' : ''}`} aria-expanded={menuOpen}>
                 {legendMessages.buttons.paletteOpen}
               </button>
-              <button type="button" onClick={() => setShowPlaceholders((prev) => !prev)} className={toolButton}>
+              <button type="button" data-log="51" onClick={() => setShowPlaceholders((prev) => !prev)} className={toolButton}>
                 {showPlaceholders ? legendMessages.buttons.placeholdersHide : legendMessages.buttons.placeholdersShow}
               </button>
-              <button type="button" onClick={() => setShowDashedFrame((prev) => !prev)} className={toolButton}>
+              <button type="button" data-log="52" onClick={() => setShowDashedFrame((prev) => !prev)} className={toolButton}>
                 {frameButtonLabel}
               </button>
-              <button type="button" onClick={() => setDigitMode((prev) => (prev === 'hhmmss' ? 'mmss' : 'hhmmss'))} className={toolButton}>
+              <button type="button" data-log="53" onClick={() => setDigitMode((prev) => (prev === 'hhmmss' ? 'mmss' : 'hhmmss'))} className={toolButton}>
                 {digitsButtonLabel}
               </button>
               <button
                 type="button"
+                data-log="54"
                 onClick={handleDone}
                 className="relative flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-emerald-500 px-4 text-[13px] font-bold text-slate-950 transition hover:bg-emerald-400"
                 title={hasUnsaved ? legendMessages.done.unsaved : undefined}
@@ -381,6 +382,7 @@ export default function LegendPage() {
               // Paleta suspensa sob a barra, por cima do conteúdo (não empurra nada)
               <section
                 ref={paletteRef}
+                data-log-win="3"
                 onPointerDown={() => setPaletteTouch((n) => n + 1)}
                 onInput={() => setPaletteTouch((n) => n + 1)}
                 className="absolute left-3 top-full mt-2 flex max-w-[calc(100%-1.5rem)] flex-col gap-3 rounded-2xl border border-white/10 bg-slate-950/95 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur"
@@ -391,7 +393,7 @@ export default function LegendPage() {
                     <button
                       key={color}
                       type="button"
-                      onClick={() => setBgColor(color)}
+                      data-log="55" onClick={() => setBgColor(color)}
                       className={`h-9 w-9 rounded-full border-2 transition ${bgColor === color ? 'border-white' : 'border-white/30'}`}
                       style={{ backgroundColor: color }}
                     >
@@ -402,7 +404,7 @@ export default function LegendPage() {
                   ))}
                   <button
                     type="button"
-                    onClick={() => setBgColor('transparent')}
+                    data-log="55" onClick={() => setBgColor('transparent')}
                     className={`${toolButton} ${bgColor === 'transparent' ? 'border-white bg-white/20' : ''}`}
                   >
                     {legendMessages.palette.transparentBackground}

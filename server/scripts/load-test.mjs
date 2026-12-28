@@ -4,7 +4,9 @@
 // temporário, envio externo desligado — nada sai da máquina.
 //
 // Uso (dentro de server/, depois de `npm run build`):
-//   node scripts/load-test.mjs load   [--rooms=50] [--minutes=10]
+//   node scripts/load-test.mjs load   [--rooms=50] [--minutes=10] [--log]
+//        --log liga o histórico da sala (ROOM_LOG=on) e cada tela manda lotes
+//        sintéticos a cada 5 s, como as telas reais
 //        → carga + tempestade de reconexão + flood de cliente malicioso
 //   node scripts/load-test.mjs soak   [--rooms=5]  [--minutes=32]
 //        → poucas salas com timer/intervalo rodando; memória, lag, timers,
@@ -31,6 +33,7 @@ const scenario = process.argv[2] ?? 'load';
 const ROOMS = Number(args.rooms ?? (scenario === 'soak' ? 5 : 50));
 const MINUTES = Number(args.minutes ?? (scenario === 'soak' ? 32 : 10));
 const PORT = Number(args.port ?? 4444);
+const ROOM_LOG = args.log === 'true' || args.log === 'on';
 const BASE = `http://127.0.0.1:${PORT}`;
 const JUDGES = ['left', 'center', 'right'];
 
@@ -56,6 +59,7 @@ const server = spawn(process.execPath, ['--import', path.join(here, 'load-monito
     GEO_ENABLED: 'false',
     LOG_LEVEL: 'warn',
     ANALYTICS_DB_PATH: dbPath,
+    ROOM_LOG: ROOM_LOG ? 'on' : 'off',
     MASTER_USER: 'load-user',
     MASTER_PASSWORD: 'load-pass',
     MASTER_TOKEN_SECRET: 'load-secret',
@@ -131,6 +135,47 @@ function connectClient(registration) {
   return socket;
 }
 
+// ---------- histórico da sala (--log) ----------
+const SCREEN_OF = { admin: 1, display: 2, legend: 3, timer: 4, left: 5, center: 5, right: 5 };
+const screens = new Map(); // chave sala:tela → { tab, n }
+let batchesSent = 0;
+
+/** Lotes como os de uma tela: "mostrou o estado" a cada mudança e um toque nos árbitros. */
+function sendScreenLog(socket, key, name) {
+  const screen = screens.get(key) ?? { tab: Math.floor(Math.random() * 2 ** 32), n: 0, rtt: null };
+  screens.set(key, screen);
+  let shown = [[20, 0, null, SCREEN_OF[name], 0, 390, 844]];
+  socket.on('state:update', (s) => {
+    if (s.rev !== undefined && s.rev !== screen.rev && shown.length < 40) {
+      screen.rev = s.rev;
+      shown.push([21, Date.now(), s.rev, 12]);
+    }
+  });
+  const flush = () => {
+    if (!socket.connected || shown.length === 0) return;
+    const now = Date.now();
+    const events = shown.map(([kind, at, ...rest]) => [kind, at ? now - at : 0, ...rest]);
+    if (SCREEN_OF[name] === 5) events.push([22, 100, null, 1, 500, 500, 0]);
+    shown = [];
+    screen.n += 1;
+    batchesSent += 1;
+    socket.timeout(10000).emit(
+      'screen:log',
+      { n: screen.n, s: now, tab: screen.tab, ...(screen.rtt === null ? {} : { rtt: screen.rtt }), e: events },
+      (err, ack) => {
+        if (err) return recordError('screen:log:timeout');
+        screen.rtt = Math.min(60000, Date.now() - now);
+        if (ack && 'error' in ack) recordError(`screen:log:${ack.error}`);
+      }
+    );
+  };
+  let timer = setTimeout(() => {
+    flush();
+    timer = setInterval(flush, 5000);
+  }, rand(500, 5000));
+  socket.on('disconnect', () => clearInterval(timer));
+}
+
 function register(socket) {
   return new Promise((resolve) => {
     const guard = setTimeout(() => {
@@ -181,6 +226,11 @@ class SimRoom {
     this.clients.admin.on('state:update', (s) => this.onAdminState(s));
     for (const name of ['display', 'legend', 'timer']) this.clients[name].on('state:update', (s) => (this.clients[name].last = s));
     for (const j of JUDGES) this.clients[j].on('state:update', () => {});
+    if (ROOM_LOG) {
+      for (const [name, client] of Object.entries(this.clients)) {
+        sendScreenLog(client, `${this.access.roomId}:${name}`, name);
+      }
+    }
     const results = await Promise.all(Object.values(this.clients).map(register));
     return results.every(Boolean);
   }
@@ -370,10 +420,14 @@ async function scenarioSoak() {
 }
 
 function dbSizeKB() {
+  return fileSizeKB(dbPath);
+}
+
+function fileSizeKB(file) {
   let total = 0;
   for (const suffix of ['', '-wal', '-shm']) {
     try {
-      total += statSync(dbPath + suffix).size;
+      total += statSync(file + suffix).size;
     } catch {}
   }
   return Math.round(total / 1024);
@@ -388,6 +442,8 @@ try {
   const result = scenario === 'soak' ? await scenarioSoak() : await scenarioLoad();
   const summary = {
     scenario,
+    log: ROOM_LOG,
+    ...(ROOM_LOG ? { batchesSent, roomLogKB: fileSizeKB(path.join(tmp, 'room-log.db')) } : {}),
     rooms: ROOMS,
     minutes: MINUTES,
     baseline: baseline && { rssMB: baseline.rssMB, heapUsedMB: baseline.heapUsedMB },

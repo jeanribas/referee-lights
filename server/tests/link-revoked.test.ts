@@ -47,7 +47,7 @@ async function register(role: string, room: Room, transport: 'websocket' | 'poll
   const payload = JUDGES.includes(role as Judge)
     ? { role, roomId: room.roomId, token: room.joinQRCodes[role as Judge].token }
     : { role, roomId: room.roomId, pin: room.adminPin };
-  expect(await socket.timeout(3000).emitWithAck('client:register', payload)).toEqual({ ok: true });
+  expect(await socket.timeout(3000).emitWithAck('client:register', payload)).toMatchObject({ ok: true });
   return socket;
 }
 

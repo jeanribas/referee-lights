@@ -137,7 +137,8 @@ export async function adminSocket(room: RoomResponse): Promise<Socket> {
   const ack = await socket
     .timeout(5000)
     .emitWithAck('client:register', { role: 'admin', roomId: room.roomId, pin: room.adminPin });
-  expect(ack).toEqual({ ok: true });
+  // com ROOM_LOG=on a resposta traz também `log`
+  expect(ack).toMatchObject({ ok: true });
   return socket;
 }
 

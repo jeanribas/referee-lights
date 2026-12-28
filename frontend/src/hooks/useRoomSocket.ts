@@ -4,6 +4,7 @@ import { io, Socket } from 'socket.io-client';
 import { tagSession } from '@/lib/session-tags';
 import { getWsUrl } from '@/lib/config';
 import { reportClientError } from '@/lib/error-report';
+import { loadScreenLog, tabId, type ScreenLogHost } from '@/lib/screen-log';
 import { AppState, CardValue, ClientRole, LegendConfig, VoteValue } from '@/types/state';
 import type { AppLocale } from '@/lib/i18n/config';
 
@@ -100,11 +101,37 @@ export function useRoomSocket(role: ClientRole, options: UseRoomSocketOptions = 
       host: typeof window !== 'undefined' ? window.location.hostname : ''
     };
 
+    // O que o coletor do histórico precisa desta conexão
+    const host: ScreenLogHost = {
+      room: roomId!,
+      up: false,
+      rev: null,
+      phase: null,
+      tab: tabId(roomId!),
+      link: () => {
+        // o display em ES5 usa o cliente do rl.js (compat-src/socketio.ts), que cai para HTTP
+        const probe = socket as unknown as {
+          link?: () => number;
+          io?: { engine?: { transport?: { ws?: { bufferedAmount?: number } } } };
+        };
+        return probe.link ? probe.link() : (probe.io?.engine?.transport?.ws?.bufferedAmount ?? 0);
+      },
+      send: (batch, done) => {
+        if (!socket.connected || !registeredRef.current) return false;
+        socket.emit('screen:log', batch, done);
+        return true;
+      }
+    };
+    const linkDown = () => {
+      host.up = false;
+      window.RLLog?.status(false);
+    };
+
     let failedAttempts = 0;
     socket.on('connect', () => {
       failedAttempts = 0;
       registeredRef.current = false;
-      socket.emit('client:register', registerPayload, (response: AckResponse) => {
+      socket.emit('client:register', { ...registerPayload, tab: host.tab, s: Date.now() }, (response: AckResponse) => {
         if ('error' in response) {
           setError(response.error);
           socket.disconnect();
@@ -114,12 +141,16 @@ export function useRoomSocket(role: ClientRole, options: UseRoomSocketOptions = 
         setStatus('connected');
         setError(null);
         tagSession(registerPayload.roomId, role);
+        host.up = true;
+        window.RLLog?.status(true);
+        if (response.log) loadScreenLog(host);
       });
     });
 
     socket.on('disconnect', () => {
       registeredRef.current = false;
       setStatus('disconnected');
+      linkDown();
     });
 
     socket.on('connect_error', (err: Error) => {
@@ -134,6 +165,10 @@ export function useRoomSocket(role: ClientRole, options: UseRoomSocketOptions = 
 
     socket.on('state:update', (snapshot: AppState) => {
       setState(snapshot);
+      // o coletor só confirma depois de dois quadros, com a tela já atualizada
+      host.rev = snapshot.rev ?? null;
+      host.phase = snapshot.phase;
+      window.RLLog?.state(snapshot.rev, snapshot.phase);
     });
 
     setStatus('connecting');
@@ -226,4 +261,4 @@ type RegistrationPayload = {
   host?: string;
 };
 
-type AckResponse = { ok: true } | { error: string };
+type AckResponse = { ok: true; log?: boolean } | { error: string };

@@ -62,6 +62,8 @@ export function DecisionLights({
       setDelayedVotes(stableVotes);
       setDelayedCards(stableCards);
       setDelayedPhase(state.phase);
+      // o histórico separa "recebeu" de "acendeu"
+      if (state.phase === 'revealed') window.RLLog?.lit();
     }, 1500);
     return () => window.clearTimeout(timer);
   }, [stableVotes, stableCards, state.phase, delayReveal]);

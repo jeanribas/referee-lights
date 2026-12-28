@@ -1,5 +1,5 @@
 import fastifyCors from '@fastify/cors';
-import Fastify, { LogController } from 'fastify';
+import Fastify, { LogController, type FastifyInstance, type FastifyReply } from 'fastify';
 import { readFileSync } from 'node:fs';
 import { Server as SocketIOServer, type Socket } from 'socket.io';
 
@@ -12,6 +12,9 @@ import { KeyRelay } from './key-relay.js';
 import { generateMasterToken, validateCredentials, verifyMasterToken } from './master-auth.js';
 import { failureBlocked, rateLimitOk, recordFailure } from './rate-limit.js';
 import { buildRequestLine, isNoiseRequest, requestPath } from './request-log.js';
+import { isDeviceTime, isTabId, localeCode, voteCode, type CommandName } from './room-log-codes.js';
+import type { ListFilter } from './room-log-store.js';
+import { RoomLog, type BatchAck } from './room-log.js';
 import { isTrackOriginAllowed, originHostOf, TrackRejectCounter } from './track-origin.js';
 import { RoomManager } from './rooms.js';
 import { getSiteStatsReport, parseSitePeriod, SITE_STATS_ROUTES } from './site-stats.js';
@@ -22,8 +25,16 @@ import {
   type Judge,
   type LegendConfig,
   type Locale,
+  type RoomState,
   type VoteValue
 } from './state.js';
+
+declare module 'fastify' {
+  interface FastifyInstance {
+    /** Só existe com o histórico da sala ligado. */
+    roomLog?: RoomLog;
+  }
+}
 
 type Role = 'admin' | 'display' | Judge;
 
@@ -76,7 +87,8 @@ type LegendConfigPayload = {
   config: LegendConfig;
 };
 
-type AckResponse = { ok: true } | { error: string };
+/** `log` só vem no `client:register`, e só com o histórico da sala ligado. */
+type AckResponse = { ok: true; log?: true } | { error: string };
 
 type ClientToServerEvents = {
   'client:register': (payload: RegistrationPayload, ack?: (response: AckResponse) => void) => void;
@@ -89,10 +101,13 @@ type ClientToServerEvents = {
   'interval:command': (payload: IntervalPayload, ack?: (response: AckResponse) => void) => void;
   'locale:change': (payload: LocalePayload, ack?: (response: AckResponse) => void) => void;
   'legend:config': (payload: LegendConfigPayload, ack?: (response: AckResponse) => void) => void;
+  /** Só existe com o histórico da sala ligado. */
+  'screen:log': (payload: unknown, ack?: (response: BatchAck) => void) => void;
 };
 
 type ServerToClientEvents = {
-  'state:update': (snapshot: AppState) => void;
+  /** `rev` só vai com o histórico da sala ligado. */
+  'state:update': (snapshot: AppState & { rev?: number }) => void;
   'locale:change': (locale: Locale) => void;
   /** O código deste aparelho foi trocado; a conexão é encerrada em seguida. */
   'ref:revoked': () => void;
@@ -185,9 +200,13 @@ export async function createServer() {
       origin: config.CORS_ORIGIN === '*' ? '*' : config.CORS_ORIGIN.split(',').map((origin) => origin.trim())
     }
   }));
-  app.addHook('onClose', (instance, done) => {
+  app.addHook('onClose', async (instance) => {
     instance.io.close();
-    done();
+    try {
+      await roomLog?.close();
+    } catch (error) {
+      logFailure(error);
+    }
   });
 
   const io = app.io as AppSocketServer;
@@ -196,6 +215,44 @@ export async function createServer() {
 
   const keyRelay = new KeyRelay();
   const keyRelayAvailable = config.KEY_RELAY_AVAILABLE;
+
+  // Histórico da sala. Toda chamada passa por `record`, que engole o erro, e só
+  // enfileira em memória (microssegundos; o disco é de outro processo). A do estado
+  // roda logo após o envio dele: no voto que fecha a decisão isso é antes da
+  // revelação e da resposta a quem votou.
+  let roomLog: RoomLog | null = null;
+  let lastLogError = 0;
+  const logFailure = (error: unknown) => {
+    if (Date.now() - lastLogError < 60_000) return;
+    lastLogError = Date.now();
+    app.log.warn({ err: error }, 'room_log_error');
+  };
+  if (config.ROOM_LOG) {
+    try {
+      roomLog = new RoomLog({
+        file: config.ROOM_LOG_DB_PATH,
+        warn: (message) => app.log.warn(message),
+        stateOf: (code) => {
+          const state = roomManager.getRoomState(code);
+          return state ? { rev: state.revision, snapshot: state.getSnapshot() } : null;
+        }
+      });
+    } catch (error) {
+      logFailure(error);
+    }
+  }
+  function record(use: (log: RoomLog) => void): void {
+    if (!roomLog) return;
+    try {
+      use(roomLog);
+    } catch (error) {
+      logFailure(error);
+    }
+  }
+  /** Com o histórico ligado, o estado sai numerado; desligado, sai como sempre. */
+  function outgoing(state: RoomState | null, snapshot: AppState): AppState & { rev?: number } {
+    return roomLog && state ? { ...snapshot, rev: state.revision } : snapshot;
+  }
 
   const lastPhaseByRoom = new Map<string, string>();
   // Conexões vivas por árbitro (sala:juiz). O árbitro só aparece como
@@ -220,7 +277,8 @@ export async function createServer() {
     app.log.warn({ value: config.ROOM_IDLE_POLICY_INVALID }, 'ROOM_IDLE_POLICY inválida; usando activity');
   }
   const roomManager = new RoomManager((roomId, snapshot) => {
-    io.to(roomChannel(roomId)).emit('state:update', snapshot);
+    const state = roomManager.getRoomState(roomId);
+    io.to(roomChannel(roomId)).emit('state:update', outgoing(state, snapshot));
     const snap = snapshot as { phase: string; votes: Record<string, string | null> };
     keyRelay.onStateUpdate(roomId, snap);
     // Transição para 'revealed' = uma decisão concluída. Conta os cartões de
@@ -233,6 +291,7 @@ export async function createServer() {
       });
     }
     lastPhaseByRoom.set(roomId, snap.phase);
+    if (state) record((log) => log.state(roomId, state.revision, snapshot));
   }, {
     ttlMs: config.ROOM_TTL_HOURS * 3600_000,
     idlePolicy: config.ROOM_IDLE_POLICY,
@@ -247,6 +306,7 @@ export async function createServer() {
       lastPhaseByRoom.delete(roomId);
       telemetry.trackRoomArchived(roomId);
       io.in(roomChannel(roomId)).disconnectSockets(true);
+      record((log) => log.roomClosed(roomId));
       app.log.info(`sala ${roomId} arquivada por inatividade`);
     },
     store: {
@@ -270,6 +330,13 @@ export async function createServer() {
     const restored = analyticsStore
       .loadRoomStates(config.ROOM_TTL_HOURS * 3600_000)
       .filter((rec) => roomManager.restoreRoom(rec));
+    // Os registros abertos são lidos pelo gravador (com prazo) antes de continuá-los
+    try {
+      await roomLog?.ready();
+    } catch (error) {
+      logFailure(error);
+    }
+    for (const rec of restored) record((log) => log.roomRestored(rec.roomId));
     if (restored.length > 0) {
       app.log.info(`${restored.length} sala(s) recuperada(s) após restart: ${restored.map((r) => r.roomId).join(', ')}`);
     }
@@ -344,6 +411,7 @@ export async function createServer() {
     if (sessionId !== null) sessionMap.set(data.roomId, sessionId);
     telemetry.trackSessionCreated(data.roomId);
     analyticsStore.logAccess('room_created', data.roomId, ip);
+    record((log) => log.roomCreated(data.roomId, sessionId, ip));
     reply.code(201);
     return data;
   });
@@ -418,6 +486,7 @@ export async function createServer() {
       reply.code(500);
       return { error: 'unknown_error' };
     }
+    record((log) => log.linksRotated(roomId));
     revokeStaleReferees(roomId);
 
     return payload;
@@ -435,6 +504,20 @@ export async function createServer() {
 
   io.on('connection', (socket: AppSocket) => {
     socket.data = {};
+
+    let lastSignalAt = Date.now();
+    if (roomLog) socket.conn.on('packet', () => (lastSignalAt = Date.now()));
+
+    // Comando aceito ou recusado de quem já está numa sala. `rev` só quando mudou.
+    const recordCommand = (command: CommandName, value: number | null, result: string, before?: number) => {
+      const { roomId } = socket.data;
+      if (!roomId) return;
+      record((log) => {
+        const after = roomManager.getRoomState(roomId)?.revision;
+        const rev = before !== undefined && after !== undefined && after !== before ? after : null;
+        log.command(socket.id, roomId, command, value, result, rev, socketIp(socket));
+      });
+    };
 
     // Rede de segurança: payload e ack vêm de qualquer cliente anônimo. Uma
     // exceção síncrona num handler virava uncaughtException → process.exit(1),
@@ -482,6 +565,9 @@ export async function createServer() {
       if (failureBlocked(failKey, AUTH_FAIL_LIMIT)) {
         auditAuthFailure('blocked', 'socket', socketIp(socket), payload.roomId, payload.role);
         ack?.({ error: 'too_many_attempts' });
+        if (roomManager.getRoomState(payload.roomId)) {
+          record((log) => log.refused(payload.roomId, payload.role, 'blocked', socketIp(socket)));
+        }
         return;
       }
 
@@ -496,6 +582,7 @@ export async function createServer() {
           recordFailure(failKey, AUTH_FAIL_WINDOW_MS);
           auditAuthFailure('invalid_pin', 'socket', socketIp(socket), payload.roomId, payload.role);
           ack?.({ error: 'invalid_pin' });
+          record((log) => log.refused(payload.roomId, payload.role, 'pin', socketIp(socket)));
           return;
         }
       }
@@ -505,6 +592,7 @@ export async function createServer() {
           recordFailure(failKey, AUTH_FAIL_WINDOW_MS);
           auditAuthFailure('invalid_token', 'socket', socketIp(socket), payload.roomId, payload.role);
           ack?.({ error: 'invalid_token' });
+          record((log) => log.refused(payload.roomId, payload.role, 'link', socketIp(socket)));
           return;
         }
       }
@@ -541,8 +629,15 @@ export async function createServer() {
       if (connId !== null) socket.data.connectionId = connId;
       telemetry.trackConnection(payload.roomId, payload.role, socketIp(socket));
 
-      ack?.({ ok: true });
-      socket.emit('state:update', state.getSnapshot());
+      ack?.(roomLog?.accepting ? { ok: true, log: true } : { ok: true });
+      socket.emit('state:update', outgoing(state, state.getSnapshot()));
+      // `tab` (opcional) reconhece o aparelho que volta; sala e papel são os já conferidos
+      const tab = isRecord(rawPayload) && isTabId(rawPayload.tab) ? rawPayload.tab : null;
+      // `s` (opcional): hora do aparelho, primeira referência do relógio dele
+      const sentAt = isRecord(rawPayload) && isDeviceTime(rawPayload.s) ? rawPayload.s : null;
+      record((log) =>
+        log.join(socket.id, payload.roomId, payload.role, tab, socket.conn.transport.name === 'websocket', socketIp(socket), sentAt)
+      );
     });
 
     on('ref:vote', (payload, rawAck) => {
@@ -550,15 +645,19 @@ export async function createServer() {
       const judgeContext = ensureJudgeContext(socket, roomManager);
       if (!judgeContext.ok) {
         ack?.({ error: judgeContext.error });
+        recordCommand('ref:vote', null, judgeContext.error);
         return;
       }
       const parsed = parseVote(payload);
       if (!parsed.ok) {
         ack?.({ error: 'invalid_payload' });
+        recordCommand('ref:vote', null, 'invalid_payload');
         return;
       }
+      const before = judgeContext.state.revision;
       judgeContext.state.setVote(judgeContext.judge, parsed.vote);
       ack?.({ ok: true });
+      recordCommand('ref:vote', voteCode(parsed.vote), 'ok', before);
     });
 
     on('ref:card', (payload, rawAck) => {
@@ -566,15 +665,19 @@ export async function createServer() {
       const judgeContext = ensureJudgeContext(socket, roomManager);
       if (!judgeContext.ok) {
         ack?.({ error: judgeContext.error });
+        recordCommand('ref:card', null, judgeContext.error);
         return;
       }
       const parsed = parseCard(payload);
       if (!parsed.ok) {
         ack?.({ error: 'invalid_payload' });
+        recordCommand('ref:card', null, 'invalid_payload');
         return;
       }
+      const before = judgeContext.state.revision;
       judgeContext.state.setCard(judgeContext.judge, parsed.card);
       ack?.({ ok: true });
+      recordCommand('ref:card', parsed.card ?? 0, 'ok', before);
     });
 
     on('admin:ready', (rawAck) => {
@@ -582,10 +685,13 @@ export async function createServer() {
       const adminContext = ensureAdminContext(socket, roomManager);
       if (!adminContext.ok) {
         ack?.({ error: adminContext.error });
+        recordCommand('admin:ready', null, adminContext.error);
         return;
       }
+      const before = adminContext.state.revision;
       adminContext.state.setPhaseReady();
       ack?.({ ok: true });
+      recordCommand('admin:ready', null, 'ok', before);
     });
 
     on('admin:release', (rawAck) => {
@@ -593,10 +699,13 @@ export async function createServer() {
       const adminContext = ensureAdminContext(socket, roomManager);
       if (!adminContext.ok) {
         ack?.({ error: adminContext.error });
+        recordCommand('admin:release', null, adminContext.error);
         return;
       }
+      const before = adminContext.state.revision;
       adminContext.state.releaseDecision();
       ack?.({ ok: true });
+      recordCommand('admin:release', null, 'ok', before);
     });
 
     on('admin:clear', (rawAck) => {
@@ -604,10 +713,13 @@ export async function createServer() {
       const adminContext = ensureAdminContext(socket, roomManager);
       if (!adminContext.ok) {
         ack?.({ error: adminContext.error });
+        recordCommand('admin:clear', null, adminContext.error);
         return;
       }
+      const before = adminContext.state.revision;
       adminContext.state.clearDecision();
       ack?.({ ok: true });
+      recordCommand('admin:clear', null, 'ok', before);
     });
 
     on('timer:command', (payload, rawAck) => {
@@ -615,14 +727,17 @@ export async function createServer() {
       const timerContext = ensureTimerControllerContext(socket, roomManager);
       if (!timerContext.ok) {
         ack?.({ error: timerContext.error });
+        recordCommand('timer:unknown', null, timerContext.error);
         return;
       }
 
       const command = parseTimedCommand(payload, ['start', 'stop', 'reset', 'set'] as const);
       if (!command.ok) {
         ack?.({ error: command.error });
+        recordCommand('timer:unknown', null, command.error);
         return;
       }
+      const before = timerContext.state.revision;
 
       switch (command.action) {
         case 'start':
@@ -643,6 +758,7 @@ export async function createServer() {
       }
 
       ack?.({ ok: true });
+      recordCommand(`timer:${command.action}`, secondsToMs(command.seconds), 'ok', before);
     });
 
     on('interval:command', (payload, rawAck) => {
@@ -650,14 +766,17 @@ export async function createServer() {
       const adminContext = ensureAdminContext(socket, roomManager);
       if (!adminContext.ok) {
         ack?.({ error: adminContext.error });
+        recordCommand('interval:unknown', null, adminContext.error);
         return;
       }
 
       const command = parseTimedCommand(payload, ['start', 'stop', 'reset', 'set', 'show', 'hide'] as const);
       if (!command.ok) {
         ack?.({ error: command.error });
+        recordCommand('interval:unknown', null, command.error);
         return;
       }
+      const before = adminContext.state.revision;
 
       switch (command.action) {
         case 'start':
@@ -684,6 +803,7 @@ export async function createServer() {
       }
 
       ack?.({ ok: true });
+      recordCommand(`interval:${command.action}`, secondsToMs(command.seconds), 'ok', before);
     });
 
     on('locale:change', (payload, rawAck) => {
@@ -691,18 +811,22 @@ export async function createServer() {
       const adminContext = ensureAdminContext(socket, roomManager);
       if (!adminContext.ok) {
         ack?.({ error: adminContext.error });
+        recordCommand('locale:change', null, adminContext.error);
         return;
       }
 
       const locale = isRecord(payload) ? SUPPORTED_LOCALES.find((code) => code === payload.locale) : undefined;
       if (!locale) {
         ack?.({ error: 'invalid_payload' });
+        recordCommand('locale:change', null, 'invalid_payload');
         return;
       }
 
+      const before = adminContext.state.revision;
       adminContext.state.setLocale(locale);
       io.to(roomChannel(adminContext.roomId)).emit('locale:change', locale);
       ack?.({ ok: true });
+      recordCommand('locale:change', localeCode(locale), 'ok', before);
     });
 
     on('legend:config', (payload, rawAck) => {
@@ -710,18 +834,33 @@ export async function createServer() {
       const adminContext = ensureAdminContext(socket, roomManager);
       if (!adminContext.ok) {
         ack?.({ error: adminContext.error });
+        recordCommand('legend:config', null, adminContext.error);
         return;
       }
 
       const nextConfig = parseLegendConfig(isRecord(payload) ? payload.config : undefined);
       if (!nextConfig) {
         ack?.({ error: 'invalid_payload' });
+        recordCommand('legend:config', null, 'invalid_payload');
         return;
       }
 
+      const before = adminContext.state.revision;
       adminContext.state.setLegendConfig(nextConfig);
       ack?.({ ok: true });
+      recordCommand('legend:config', null, 'ok', before);
     });
+
+    if (roomLog) {
+      on('screen:log', (payload, rawAck) => {
+        const ack = typeof rawAck === 'function' ? (rawAck as (response: BatchAck) => void) : undefined;
+        let response: BatchAck = { error: 'unavailable' };
+        record((log) => {
+          response = log.batch(socket.id, payload, socketIp(socket));
+        });
+        ack?.(response);
+      });
+    }
 
     socket.on('disconnect', (reason: string) => {
       app.log.info({ event: 'disconnect', role: socket.data.role, reason });
@@ -731,6 +870,7 @@ export async function createServer() {
       }
       if (connectionId) analyticsStore.logDisconnection(connectionId);
       telemetry.trackDisconnection(roomId ?? '', socket.data.role ?? '');
+      record((log) => log.leave(socket.id, reason, Date.now() - lastSignalAt));
     });
   });
 
@@ -1064,6 +1204,9 @@ export async function createServer() {
     return { rooms: roomManager.listRooms() };
   });
 
+  if (roomLog) app.decorate('roomLog', roomLog);
+  if (roomLog) registerRoomLogRoutes(app, roomLog, requireMaster, logFailure);
+
   app.get('/master/online', async (request, reply) => {
     if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
     const visitors: Array<{
@@ -1223,6 +1366,98 @@ export async function createServer() {
   return app;
 }
 
+const ROOM_LOG_PAGE = { list: 100, listDefault: 50, events: 2000 } as const;
+
+/** Inteiro positivo vindo da URL: `undefined` se ausente, `null` se inválido. */
+function queryInt(value: unknown, min: number): number | null | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'string' || !/^\d{1,15}$/.test(value)) return null;
+  const parsed = Number(value);
+  return parsed >= min ? parsed : null;
+}
+
+function queryFlag(value: unknown): boolean | null {
+  if (value === undefined || value === '0') return false;
+  return value === '1' ? true : null;
+}
+
+function parseRoomLogFilter(query: Record<string, unknown>): ListFilter | null {
+  const from = queryInt(query.from, 0);
+  const to = queryInt(query.to, 0);
+  const before = queryInt(query.before, 1);
+  const limit = queryInt(query.limit, 1);
+  const first = queryFlag(query.first);
+  const drops = queryFlag(query.drops);
+  const { code } = query;
+  if (from === null || to === null || before === null || limit === null || first === null || drops === null) return null;
+  if (code !== undefined && code !== '' && !(typeof code === 'string' && /^[A-Za-z0-9]{1,8}$/.test(code))) return null;
+  return {
+    from,
+    to,
+    before,
+    first,
+    drops,
+    code: typeof code === 'string' && code ? code.toUpperCase() : undefined,
+    limit: Math.min(ROOM_LOG_PAGE.list, limit ?? ROOM_LOG_PAGE.listDefault)
+  };
+}
+
+/** Leitura do histórico da sala. Só existem com o histórico ligado. */
+function registerRoomLogRoutes(
+  app: FastifyInstance,
+  roomLog: RoomLog,
+  requireMaster: (request: { headers: Record<string, string | string[] | undefined> }) => boolean,
+  logFailure: (error: unknown) => void
+): void {
+  // Falha do banco, ou gravador sem responder, vira 503 sem detalhe para fora
+  const answer = async <T>(reply: FastifyReply, read: () => T | null | Promise<T | null>) => {
+    try {
+      const result = await read();
+      if (result !== null) return result;
+      reply.code(404);
+      return { error: 'room_not_found' };
+    } catch (error) {
+      logFailure(error);
+      reply.code(503);
+      return { error: 'log_unavailable' };
+    }
+  };
+
+  app.get<{ Querystring: Record<string, unknown> }>('/master/rooms', async (request, reply) => {
+    if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
+    const filter = parseRoomLogFilter(request.query);
+    if (!filter) { reply.code(400); return { error: 'invalid_query' }; }
+    return answer(reply, () => roomLog.list(filter));
+  });
+
+  app.get<{ Params: { id: string } }>('/master/rooms/:id', async (request, reply) => {
+    if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
+    const id = queryInt(request.params.id, 1);
+    if (!id) { reply.code(400); return { error: 'invalid_id' }; }
+    return answer(reply, () => roomLog.detail(id));
+  });
+
+  app.get<{ Params: { id: string }; Querystring: { after?: unknown } }>('/master/rooms/:id/events', async (request, reply) => {
+    if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
+    const id = queryInt(request.params.id, 1);
+    if (!id) { reply.code(400); return { error: 'invalid_id' }; }
+    const after = queryInt(request.query.after, 0);
+    if (after === null) { reply.code(400); return { error: 'invalid_query' }; }
+    return answer(reply, () => roomLog.page(id, after ?? 0, ROOM_LOG_PAGE.events));
+  });
+
+  app.post<{ Body: { on?: unknown } | null }>('/master/rooms/recording', async (request, reply) => {
+    if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
+    const on = request.body?.on;
+    if (typeof on !== 'boolean') { reply.code(400); return { error: 'invalid_payload' }; }
+    // a pausa espera o "parou" ser gravado, com o prazo normal; o voto não passa por aqui
+    await roomLog.setRecording(on);
+    return answer(reply, () => {
+      return { recording: roomLog.recording, reason: roomLog.reason };
+    });
+  });
+}
+
 /** Tipo (código ou classe) e stack resumido de um erro, para agrupar os iguais. */
 function errorDetails(error: unknown): { kind: string; stack?: string } {
   const e = error as { code?: unknown; name?: unknown; stack?: unknown } | null;
@@ -1352,6 +1587,10 @@ function parseRegistration(input: unknown): RegistrationPayload | null {
 }
 
 const MAX_TIMER_SECONDS = 24 * 3600;
+
+function secondsToMs(seconds: number | undefined): number | null {
+  return seconds === undefined ? null : Math.round(seconds * 1000);
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

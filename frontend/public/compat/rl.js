@@ -560,6 +560,61 @@
    * useRoomSocket (só envia depois do client:register aceito; erro de
    * registro encerra a conexão; 5 falhas seguidas viram erro reportado).
    */
+  /** Identificador desta aba. Aba duplicada copia o sessionStorage: sorteia outro. */
+  RL.tabId = function (room) {
+    // um por sala: a mesma aba não liga uma sala à outra
+    var tabs = window.__rlTabs || (window.__rlTabs = {});
+    if (tabs[room]) return tabs[room];
+    var key = 'rl_tab:' + room;
+    var id = 0;
+    try {
+      var store = window.sessionStorage;
+      var nav = window.performance && window.performance.navigation;
+      id = Number(store.getItem(key)) || 0;
+      if (id && store.getItem(key + ':held') && !(nav && nav.type === 1)) {
+        id = 0;
+        store.removeItem('rl_log_n:' + room);
+      }
+      if (!id) {
+        id = Math.floor(Math.random() * 4294967295) + 1;
+        store.setItem(key, String(id));
+      }
+      store.setItem(key + ':held', '1');
+      on(window, 'pagehide', function () {
+        store.removeItem(key + ':held');
+      });
+      on(window, 'pageshow', function () {
+        store.setItem(key + ':held', '1');
+      });
+    } catch (e) {
+      id = id || Math.floor(Math.random() * 4294967295) + 1;
+    }
+    tabs[room] = id;
+    return id;
+  };
+
+  /** Coletor do histórico da sala: só é baixado depois de um registro com `log`. */
+  RL.screenLog = function (host) {
+    if (RL.data.offline) return;
+    function attach() {
+      if (window.RLLog) window.RLLog.attach(host);
+    }
+    if (window.RLLog) return attach();
+    if (byId('rl-log')) return;
+    var src = '/compat/log.js';
+    var scripts = document.getElementsByTagName('script');
+    for (var i = 0; i < scripts.length; i++) {
+      var found = /\/compat\/rl\.js(\?.*)?$/.exec(scripts[i].getAttribute('src') || '');
+      if (found) src += found[1] || '';
+    }
+    var s = document.createElement('script');
+    s.id = 'rl-log';
+    s.async = true;
+    s.onload = attach;
+    s.src = src;
+    document.body.appendChild(s);
+  };
+
   RL.connect = function (role, registration, handlers) {
     var socket = new Socket(RL.wsBase());
     var registered = false;
@@ -618,12 +673,43 @@
     function setStatus(s) {
       room.status = s;
       if (handlers.status) handlers.status(s, room.error);
+      host.up = s === 'connected';
+      if (window.RLLog) window.RLLog.status(host.up);
     }
+
+    /** O que o coletor precisa desta conexão. */
+    var host = {
+      room: registration.roomId,
+      up: false,
+      rev: null,
+      phase: null,
+      tab: RL.tabId(registration.roomId),
+      /** -1 em HTTP; no WebSocket, bytes ainda na fila. */
+      link: function () {
+        var t = socket.transport;
+        if (!t) return 0;
+        return t.ws ? t.ws.bufferedAmount || 0 : -1;
+      },
+      busy: function () {
+        var s = room.state;
+        // em HTTP o lote atrasaria o comando: o central comanda o cronômetro a qualquer
+        // hora, e quem votou vermelho ainda muda cartão com a decisão na tela
+        var red = !!s && s.phase === 'revealed' && !!s.votes && s.votes[role] === 'red';
+        return waiting.length > 0 || ((role === 'center' || red) && host.link() < 0);
+      },
+      send: function (batch, done) {
+        if (!socket.connected || !registered) return false;
+        socket.emit('screen:log', batch, done);
+        return true;
+      }
+    };
 
     socket.on('connect', function () {
       failed = 0;
       registered = false;
       registration.host = window.location.hostname;
+      registration.tab = host.tab;
+      registration.s = new Date().getTime();
       socket.emit('client:register', registration, function (res) {
         if (!res || res.error) {
           room.error = (res && res.error) || 'register_failed';
@@ -635,6 +721,7 @@
         room.error = null;
         RL.tagSession(registration.roomId, role);
         setStatus('connected');
+        if (res.log) RL.screenLog(host);
       });
     });
     socket.on('disconnect', function () {
@@ -654,6 +741,10 @@
     socket.on('state:update', function (snapshot) {
       room.state = snapshot;
       if (handlers.state) handlers.state(snapshot);
+      // depois de desenhar: o histórico nunca passa na frente da tela
+      host.rev = snapshot.rev;
+      host.phase = snapshot.phase;
+      if (window.RLLog) window.RLLog.state(snapshot.rev, snapshot.phase);
     });
 
     setStatus('connecting');
@@ -842,7 +933,7 @@
 
     function playVideo(onFail) {
       var v = ensureVideo();
-      if (!v) return;
+      if (!v) return awake(false);
       var result;
       try {
         result = v.play();
@@ -861,7 +952,14 @@
       }
     }
 
+    /** Para o histórico da sala: a tela está mesmo sendo mantida acesa? */
+    function awake(value) {
+      window.__rlAwake = value ? 1 : 0;
+      if (window.RLLog) window.RLLog.awake(value);
+    }
+
     function startLoop() {
+      awake(true);
       if (loop) clearInterval(loop);
       loop = setInterval(function () {
         try {
@@ -893,6 +991,11 @@
         try {
           nav.wakeLock.request('screen').then(function (s) {
             sentinel = s;
+            awake(true);
+            if (s.addEventListener)
+              s.addEventListener('release', function () {
+                awake(false);
+              });
           }, function () {
             playVideo(retryOnGesture);
           });

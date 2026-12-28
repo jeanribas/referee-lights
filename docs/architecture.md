@@ -58,7 +58,7 @@ Frontend: `NEXT_PUBLIC_WS_URL` e `NEXT_PUBLIC_API_URL` (URL do servidor).
 
 ## Deploy
 
-- **Server**: `server/Dockerfile` (`node:20-alpine`) ou `npm run build && npm start`. Monte um volume em `/app/data` para manter as salas entre reinícios.
+- **Server**: `server/Dockerfile` (`node:22-alpine`) ou `npm run build && npm start`. Monte um volume em `/app/data` para manter as salas entre reinícios.
 - **Frontend**: Vercel ou qualquer host Next.js.
 
 ## Testes

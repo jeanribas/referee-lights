@@ -35,6 +35,7 @@ export function FullscreenButton({ className, enterLabel, exitLabel }: Fullscree
 
   return (
     <button
+      data-log="30"
       onClick={toggle}
       className={clsx(
         'rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white backdrop-blur transition hover:bg-white/20',

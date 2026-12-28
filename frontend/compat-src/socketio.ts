@@ -11,6 +11,7 @@ type RLSocket = {
   close(): void;
   connected: boolean;
   handlers: Record<string, Handler[]>;
+  transport: { ws?: { bufferedAmount?: number } } | null;
 };
 type CompatWindow = { RL: { Socket: new (base: string) => RLSocket } };
 
@@ -18,6 +19,12 @@ export function io(url: string) {
   const base = String(url).replace(/\/$/, '');
   const s = new (window as unknown as CompatWindow).RL.Socket(base);
   const api = {
+    /** Para o histórico da sala: -1 em HTTP; no WebSocket, bytes ainda na fila. */
+    link() {
+      const t = s.transport;
+      if (!t) return 0;
+      return t.ws ? (t.ws.bufferedAmount ?? 0) : -1;
+    },
     get connected() {
       return s.connected;
     },
