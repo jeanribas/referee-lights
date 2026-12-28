@@ -64,7 +64,7 @@ paths:
   /rooms/{roomId}/refresh-ref-tokens:
     post:
       summary: Gera novos tokens (QR Codes) para os árbitros
-      description: Os tokens anteriores deixam de valer.
+      description: Os tokens anteriores deixam de valer. Trocar os links desconecta o árbitro antigo e descarta os votos pendentes (decisão já revelada na tela fica).
       parameters:
         - $ref: '#/components/parameters/RoomId'
       requestBody:

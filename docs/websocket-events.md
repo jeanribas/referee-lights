@@ -25,6 +25,7 @@ After registering, each client joins `room:<roomId>` and receives `state:update`
 | --- | --- | --- |
 | `state:update` | `AppState` | Full snapshot broadcast on every state change. |
 | `locale:change` | `Locale` | Immediate locale notification after `locale:change`. |
+| `ref:revoked` | none | Sent to a referee whose link was replaced (`POST /rooms/{roomId}/refresh-ref-tokens`), right before the server disconnects that socket. |
 
 ## `AppState` shape
 
