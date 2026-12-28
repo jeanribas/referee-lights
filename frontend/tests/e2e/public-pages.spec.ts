@@ -85,6 +85,31 @@ test('/ref lista as três posições e /ref/xyz mostra rota inválida', async ({
   await expect(page.getByText(m.invalidRoute)).toBeVisible();
 });
 
+for (const locale of LOCALES) {
+  test(`aviso de privacidade · ${locale}: página curta, noindex, linkada só pela barra das páginas públicas`, async ({ page }) => {
+    const m = msg(locale);
+    const res = await page.goto(localePath(locale, '/privacy'));
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.privacy.title);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.getByRole('link', { name: m.privacy.statementLabel })).toHaveAttribute('href', 'https://privacy.microsoft.com/privacystatement');
+  });
+
+  test(`barra de cookies · ${locale}: "Saiba mais" leva ao aviso na home e não aparece no display`, async ({ page }) => {
+    const m = msg(locale);
+    await page.goto(localePath(locale, '/'));
+    const bar = page.getByRole('dialog', { name: m.consent.ariaLabel });
+    await expect(bar.getByRole('link', { name: m.consent.learnMore })).toHaveAttribute('href', localePath(locale, '/privacy'));
+    await bar.getByRole('link', { name: m.consent.learnMore }).click();
+    await expect(page).toHaveURL(new RegExp(`${localePath(locale, '/privacy').replace(/\//g, '\\/')}$`));
+  });
+}
+
+test('barra de cookies não tem "Saiba mais" na tela de operação', async ({ page }) => {
+  await page.goto('/display');
+  await expect(page.getByRole('link', { name: msg('pt-BR').consent.learnMore })).toHaveCount(0);
+});
+
 test('telas de app enviam X-Robots-Tag noindex', async ({ request }) => {
   for (const path of ['/admin', '/display', '/legend', '/timer', '/ref/left']) {
     const res = await request.get(path);

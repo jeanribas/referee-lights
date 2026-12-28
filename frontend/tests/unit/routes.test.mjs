@@ -10,8 +10,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const config = JSON.parse(readFileSync(path.join(root, 'src/lib/seo/pages.json'), 'utf8'));
 const pagesDir = path.join(root, 'src/pages');
 
-// Páginas que não são públicas indexáveis: telas de operação, shell e erro.
-const NOT_PUBLIC = new Set(['_app', '_document', '404', 'admin', 'display', 'legend', 'timer']);
+// Páginas que não são públicas indexáveis: telas de operação, shell, erro e o aviso
+// de privacidade (noindex, fora do sitemap de propósito).
+const NOT_PUBLIC = new Set(['_app', '_document', '404', 'admin', 'display', 'legend', 'timer', 'privacy']);
 const NOT_PUBLIC_DIRS = new Set(['ref']);
 
 function pageFiles(dir, rel = '') {

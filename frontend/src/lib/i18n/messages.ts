@@ -319,11 +319,21 @@ type ConsentMessages = {
   text: string;
   accept: string;
   reject: string;
+  learnMore: string;
+};
+
+/** Página de aviso (noindex). {statement} e {repo} viram links na página. */
+type PrivacyMessages = {
+  title: string;
+  body: string;
+  statementLabel: string;
+  repoLabel: string;
 };
 
 export type Messages = {
   common: CommonMessages;
   consent: ConsentMessages;
+  privacy: PrivacyMessages;
   home: HomeMessages;
   faq: FaqMessages;
   windows: WindowsMessages;
@@ -339,7 +349,14 @@ const MESSAGES: Record<AppLocale, Messages> = {
       ariaLabel: 'Aviso de privacidade',
       text: 'Usamos cookies para melhorar a sua experiência.',
       accept: 'Aceitar',
-      reject: 'Somente essenciais'
+      reject: 'Somente essenciais',
+      learnMore: 'Saiba mais'
+    },
+    privacy: {
+      title: 'Privacidade',
+      body: 'Usamos o Microsoft Clarity para ver como as páginas são usadas e melhorar o aplicativo. A Microsoft recebe esses dados e pode usá-los em publicidade, como explica a {statement} dela. Para falar com a gente, use a {repo}.',
+      statementLabel: 'Declaração de Privacidade',
+      repoLabel: 'página do projeto no GitHub'
     },
     common: {
       labels: {
@@ -761,7 +778,14 @@ const MESSAGES: Record<AppLocale, Messages> = {
       ariaLabel: 'Privacy notice',
       text: 'We use cookies to improve your experience.',
       accept: 'Accept',
-      reject: 'Essential only'
+      reject: 'Essential only',
+      learnMore: 'Learn more'
+    },
+    privacy: {
+      title: 'Privacy',
+      body: 'We use Microsoft Clarity to see how the pages are used and to improve the app. Microsoft receives this data and may use it for advertising, as explained in its {statement}. To contact us, use the {repo}.',
+      statementLabel: 'Privacy Statement',
+      repoLabel: 'project page on GitHub'
     },
     common: {
       labels: {
@@ -1183,7 +1207,14 @@ const MESSAGES: Record<AppLocale, Messages> = {
       ariaLabel: 'Aviso de privacidad',
       text: 'Usamos cookies para mejorar tu experiencia.',
       accept: 'Aceptar',
-      reject: 'Solo esenciales'
+      reject: 'Solo esenciales',
+      learnMore: 'Más información'
+    },
+    privacy: {
+      title: 'Privacidad',
+      body: 'Usamos Microsoft Clarity para ver cómo se usan las páginas y mejorar la aplicación. Microsoft recibe estos datos y puede usarlos en publicidad, como explica su {statement}. Para contactarnos, usa la {repo}.',
+      statementLabel: 'Declaración de Privacidad',
+      repoLabel: 'página del proyecto en GitHub'
     },
     common: {
       labels: {

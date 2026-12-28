@@ -1,9 +1,17 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 import { clarityConsent } from '@/lib/clarity';
 import { getMessages } from '@/lib/i18n/messages';
 import type { AppLocale } from '@/lib/i18n/config';
+
+/**
+ * Só páginas públicas mostram o "Saiba mais". Telas de operação (display, árbitro,
+ * admin, timer, legenda) e a sobreposição do OBS ficam sem link, para ninguém sair
+ * da operação sem querer.
+ */
+const PUBLIC_NOTICE_ROUTES = new Set(['/', '/faq', '/windows', '/powerlifting-light-system', '/any-competition', '/obs-overlay']);
 
 /**
  * Barra de consentimento própria, trilíngue.
@@ -87,7 +95,17 @@ export function CookieConsent() {
         borderTop: '1px solid rgba(255,255,255,.12)'
       }}
     >
-      <span>{messages.text}</span>
+      <span>
+        {messages.text}
+        {PUBLIC_NOTICE_ROUTES.has(router.pathname) && (
+          <>
+            {' '}
+            <Link href="/privacy" style={{ color: '#60a5fa', textDecoration: 'underline' }}>
+              {messages.learnMore}
+            </Link>
+          </>
+        )}
+      </span>
       <button
         type="button"
         onClick={() => decide('granted')}

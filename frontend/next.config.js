@@ -44,7 +44,8 @@ const nextConfig = {
     // Telas de app fora do índice: robots.txt Disallow sozinho não desindexa
     // (o Bing chegou a listar /admin) — o header noindex exige crawl liberado,
     // por isso os Disallow correspondentes saíram do robots.txt.
-    const noindex = ['/admin', '/display', '/legend', '/timer', '/ref/:path*'];
+    // /privacy: aviso exigido pelo Clarity; fora do sitemap e do índice.
+    const noindex = ['/admin', '/display', '/legend', '/timer', '/ref/:path*', '/privacy'];
     return [
       ...noindex.map((source) => ({
         source,
