@@ -64,7 +64,12 @@ async function get(url: string, auth = token) {
   return res;
 }
 
-const createRoom = async () => (await app.inject({ method: 'POST', url: '/rooms', payload: {} })).json() as Room;
+const madeRooms: string[] = [];
+const createRoom = async () => {
+  const room = (await app.inject({ method: 'POST', url: '/rooms', payload: {} })).json() as Room;
+  madeRooms.push(room.roomId);
+  return room;
+};
 
 beforeAll(async () => {
   cfg = (await import('../src/config.js')).config;
@@ -109,6 +114,7 @@ afterAll(async () => {
 const routes: Array<['GET' | 'POST', string]> = [
   ['GET', '/master/rooms'],
   ['GET', '/master/rooms/1'],
+  ['GET', '/master/rooms/1/before'],
   ['GET', '/master/rooms/1/events'],
   ['POST', '/master/rooms/recording']
 ];
@@ -243,6 +249,150 @@ describe('leitura', () => {
   });
 });
 
+describe('visitas antes da sala', () => {
+  const MIN = 60_000;
+  const analyticsDb = () => new Database(process.env.ANALYTICS_DB_PATH as string);
+  const sqlAt = (ms: number) => new Date(ms).toISOString().slice(0, 19).replace('T', ' ');
+  const OTHER_IP = '203.0.113.60';
+  let roomIdA = '';
+  let roomIdB = '';
+  let roomIdC = '';
+
+  /** Sala criada pela rede dada, para que a linha de criação tenha o mesmo hash das visitas. */
+  const createRoomFrom = async (ip: string) => {
+    const room = (await app.inject({ method: 'POST', url: '/rooms', headers: { 'x-forwarded-for': ip }, payload: {} })).json() as Room;
+    madeRooms.push(room.roomId);
+    return room;
+  };
+
+  /** Liga uma tela à sala para o registro existir no histórico; devolve o id da linha. */
+  async function openLog(roomId: string, adminPin: string) {
+    const admin = await register({ role: 'admin', roomId, pin: adminPin });
+    await admin.timeout(3000).emitWithAck('screen:log', {
+      n: 1, s: Date.now(), tab: 4294967295, rtt: 30, os: 2, osv: 17, e: [[20, 10, null, 1, 0, 1280, 720]]
+    });
+    await new Promise((r) => setTimeout(r, 150));
+    const rooms = (await get('/master/rooms')).json().rooms as Array<{ id: number; code: string }>;
+    return rooms.find((room) => room.code === roomId)!.id;
+  }
+
+  const trackPage = (payload: Record<string, unknown>, ip = CLIENT_IP) =>
+    app.inject({
+      method: 'POST',
+      url: '/track/page',
+      headers: { 'x-forwarded-for': ip, 'user-agent': USER_AGENT },
+      payload
+    });
+
+  /** Move a última page_view gravada para a hora pedida. */
+  function dateLastView(at: number) {
+    const db = analyticsDb();
+    db.prepare("UPDATE access_logs SET timestamp = ? WHERE id = (SELECT MAX(id) FROM access_logs WHERE event_type = 'page_view')").run(sqlAt(at));
+    db.close();
+  }
+
+  it('200 com visita, criação e conexão; a criação vem antes do início do registro', async () => {
+    const room = await createRoomFrom(CLIENT_IP);
+    roomIdA = room.roomId;
+    const created = Math.floor((Date.now() - 20 * MIN) / 1000) * 1000;
+    const db = analyticsDb();
+    db.prepare("UPDATE access_logs SET timestamp = ? WHERE event_type = 'room_created' AND room_id = ?").run(sqlAt(created), roomIdA);
+    db.close();
+    expect((await trackPage({ path: '/faq?adminPin=4321', device: 'mobile', locale: 'en-US', referrer: 'google.com' })).statusCode).toBe(200);
+    dateLastView(created - 5 * MIN);
+    const id = await openLog(roomIdA, room.adminPin);
+    const res = await get(`/master/rooms/${id}/before`);
+    expect(res.statusCode).toBe(200);
+    const body = res.json();
+    expect(body).toEqual({
+      createdAt: new Date(created).toISOString(),
+      windowMinutes: 60,
+      devices: 1,
+      truncated: false,
+      visits: [
+        {
+          at: new Date(created - 5 * MIN).toISOString(),
+          path: '/faq',
+          locale: 'en-US',
+          device: 'mobile',
+          system: null,
+          browser: null,
+          from: 'google.com',
+          city: null,
+          country: null
+        }
+      ]
+    });
+    expect(JSON.stringify(body)).not.toContain('4321');
+  });
+
+  it('código reusado horas depois, com duas criações: vale a última antes do registro', async () => {
+    const room = await createRoomFrom(CLIENT_IP);
+    roomIdB = room.roomId;
+    const now = Date.now();
+    const db = analyticsDb();
+    // primeira criação, de 8 horas antes, com visita da rede do teste
+    db.prepare("UPDATE access_logs SET timestamp = ? WHERE event_type = 'room_created' AND room_id = ?").run(sqlAt(now - 8 * 60 * MIN), roomIdB);
+    db.close();
+    expect((await trackPage({ path: '/faq' })).statusCode).toBe(200);
+    dateLastView(now - 8 * 60 * MIN - 10 * MIN);
+    // segunda criação, 30 minutos atrás, de outra rede, com visita à página de cronômetro
+    const { hashIpAddress } = await import('../src/analytics.js');
+    const second = analyticsDb();
+    second.prepare('INSERT INTO access_logs (event_type, room_id, ip, device, locale, referrer, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run('room_created', roomIdB, hashIpAddress(OTHER_IP), '', '', '', sqlAt(now - 30 * MIN));
+    second.prepare('INSERT INTO access_logs (event_type, room_id, ip, device, locale, referrer, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run('page_view', '/timer', hashIpAddress(OTHER_IP), 'desktop', 'pt-BR', 'bing.com', sqlAt(now - 35 * MIN));
+    second.close();
+    const id = await openLog(roomIdB, room.adminPin);
+    const body = (await get(`/master/rooms/${id}/before`)).json();
+    expect(body.createdAt).toBe(new Date(sqlAt(now - 30 * MIN).replace(' ', 'T') + 'Z').toISOString());
+    expect(body.visits.map((v: { path: string }) => v.path)).toEqual(['/timer']);
+    expect(body.visits[0].from).toBe('bing.com');
+  });
+
+  it('sala sem linha de criação: 200 com createdAt null e lista vazia', async () => {
+    const room = await createRoom();
+    roomIdC = room.roomId;
+    const db = analyticsDb();
+    db.prepare("DELETE FROM access_logs WHERE event_type = 'room_created' AND room_id = ?").run(roomIdC);
+    db.close();
+    const id = await openLog(roomIdC, room.adminPin);
+    const body = (await get(`/master/rooms/${id}/before`)).json();
+    expect(body).toEqual({ createdAt: null, windowMinutes: 60, devices: 0, truncated: false, visits: [] });
+  });
+
+  it('400 para id inválido; 404 para sala inexistente', async () => {
+    for (const id of ['abc', '0']) {
+      expect((await get(`/master/rooms/${id}/before`)).statusCode).toBe(400);
+    }
+    const missing = await get('/master/rooms/999999/before');
+    expect(missing.statusCode).toBe(404);
+    expect(missing.json()).toEqual({ error: 'room_not_found' });
+  });
+
+  it('503 sem detalhe quando o histórico da sala ou o banco do site não respondem', async () => {
+    const { AnalyticsStore } = await import('../src/analytics.js');
+    const broken = vi.spyOn(AnalyticsStore.prototype, 'roomVisitsBefore').mockImplementation(() => {
+      throw new Error('/caminho/interno');
+    });
+    const res = await get(`/master/rooms/${(await get('/master/rooms')).json().rooms[0].id}/before`);
+    broken.mockRestore();
+    expect(res.statusCode).toBe(503);
+    expect(res.json()).toEqual({ error: 'log_unavailable' });
+  });
+
+  it('/track/page: texto que não é string responde 400, e o PIN não entra no banco', async () => {
+    expect((await trackPage({ path: 123 })).statusCode).toBe(400);
+    expect((await trackPage({ path: '/faq', referrer: 5 })).statusCode).toBe(400);
+    expect((await trackPage({ path: '/faq', locale: 9 })).statusCode).toBe(400);
+    const db = analyticsDb();
+    const rows = db.prepare("SELECT room_id AS path FROM access_logs WHERE event_type = 'page_view'").all() as Array<{ path: string }>;
+    db.close();
+    expect(rows.some((row) => row.path.includes('4321'))).toBe(false);
+  });
+});
+
 describe('o que não pode estar no banco nem nas respostas', () => {
   it('PIN, token, IP, hash de IP, user-agent, endereço ou texto digitado', async () => {
     const { hashIpAddress } = await import('../src/analytics.js');
@@ -272,7 +422,7 @@ describe('o que não pode estar no banco nem nas respostas', () => {
     for (const table of ['room_log', 'room_log_device', 'room_log_event']) {
       for (const row of db.prepare(`SELECT * FROM ${table}`).all() as Array<Record<string, unknown>>) {
         for (const [column, value] of Object.entries(row)) {
-          if (column === 'room_code') expect([first.roomId, second.roomId]).toContain(value);
+          if (column === 'room_code') expect(madeRooms).toContain(value);
           else if (column === 'instance_id') expect(value).toBeNull();
           else expect(value === null || typeof value === 'number').toBe(true);
         }

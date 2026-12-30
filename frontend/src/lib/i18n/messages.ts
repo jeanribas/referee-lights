@@ -354,7 +354,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     privacy: {
       title: 'Privacidade',
-      body: 'Usamos o Microsoft Clarity para ver como as páginas são usadas e melhorar o aplicativo. A Microsoft recebe esses dados e pode usá-los em publicidade, como explica a {statement} dela. Para falar com a gente, use a {repo}.',
+      body: 'Usamos o Microsoft Clarity para ver como as páginas são usadas e melhorar o aplicativo. A Microsoft recebe esses dados e pode usá-los em publicidade, como explica a {statement} dela. O site registra as visitas às páginas (horário, aparelho, idioma, site de origem e localização aproximada) e o funcionamento de cada sala (telas conectadas, votos e erros), com um identificador gerado a partir do endereço IP. Usamos esses registros para dar suporte e corrigir falhas. O registro detalhado da sala é apagado em 30 dias. Para falar com a gente, use a {repo}.',
       statementLabel: 'Declaração de Privacidade',
       repoLabel: 'página do projeto no GitHub'
     },
@@ -783,7 +783,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     privacy: {
       title: 'Privacy',
-      body: 'We use Microsoft Clarity to see how the pages are used and to improve the app. Microsoft receives this data and may use it for advertising, as explained in its {statement}. To contact us, use the {repo}.',
+      body: 'We use Microsoft Clarity to see how the pages are used and to improve the app. Microsoft receives this data and may use it for advertising, as explained in its {statement}. The site records page visits (time, device, language, referring site, and approximate location) and how each room worked (connected screens, votes, and errors), with an identifier generated from the IP address. We use these records to provide support and fix problems. The detailed room record is deleted after 30 days. To contact us, use the {repo}.',
       statementLabel: 'Privacy Statement',
       repoLabel: 'project page on GitHub'
     },
@@ -1212,7 +1212,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
     },
     privacy: {
       title: 'Privacidad',
-      body: 'Usamos Microsoft Clarity para ver cómo se usan las páginas y mejorar la aplicación. Microsoft recibe estos datos y puede usarlos en publicidad, como explica su {statement}. Para contactarnos, usa la {repo}.',
+      body: 'Usamos Microsoft Clarity para ver cómo se usan las páginas y mejorar la aplicación. Microsoft recibe estos datos y puede usarlos en publicidad, como explica su {statement}. El sitio registra las visitas a las páginas (hora, dispositivo, idioma, sitio de origen y ubicación aproximada) y el funcionamiento de cada sala (pantallas conectadas, votos y errores), con un identificador generado a partir de la dirección IP. Usamos esos registros para dar soporte y corregir fallas. El registro detallado de la sala se borra en 30 días. Para contactarnos, usa la {repo}.',
       statementLabel: 'Declaración de Privacidad',
       repoLabel: 'página del proyecto en GitHub'
     },

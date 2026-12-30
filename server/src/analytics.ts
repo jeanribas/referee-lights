@@ -6,6 +6,16 @@ import Database from 'better-sqlite3';
 import { AuthFailThrottle, type AuthFailKind, type AuthFailVia } from './auth-audit.js';
 import { lookupGeo, lookupNetwork } from './geo.js';
 import { isBotUserAgent } from './bot-ua.js';
+import {
+  buildRoomVisits,
+  CREATION_TOLERANCE_MS,
+  sqlTime,
+  VISIT_LIMIT,
+  VISIT_WINDOW_MINUTES,
+  type CreationRow,
+  type PageViewRow,
+  type RoomVisits
+} from './room-visits.js';
 
 interface GeoInfo {
   country: string;
@@ -230,6 +240,7 @@ export class AnalyticsStore {
       CREATE INDEX IF NOT EXISTS idx_sessions_room_id ON sessions(room_id);
       CREATE INDEX IF NOT EXISTS idx_connections_session_id ON connections(session_id);
       CREATE INDEX IF NOT EXISTS idx_access_logs_timestamp ON access_logs(timestamp);
+      CREATE INDEX IF NOT EXISTS idx_access_logs_room_created ON access_logs(room_id, timestamp) WHERE event_type = 'room_created';
       CREATE INDEX IF NOT EXISTS idx_instances_last_seen ON instances(last_seen);
       CREATE TABLE IF NOT EXISTS instance_samples (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1537,6 +1548,45 @@ export class AnalyticsStore {
       console.error('[analytics] getInstances error:', err);
       return [];
     }
+  }
+
+  /**
+   * Visitas da mesma rede (hash do IP) nos minutos antes da criação da sala.
+   * A criação é a última linha room_created deste código até o início do registro (mais 5 s),
+   * porque o código pode repetir meses depois. Sem linha de criação: createdAt null e lista vazia.
+   * Falha do banco sobe como erro (a rota responde 503).
+   */
+  roomVisitsBefore(code: string, startedMs: number): RoomVisits {
+    if (!this.db) throw new Error('analytics db unavailable');
+    const latest = sqlTime(startedMs + CREATION_TOLERANCE_MS);
+    const created = this.db
+      .prepare(
+        `SELECT ip, timestamp FROM access_logs
+         WHERE event_type = 'room_created' AND room_id = ? AND timestamp <= ?
+         ORDER BY timestamp DESC LIMIT 1`
+      )
+      .get(code, latest) as CreationRow | undefined;
+    if (!created || !created.ip) {
+      return { createdAt: null, windowMinutes: VISIT_WINDOW_MINUTES, devices: 0, truncated: false, visits: [] };
+    }
+    const createdMs = Date.parse(`${created.timestamp.replace(' ', 'T')}Z`);
+    const since = sqlTime(createdMs - VISIT_WINDOW_MINUTES * 60_000);
+    const until = created.timestamp;
+    const rows = this.db
+      .prepare(
+        `SELECT timestamp, room_id AS path, device, locale, referrer, city, country FROM access_logs
+         WHERE event_type = 'page_view' AND ip = ? AND timestamp >= ? AND timestamp <= ?
+         ORDER BY timestamp DESC, id DESC LIMIT ?`
+      )
+      .all(created.ip, since, until, VISIT_LIMIT + 1) as PageViewRow[];
+    // Aparelho, sistema e navegador: sistema e navegador não são gravados, então a conta é por aparelho
+    const { n } = this.db
+      .prepare(
+        `SELECT COUNT(*) AS n FROM (SELECT DISTINCT device FROM access_logs
+         WHERE event_type = 'page_view' AND ip = ? AND timestamp >= ? AND timestamp <= ?)`
+      )
+      .get(created.ip, since, until) as { n: number };
+    return buildRoomVisits(new Date(createdMs).toISOString(), rows, n);
   }
 
   /** Visitantes do site "ao vivo": page_views dos últimos N minutos, um por IP (hasheado). */

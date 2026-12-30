@@ -11,6 +11,7 @@ import { config } from './config.js';
 import { KeyRelay } from './key-relay.js';
 import { generateMasterToken, validateCredentials, verifyMasterToken } from './master-auth.js';
 import { failureBlocked, rateLimitOk, recordFailure } from './rate-limit.js';
+import { cleanRecordedPath } from './room-visits.js';
 import { buildRequestLine, isNoiseRequest, requestPath } from './request-log.js';
 import { isDeviceTime, isTabId, localeCode, voteCode, type CommandName } from './room-log-codes.js';
 import type { ListFilter } from './room-log-store.js';
@@ -1164,8 +1165,13 @@ export async function createServer() {
         reply.code(429);
         return { error: 'rate_limited' };
       }
-      const raw = request.body?.path?.trim() ?? '';
-      const path = raw.split('?')[0].split('#')[0].slice(0, 200);
+      const rawPath = request.body?.path;
+      const rawReferrer = request.body?.referrer;
+      const rawLocale = request.body?.locale;
+      if (rawPath !== undefined && typeof rawPath !== 'string') { reply.code(400); return { error: 'invalid_path' }; }
+      if (rawReferrer !== undefined && typeof rawReferrer !== 'string') { reply.code(400); return { error: 'invalid_referrer' }; }
+      if (rawLocale !== undefined && typeof rawLocale !== 'string') { reply.code(400); return { error: 'invalid_locale' }; }
+      const path = cleanRecordedPath((rawPath ?? '').trim());
       if (!path.startsWith('/')) { reply.code(400); return { error: 'invalid_path' }; }
       const device = ['mobile', 'tablet', 'desktop'].includes(request.body?.device ?? '')
         ? (request.body!.device as string)
@@ -1205,7 +1211,7 @@ export async function createServer() {
   });
 
   if (roomLog) app.decorate('roomLog', roomLog);
-  if (roomLog) registerRoomLogRoutes(app, roomLog, requireMaster, logFailure);
+  if (roomLog) registerRoomLogRoutes(app, roomLog, analyticsStore, requireMaster, logFailure);
 
   app.get('/master/online', async (request, reply) => {
     if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
@@ -1406,6 +1412,7 @@ function parseRoomLogFilter(query: Record<string, unknown>): ListFilter | null {
 function registerRoomLogRoutes(
   app: FastifyInstance,
   roomLog: RoomLog,
+  analytics: AnalyticsStore,
   requireMaster: (request: { headers: Record<string, string | string[] | undefined> }) => boolean,
   logFailure: (error: unknown) => void
 ): void {
@@ -1435,6 +1442,17 @@ function registerRoomLogRoutes(
     const id = queryInt(request.params.id, 1);
     if (!id) { reply.code(400); return { error: 'invalid_id' }; }
     return answer(reply, () => roomLog.detail(id));
+  });
+
+  app.get<{ Params: { id: string } }>('/master/rooms/:id/before', async (request, reply) => {
+    if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
+    const id = queryInt(request.params.id, 1);
+    if (!id) { reply.code(400); return { error: 'invalid_id' }; }
+    return answer(reply, async () => {
+      const found = await roomLog.detail(id);
+      if (!found) return null;
+      return analytics.roomVisitsBefore(found.room.code, found.room.startedMs);
+    });
   });
 
   app.get<{ Params: { id: string }; Querystring: { after?: unknown } }>('/master/rooms/:id/events', async (request, reply) => {
