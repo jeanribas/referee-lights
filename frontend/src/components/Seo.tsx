@@ -57,7 +57,7 @@ export function Seo({ title, description, canonicalPath, image, noIndex }: SeoPr
           <meta key="og:image" property="og:image" content={OG_IMAGE_URL} />
           <meta key="og:image:width" property="og:image:width" content="1600" />
           <meta key="og:image:height" property="og:image:height" content="894" />
-          <meta key="og:image:alt" property="og:image:alt" content="Referee Lights — IPF Powerlifting referee light display" />
+          <meta key="og:image:alt" property="og:image:alt" content="Referee Lights: IPF Powerlifting referee light display" />
           <meta key="twitter:image" name="twitter:image" content={OG_IMAGE_URL} />
         </>
       ) : null}

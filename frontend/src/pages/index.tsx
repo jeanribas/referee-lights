@@ -493,7 +493,7 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/screenshots/display-2.jpg"
-              alt="Display — No Lift"
+              alt="Display: No Lift"
               className="ss-card ss-left"
               style={{
                 position: 'absolute',
@@ -525,7 +525,7 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/screenshots/display.jpg"
-              alt="Display — Good Lift"
+              alt="Display: Good Lift"
               className="ss-card ss-admin"
               style={{
                 position: 'absolute',

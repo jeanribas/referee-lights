@@ -403,12 +403,12 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Criar sessão agora',
       heroCtaSecondary: 'Como funciona?',
       whatIsTitle: 'O que é o Referee Lights?',
-      whatIsDesc: 'O Referee Lights é uma plataforma web que substitui os tradicionais painéis físicos de luzes de arbitragem. Cada árbitro usa seu próprio celular para votar (GOOD LIFT para a luz branca; cartão 1, 2 ou 3 para a vermelha), e as decisões aparecem instantaneamente no display principal — ideal para competições presenciais ou transmitidas ao vivo.',
+      whatIsDesc: 'O Referee Lights é uma plataforma web que substitui os tradicionais painéis físicos de luzes de arbitragem. Cada árbitro usa seu próprio celular para votar (GOOD LIFT para a luz branca; cartão 1, 2 ou 3 para a vermelha), e as decisões aparecem instantaneamente no display principal, ideal para competições presenciais ou transmitidas ao vivo.',
       stepsTitle: 'Como usar em 5 passos',
       stepsSubtitle: 'Do zero até sua competição funcionando. Sem instalar nada no celular dos árbitros.',
       steps: [
         { icon: '\u{1F4BB}', title: 'Abra o Painel Admin', desc: 'Clique em "Criar sessão agora" acima. O sistema gera automaticamente uma sala com PIN e QR Codes para os árbitros.' },
-        { icon: '\u{1F4F1}', title: 'Distribua os QR Codes', desc: 'Cada árbitro escaneia o QR Code correspondente (esquerdo, central, direito) com a câmera do celular. O console do árbitro abre direto no navegador — sem baixar aplicativo.' },
+        { icon: '\u{1F4F1}', title: 'Distribua os QR Codes', desc: 'Cada árbitro escaneia o QR Code correspondente (esquerdo, central, direito) com a câmera do celular. O console do árbitro abre direto no navegador, sem baixar aplicativo.' },
         { icon: '\u{1F4FA}', title: 'Abra o Display', desc: 'No painel admin, clique em "Ir para Display" e coloque essa tela no telão ou projetor. As luzes dos árbitros aparecem aqui em tempo real.' },
         { icon: '\u2705', title: 'Comece a competição', desc: 'Os árbitros votam pelo celular. As luzes (branca = válido, vermelha = inválido) aparecem no display quando todos votam. Use o timer e os intervalos pelo painel admin.' },
         { icon: '\u{1F3A5}', title: 'Transmissão ao vivo (opcional)', desc: 'Abra a tela de legenda para transmissão e capture no OBS Studio para sobrepor as luzes na sua live.' },
@@ -444,7 +444,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: 'O que é o Referee Lights?',
-          a: 'O Referee Lights é um sistema gratuito de luzes de arbitragem para competições de Powerlifting que segue as regras da IPF. Três árbitros votam pelo próprio celular, com GOOD LIFT (luz branca) ou o cartão 1, 2 ou 3 (luz vermelha), e as luzes aparecem em tempo real no telão da competição — sem painéis físicos e sem instalar aplicativo.',
+          a: 'O Referee Lights é um sistema gratuito de luzes de arbitragem para competições de Powerlifting que segue as regras da IPF. Três árbitros votam pelo próprio celular, com GOOD LIFT (luz branca) ou o cartão 1, 2 ou 3 (luz vermelha), e as luzes aparecem em tempo real no telão da competição, sem painéis físicos e sem instalar aplicativo.',
         },
         {
           q: 'É realmente gratuito? Existe versão paga ou limite de uso?',
@@ -456,7 +456,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Funciona offline, sem internet?',
-          a: 'Sim. Além da versão online, existe um pacote portátil para Windows que roda o sistema inteiro na rede Wi-Fi local, sem internet — basta abrir o arquivo RefereeLights.exe, sem instalar nem extrair nada. É a opção recomendada para ginásios com conexão instável.',
+          a: 'Sim. Além da versão online, existe um pacote portátil para Windows que roda o sistema inteiro na rede Wi-Fi local, sem internet: basta abrir o arquivo RefereeLights.exe, sem instalar nem extrair nada. É a opção recomendada para ginásios com conexão instável.',
         },
         {
           q: 'Em quais dispositivos funciona? Quais são os requisitos?',
@@ -472,11 +472,11 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Quantos dispositivos posso conectar e como funciona a sincronização?',
-          a: 'Cada sessão conecta os três consoles de árbitro (esquerdo, central e direito) mais as telas de apoio: painel admin, display para o telão, cronômetro e overlay de transmissão. Todas compartilham o mesmo estado em tempo real via WebSocket — um voto aparece instantaneamente em todas as telas.',
+          a: 'Cada sessão conecta os três consoles de árbitro (esquerdo, central e direito) mais as telas de apoio: painel admin, display para o telão, cronômetro e overlay de transmissão. Todas compartilham o mesmo estado em tempo real via WebSocket. Um voto aparece instantaneamente em todas as telas.',
         },
         {
           q: 'Pode ser usado em competições oficiais?',
-          a: 'O sistema implementa o fluxo completo de arbitragem da IPF: três árbitros, luzes, cartões de penalidade e tempos oficiais. A homologação de equipamentos em campeonatos oficiais, porém, depende de cada federação — consulte a organização do seu evento antes de usar.',
+          a: 'O sistema implementa o fluxo completo de arbitragem da IPF: três árbitros, luzes, cartões de penalidade e tempos oficiais. A homologação de equipamentos em campeonatos oficiais, porém, depende de cada federação; consulte a organização do seu evento antes de usar.',
         },
         {
           q: 'Como uso as luzes na transmissão ao vivo (OBS)?',
@@ -488,11 +488,11 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Posso instalar o Referee Lights como aplicativo no celular?',
-          a: 'Sim. O Referee Lights é um web app instalável: no menu do navegador, use "Adicionar à tela inicial" (Android/iPhone) ou "Instalar" (Chrome/Edge no computador) e ele abre em janela própria, como um aplicativo, com ícone na tela inicial. Não está nas lojas de apps e continua precisando de conexão com o servidor — pela internet ou pela rede local no modo Windows.',
+          a: 'Sim. O Referee Lights é um web app instalável: no menu do navegador, use "Adicionar à tela inicial" (Android/iPhone) ou "Instalar" (Chrome/Edge no computador) e ele abre em janela própria, como um aplicativo, com ícone na tela inicial. Não está nas lojas de apps e continua precisando de conexão com o servidor: pela internet ou pela rede local no modo Windows.',
         },
         {
           q: 'Qual a diferença do Referee Lights para outros sistemas de luzes?',
-          a: 'O Referee Lights é gratuito, roda direto no navegador sem instalar aplicativo, não exige cadastro e tem o código público no GitHub. Ele reúne em uma só plataforma as luzes, os cartões IPF, o cronômetro, o modo offline para Windows e a legenda para transmissão ao vivo — sem hardware dedicado e sem mensalidade.',
+          a: 'O Referee Lights é gratuito, roda direto no navegador sem instalar aplicativo, não exige cadastro e tem o código público no GitHub. Ele reúne em uma só plataforma as luzes, os cartões IPF, o cronômetro, o modo offline para Windows e a legenda para transmissão ao vivo, sem hardware dedicado e sem mensalidade.',
         },
       ],
     },
@@ -500,7 +500,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       metaTitle: 'Instalar no Windows',
       metaDescription: 'Guia passo a passo para baixar e rodar o Referee Lights no Windows. Um arquivo só, sem instalar nada: baixe e abra.',
       title: 'Como usar no Windows',
-      subtitle: 'Um arquivo só — baixe, abra e use. Sem instalar nada.',
+      subtitle: 'Um arquivo só: baixe, abra e use. Sem instalar nada.',
       backHome: 'Voltar para a Home',
       steps: [
         { title: 'Baixe o RefereeLights.exe', desc: 'Clique em "Baixar para Windows". O arquivo RefereeLights.exe é o aplicativo inteiro: não precisa instalar nem extrair nada.' },
@@ -513,7 +513,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         title: 'Requisitos',
         items: [
           'Windows 10 ou superior (64 bits)',
-          'Nenhuma instalação necessária — tudo vem dentro do RefereeLights.exe',
+          'Nenhuma instalação necessária: tudo vem dentro do RefereeLights.exe',
           'Rede Wi-Fi para conectar os dispositivos dos árbitros',
           'Navegador moderno (Chrome, Edge, Firefox)',
         ],
@@ -525,7 +525,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
           { q: 'Os árbitros não conseguem conectar', a: 'Verifique se todos estão na mesma rede Wi-Fi e se a rede do computador está como "Privada". No ícone do Referee Lights perto do relógio, use "Liberar no firewall" e "Endereço para celulares".' },
           { q: 'Erro de porta em uso', a: 'Se a porta 3000 estiver ocupada, o Referee Lights escolhe outra sozinho (3001, 3002...) e mostra o endereço certo no painel e no ícone perto do relógio.' },
           { q: 'Onde ficam as salas e como remover', a: 'Os dados ficam em %LOCALAPPDATA%\\RefereeLights e continuam entre atualizações. Para remover tudo, use "Remover dados e sair" no ícone perto do relógio e apague o RefereeLights.exe.' },
-          { q: 'Como atualizar', a: 'Quando houver versão nova, o painel avisa. Você escolhe quando atualizar — nunca durante uma competição em andamento.' },
+          { q: 'Como atualizar', a: 'Quando houver versão nova, o painel avisa. Você escolhe quando atualizar, nunca durante uma competição em andamento.' },
         ],
       },
       cta: 'Baixar para Windows',
@@ -721,7 +721,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         button: 'Como usar no OBS',
         title: 'Como usar no OBS',
         steps: [
-          'Ajuste aqui a aparência (cor de fundo, molduras, linha, dígitos) e clique em Salvar — vale para todas as legendas desta sala.',
+          'Ajuste aqui a aparência (cor de fundo, molduras, linha, dígitos) e clique em Salvar. Vale para todas as legendas desta sala.',
           'No OBS, adicione uma Fonte de Navegador com o endereço desta janela (copie da barra de endereço do navegador).',
           'Na cena, recorte a barra de cima e o rodapé (Alt + arrastar as bordas da fonte).',
           'Para ajustar dentro do OBS: clique com o botão direito na fonte → Interagir, mude o que quiser e clique em Salvar.'
@@ -832,12 +832,12 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Create session now',
       heroCtaSecondary: 'How does it work?',
       whatIsTitle: 'What is Referee Lights?',
-      whatIsDesc: 'Referee Lights is a web platform that replaces traditional physical referee light panels. Each referee uses their own phone to vote (GOOD LIFT for a white light; card 1, 2 or 3 for a red one), and decisions appear instantly on the main display \u2014 perfect for in-person or live-streamed competitions.',
+      whatIsDesc: 'Referee Lights is a web platform that replaces traditional physical referee light panels. Each referee uses their own phone to vote (GOOD LIFT for a white light; card 1, 2 or 3 for a red one), and decisions appear instantly on the main display, perfect for in-person or live-streamed competitions.',
       stepsTitle: 'How to use in 5 steps',
       stepsSubtitle: 'From zero to a running competition. No app install needed on referee phones.',
       steps: [
         { icon: '\u{1F4BB}', title: 'Open the Admin Panel', desc: 'Click "Create session now" above. The system automatically generates a room with a PIN and QR Codes for the referees.' },
-        { icon: '\u{1F4F1}', title: 'Share the QR Codes', desc: 'Each referee scans their corresponding QR Code (left, center, right) with their phone camera. The referee console opens directly in the browser \u2014 no app download needed.' },
+        { icon: '\u{1F4F1}', title: 'Share the QR Codes', desc: 'Each referee scans their corresponding QR Code (left, center, right) with their phone camera. The referee console opens directly in the browser. No app download needed.' },
         { icon: '\u{1F4FA}', title: 'Open the Display', desc: 'In the admin panel, click "Open Display" and put this screen on the projector or TV. Referee lights appear here in real time.' },
         { icon: '\u2705', title: 'Start the competition', desc: 'Referees vote on their phones. The lights (white = valid, red = invalid) appear on the display once all votes are in. Use the timer and intervals from the admin panel.' },
         { icon: '\u{1F3A5}', title: 'Live streaming (optional)', desc: 'Open the broadcast legend screen and capture it in OBS Studio to overlay referee decisions on your live stream.' },
@@ -873,7 +873,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: 'What is Referee Lights?',
-          a: 'Referee Lights is a free referee light system for Powerlifting competitions that follows IPF rules. Three referees vote from their own phones, with GOOD LIFT (white light) or card 1, 2 or 3 (red light), and the lights appear in real time on the venue display — no physical light panels and no app install required.',
+          a: 'Referee Lights is a free referee light system for Powerlifting competitions that follows IPF rules. Three referees vote from their own phones, with GOOD LIFT (white light) or card 1, 2 or 3 (red light), and the lights appear in real time on the venue display; no physical light panels and no app install required.',
         },
         {
           q: 'Is it really free? Is there a paid version or usage limit?',
@@ -885,7 +885,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Does it work offline, without internet?',
-          a: 'Yes. Besides the online version, there is a portable Windows package that runs the whole system on the local Wi-Fi network with no internet — just open the RefereeLights.exe file, with nothing to install or extract. It is the recommended option for venues with unreliable connections.',
+          a: 'Yes. Besides the online version, there is a portable Windows package that runs the whole system on the local Wi-Fi network with no internet: just open the RefereeLights.exe file, with nothing to install or extract. It is the recommended option for venues with unreliable connections.',
         },
         {
           q: 'Which devices does it support? What are the requirements?',
@@ -901,11 +901,11 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'How many devices can connect, and how does synchronization work?',
-          a: 'Each session connects the three referee consoles (left, center, right) plus the supporting screens: the admin panel, the main display, the timer, and the broadcast overlay. All of them share the same state in real time over WebSocket — a vote shows up instantly on every screen.',
+          a: 'Each session connects the three referee consoles (left, center, right) plus the supporting screens: the admin panel, the main display, the timer, and the broadcast overlay. All of them share the same state in real time over WebSocket. A vote shows up instantly on every screen.',
         },
         {
           q: 'Can it be used in official competitions?',
-          a: 'The system implements the full IPF refereeing flow: three referees, lights, penalty cards, and official timing. Equipment approval for sanctioned championships is up to each federation, though — check with your event’s organizers before using it.',
+          a: 'The system implements the full IPF refereeing flow: three referees, lights, penalty cards, and official timing. Equipment approval for sanctioned championships is up to each federation, though. Check with your event’s organizers before using it.',
         },
         {
           q: 'How do I show the lights on a live stream (OBS)?',
@@ -917,11 +917,11 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: 'Can I install Referee Lights as an app on my phone?',
-          a: 'Yes. Referee Lights is an installable web app: from the browser menu, use "Add to Home Screen" (Android/iPhone) or "Install" (Chrome/Edge on desktop) and it opens in its own window, like a native app, with an icon on your home screen. It is not in the app stores and still needs a connection to the server — over the internet, or over the local network in Windows mode.',
+          a: 'Yes. Referee Lights is an installable web app: from the browser menu, use "Add to Home Screen" (Android/iPhone) or "Install" (Chrome/Edge on desktop) and it opens in its own window, like a native app, with an icon on your home screen. It is not in the app stores and still needs a connection to the server: over the internet, or over the local network in Windows mode.',
         },
         {
           q: 'How is Referee Lights different from other referee light systems?',
-          a: 'Referee Lights is free, runs directly in the browser with no app install, requires no account, and its code is public on GitHub. It bundles the lights, IPF penalty cards, timer, offline Windows mode, and a broadcast legend into a single platform — no dedicated hardware and no subscription.',
+          a: 'Referee Lights is free, runs directly in the browser with no app install, requires no account, and its code is public on GitHub. It bundles the lights, IPF penalty cards, timer, offline Windows mode, and a broadcast legend into a single platform. No dedicated hardware and no subscription.',
         },
       ],
     },
@@ -929,7 +929,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       metaTitle: 'Install on Windows',
       metaDescription: 'Step-by-step guide to download and run Referee Lights on Windows. One single file, nothing to install: download and open.',
       title: 'How to use on Windows',
-      subtitle: 'One single file — download, open and use. Nothing to install.',
+      subtitle: 'One single file: download, open and use. Nothing to install.',
       backHome: 'Back to Home',
       steps: [
         { title: 'Download RefereeLights.exe', desc: 'Click "Download for Windows". RefereeLights.exe is the whole app: nothing to install or extract.' },
@@ -942,7 +942,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         title: 'Requirements',
         items: [
           'Windows 10 or later (64-bit)',
-          'No installation needed — everything is inside RefereeLights.exe',
+          'No installation needed: everything is inside RefereeLights.exe',
           'Wi-Fi network to connect the referees\' devices',
           'Modern browser (Chrome, Edge, Firefox)',
         ],
@@ -954,7 +954,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
           { q: 'Referees cannot connect', a: 'Make sure everyone is on the same Wi-Fi network and the computer\'s network is set to "Private". On the Referee Lights icon next to the clock, use "Allow through firewall" and "Address for phones".' },
           { q: 'Port already in use error', a: 'If port 3000 is busy, Referee Lights picks another one by itself (3001, 3002...) and shows the right address in the panel and in the icon next to the clock.' },
           { q: 'Where rooms are stored and how to remove', a: 'Data is kept in %LOCALAPPDATA%\\RefereeLights and survives updates. To remove everything, use "Remove data and quit" on the icon next to the clock and delete RefereeLights.exe.' },
-          { q: 'How to update', a: 'When there is a new version, the panel tells you. You choose when to update — never during a competition in progress.' },
+          { q: 'How to update', a: 'When there is a new version, the panel tells you. You choose when to update, never during a competition in progress.' },
         ],
       },
       cta: 'Download for Windows',
@@ -1150,7 +1150,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         button: 'How to use in OBS',
         title: 'How to use in OBS',
         steps: [
-          'Adjust the look here (background color, frames, line, digits) and click Save — it applies to every legend in this room.',
+          'Adjust the look here (background color, frames, line, digits) and click Save. It applies to every legend in this room.',
           "In OBS, add a Browser Source with this window's address (copy it from the browser's address bar).",
           'In the scene, crop out the top bar and the footer (Alt + drag the source edges).',
           'To adjust inside OBS: right-click the source → Interact, change what you need and click Save.'
@@ -1261,12 +1261,12 @@ const MESSAGES: Record<AppLocale, Messages> = {
       heroCtaPrimary: 'Crear sesión ahora',
       heroCtaSecondary: '\u00bfC\u00f3mo funciona?',
       whatIsTitle: '\u00bfQu\u00e9 es Referee Lights?',
-      whatIsDesc: 'Referee Lights es una plataforma web que reemplaza los paneles f\u00edsicos tradicionales de luces de arbitraje. Cada juez usa su propio celular para votar (GOOD LIFT para la luz blanca; tarjeta 1, 2 o 3 para la roja), y las decisiones aparecen instant\u00e1neamente en la pantalla principal \u2014 ideal para competencias presenciales o transmitidas en vivo.',
+      whatIsDesc: 'Referee Lights es una plataforma web que reemplaza los paneles f\u00edsicos tradicionales de luces de arbitraje. Cada juez usa su propio celular para votar (GOOD LIFT para la luz blanca; tarjeta 1, 2 o 3 para la roja), y las decisiones aparecen instant\u00e1neamente en la pantalla principal, ideal para competencias presenciales o transmitidas en vivo.',
       stepsTitle: 'C\u00f3mo usar en 5 pasos',
       stepsSubtitle: 'Desde cero hasta tu competencia funcionando. Sin instalar nada en el celular de los jueces.',
       steps: [
         { icon: '\u{1F4BB}', title: 'Abre el Panel Admin', desc: 'Haz clic en "Crear sesi\u00f3n ahora" arriba. El sistema genera autom\u00e1ticamente una sala con PIN y c\u00f3digos QR para los jueces.' },
-        { icon: '\u{1F4F1}', title: 'Distribuye los c\u00f3digos QR', desc: 'Cada juez escanea el c\u00f3digo QR correspondiente (izquierdo, central, derecho) con la c\u00e1mara de su celular. La consola del juez se abre directo en el navegador \u2014 sin descargar aplicaci\u00f3n.' },
+        { icon: '\u{1F4F1}', title: 'Distribuye los c\u00f3digos QR', desc: 'Cada juez escanea el c\u00f3digo QR correspondiente (izquierdo, central, derecho) con la c\u00e1mara de su celular. La consola del juez se abre directo en el navegador, sin descargar aplicaci\u00f3n.' },
         { icon: '\u{1F4FA}', title: 'Abre el Display', desc: 'En el panel admin, haz clic en "Abrir Display" y coloca esa pantalla en el proyector o televisor. Las luces de los jueces aparecen aqu\u00ed en tiempo real.' },
         { icon: '\u2705', title: 'Comienza la competencia', desc: 'Los jueces votan desde su celular. Las luces (blanca = v\u00e1lido, roja = inv\u00e1lido) aparecen en el display cuando todos votan. Usa el timer y los intervalos desde el panel admin.' },
         { icon: '\u{1F3A5}', title: 'Transmisi\u00f3n en vivo (opcional)', desc: 'Abre la pantalla de leyenda para transmisión y capt\u00farala en OBS Studio para superponer las luces en tu transmisi\u00f3n.' },
@@ -1302,7 +1302,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       items: [
         {
           q: '\u00bfQu\u00e9 es Referee Lights?',
-          a: 'Referee Lights es un sistema gratuito de luces de arbitraje para competencias de Powerlifting que sigue las reglas de la IPF. Tres jueces votan desde su propio celular, con GOOD LIFT (luz blanca) o la tarjeta 1, 2 o 3 (luz roja), y las luces aparecen en tiempo real en la pantalla del evento \u2014 sin paneles f\u00edsicos y sin instalar aplicaciones.',
+          a: 'Referee Lights es un sistema gratuito de luces de arbitraje para competencias de Powerlifting que sigue las reglas de la IPF. Tres jueces votan desde su propio celular, con GOOD LIFT (luz blanca) o la tarjeta 1, 2 o 3 (luz roja), y las luces aparecen en tiempo real en la pantalla del evento, sin paneles f\u00edsicos y sin instalar aplicaciones.',
         },
         {
           q: '\u00bfEs realmente gratis? \u00bfHay versi\u00f3n de pago o l\u00edmite de uso?',
@@ -1314,7 +1314,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfFunciona sin internet (offline)?',
-          a: 'S\u00ed. Adem\u00e1s de la versi\u00f3n en l\u00ednea, existe un paquete portable para Windows que ejecuta todo el sistema en la red Wi-Fi local sin internet \u2014 solo hay que abrir el archivo RefereeLights.exe, sin instalar ni extraer nada. Es la opci\u00f3n recomendada para gimnasios con conexi\u00f3n inestable.',
+          a: 'S\u00ed. Adem\u00e1s de la versi\u00f3n en l\u00ednea, existe un paquete portable para Windows que ejecuta todo el sistema en la red Wi-Fi local sin internet: solo hay que abrir el archivo RefereeLights.exe, sin instalar ni extraer nada. Es la opci\u00f3n recomendada para gimnasios con conexi\u00f3n inestable.',
         },
         {
           q: '\u00bfEn qu\u00e9 dispositivos funciona? \u00bfCu\u00e1les son los requisitos?',
@@ -1330,11 +1330,11 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfCu\u00e1ntos dispositivos puedo conectar y c\u00f3mo funciona la sincronizaci\u00f3n?',
-          a: 'Cada sesi\u00f3n conecta las tres consolas de jueces (izquierdo, central y derecho) m\u00e1s las pantallas de apoyo: panel admin, display principal, cron\u00f3metro y overlay de transmisi\u00f3n. Todas comparten el mismo estado en tiempo real v\u00eda WebSocket \u2014 un voto aparece al instante en todas las pantallas.',
+          a: 'Cada sesi\u00f3n conecta las tres consolas de jueces (izquierdo, central y derecho) m\u00e1s las pantallas de apoyo: panel admin, display principal, cron\u00f3metro y overlay de transmisi\u00f3n. Todas comparten el mismo estado en tiempo real v\u00eda WebSocket. Un voto aparece al instante en todas las pantallas.',
         },
         {
           q: '\u00bfSe puede usar en competencias oficiales?',
-          a: 'El sistema implementa el flujo completo de arbitraje de la IPF: tres jueces, luces, tarjetas de penalizaci\u00f3n y tiempos oficiales. Sin embargo, la homologaci\u00f3n del equipamiento en campeonatos oficiales depende de cada federaci\u00f3n \u2014 consulta con la organizaci\u00f3n de tu evento antes de usarlo.',
+          a: 'El sistema implementa el flujo completo de arbitraje de la IPF: tres jueces, luces, tarjetas de penalizaci\u00f3n y tiempos oficiales. Sin embargo, la homologaci\u00f3n del equipamiento en campeonatos oficiales depende de cada federación; consulta con la organizaci\u00f3n de tu evento antes de usarlo.',
         },
         {
           q: '\u00bfC\u00f3mo muestro las luces en una transmisi\u00f3n en vivo (OBS)?',
@@ -1346,11 +1346,11 @@ const MESSAGES: Record<AppLocale, Messages> = {
         },
         {
           q: '\u00bfPuedo instalar Referee Lights como aplicaci\u00f3n en el celular?',
-          a: 'S\u00ed. Referee Lights es una web app instalable: desde el men\u00fa del navegador, usa "Agregar a la pantalla de inicio" (Android/iPhone) o "Instalar" (Chrome/Edge en computadora) y se abre en su propia ventana, como una aplicaci\u00f3n, con \u00edcono en la pantalla de inicio. No est\u00e1 en las tiendas de apps y sigue necesitando conexi\u00f3n con el servidor \u2014 por internet o por la red local en el modo Windows.',
+          a: 'S\u00ed. Referee Lights es una web app instalable: desde el men\u00fa del navegador, usa "Agregar a la pantalla de inicio" (Android/iPhone) o "Instalar" (Chrome/Edge en computadora) y se abre en su propia ventana, como una aplicaci\u00f3n, con \u00edcono en la pantalla de inicio. No est\u00e1 en las tiendas de apps y sigue necesitando conexi\u00f3n con el servidor: por internet o por la red local en el modo Windows.',
         },
         {
           q: '\u00bfEn qu\u00e9 se diferencia Referee Lights de otros sistemas de luces?',
-          a: 'Referee Lights es gratuito, funciona directo en el navegador sin instalar aplicaciones, no exige registro y su c\u00f3digo es p\u00fablico en GitHub. Re\u00fane en una sola plataforma las luces, las tarjetas IPF, el cron\u00f3metro, el modo offline para Windows y la leyenda para transmisión en vivo \u2014 sin hardware dedicado y sin mensualidades.',
+          a: 'Referee Lights es gratuito, funciona directo en el navegador sin instalar aplicaciones, no exige registro y su c\u00f3digo es p\u00fablico en GitHub. Re\u00fane en una sola plataforma las luces, las tarjetas IPF, el cron\u00f3metro, el modo offline para Windows y la leyenda para transmisión en vivo, sin hardware dedicado y sin mensualidades.',
         },
       ],
     },
@@ -1358,7 +1358,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
       metaTitle: 'Instalar en Windows',
       metaDescription: 'Gu\u00eda paso a paso para descargar y usar Referee Lights en Windows. Un solo archivo, sin instalar nada: descarga y abre.',
       title: 'C\u00f3mo usar en Windows',
-      subtitle: 'Un solo archivo — descarga, abre y usa. Sin instalar nada.',
+      subtitle: 'Un solo archivo: descarga, abre y usa. Sin instalar nada.',
       backHome: 'Volver al inicio',
       steps: [
         { title: 'Descarga RefereeLights.exe', desc: 'Haz clic en "Descargar para Windows". RefereeLights.exe es la aplicaci\u00f3n completa: no hay que instalar ni extraer nada.' },
@@ -1371,7 +1371,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         title: 'Requisitos',
         items: [
           'Windows 10 o superior (64 bits)',
-          'No requiere instalaci\u00f3n — todo viene dentro de RefereeLights.exe',
+          'No requiere instalaci\u00f3n: todo viene dentro de RefereeLights.exe',
           'Red Wi-Fi para conectar los dispositivos de los \u00e1rbitros',
           'Navegador moderno (Chrome, Edge, Firefox)',
         ],
@@ -1383,7 +1383,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
           { q: 'Los \u00e1rbitros no pueden conectarse', a: 'Verifica que todos est\u00e9n en la misma red Wi-Fi y que la red del equipo est\u00e9 como "Privada". En el \u00edcono de Referee Lights junto al reloj, usa "Permitir en el firewall" y "Direcci\u00f3n para celulares".' },
           { q: 'Error de puerto en uso', a: 'Si el puerto 3000 est\u00e1 ocupado, Referee Lights elige otro solo (3001, 3002...) y muestra la direcci\u00f3n correcta en el panel y en el \u00edcono junto al reloj.' },
           { q: 'D\u00f3nde quedan las salas y c\u00f3mo eliminar', a: 'Los datos quedan en %LOCALAPPDATA%\\RefereeLights y se mantienen entre actualizaciones. Para eliminar todo, usa "Eliminar datos y salir" en el \u00edcono junto al reloj y borra RefereeLights.exe.' },
-          { q: 'C\u00f3mo actualizar', a: 'Cuando haya una versi\u00f3n nueva, el panel avisa. T\u00fa eliges cu\u00e1ndo actualizar — nunca durante una competencia en curso.' },
+          { q: 'C\u00f3mo actualizar', a: 'Cuando haya una versi\u00f3n nueva, el panel avisa. T\u00fa eliges cu\u00e1ndo actualizar, nunca durante una competencia en curso.' },
         ],
       },
       cta: 'Descargar para Windows',
@@ -1579,7 +1579,7 @@ const MESSAGES: Record<AppLocale, Messages> = {
         button: 'Cómo usar en OBS',
         title: 'Cómo usar en OBS',
         steps: [
-          'Ajusta aquí la apariencia (color de fondo, marcos, línea, dígitos) y haz clic en Guardar — vale para todas las leyendas de esta sala.',
+          'Ajusta aquí la apariencia (color de fondo, marcos, línea, dígitos) y haz clic en Guardar. Vale para todas las leyendas de esta sala.',
           'En OBS, agrega una Fuente de Navegador con la dirección de esta ventana (cópiala de la barra de direcciones del navegador).',
           'En la escena, recorta la barra superior y el pie (Alt + arrastrar los bordes de la fuente).',
           'Para ajustar dentro de OBS: clic derecho en la fuente → Interactuar, cambia lo que quieras y haz clic en Guardar.'
