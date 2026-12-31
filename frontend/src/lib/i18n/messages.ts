@@ -277,7 +277,7 @@ type HomeMessages = {
   steps: { title: string; desc: string; icon: string }[];
   screensTitle: string;
   screensSubtitle: string;
-  screens: { path: string; title: string; desc: string; href: string }[];
+  screens: { path: string; title: string; desc: string; href?: string }[];
   featuresTitle: string;
   features: { icon: string; title: string; desc: string }[];
   ctaTitle: string;
@@ -417,10 +417,10 @@ const MESSAGES: Record<AppLocale, Messages> = {
       screensSubtitle: 'Cada tela tem uma função específica. Clique para saber mais.',
       screens: [
         { path: '/admin', title: 'Painel Admin', desc: 'Criar sessões, QR codes, timer, intervalos', href: '/admin' },
-        { path: '/display', title: 'Display', desc: 'Luzes dos árbitros, timer e alertas sonoros', href: '/display' },
-        { path: '/ref/:posição', title: 'Console do Árbitro', desc: 'Botões de voto e cartões IPF no celular', href: '/ref' },
-        { path: '/legend', title: 'Legenda para transmissão', desc: 'Overlay para transmissão ao vivo', href: '/legend' },
-        { path: '/timer', title: 'Cronômetro', desc: 'Painel standalone de timer e intervalos', href: '/timer' },
+        { path: '/display', title: 'Display', desc: 'Luzes dos árbitros, timer e alertas sonoros' },
+        { path: '/ref/:posição', title: 'Console do Árbitro', desc: 'Botões de voto e cartões IPF no celular' },
+        { path: '/legend', title: 'Legenda para transmissão', desc: 'Overlay para transmissão ao vivo' },
+        { path: '/timer', title: 'Cronômetro', desc: 'Painel standalone de timer e intervalos' },
       ],
       featuresTitle: 'Por que usar o Referee Lights?',
       features: [
@@ -846,10 +846,10 @@ const MESSAGES: Record<AppLocale, Messages> = {
       screensSubtitle: 'Each screen has a specific role. Click to learn more.',
       screens: [
         { path: '/admin', title: 'Admin Panel', desc: 'Create sessions, QR codes, timer, intervals', href: '/admin' },
-        { path: '/display', title: 'Display', desc: 'Referee lights, timer, and audio alerts', href: '/display' },
-        { path: '/ref/:position', title: 'Referee Console', desc: 'Vote buttons and IPF cards on mobile', href: '/ref' },
-        { path: '/legend', title: 'Broadcast legend', desc: 'Overlay for live broadcasting', href: '/legend' },
-        { path: '/timer', title: 'Timer', desc: 'Standalone timer and interval panel', href: '/timer' },
+        { path: '/display', title: 'Display', desc: 'Referee lights, timer, and audio alerts' },
+        { path: '/ref/:position', title: 'Referee Console', desc: 'Vote buttons and IPF cards on mobile' },
+        { path: '/legend', title: 'Broadcast legend', desc: 'Overlay for live broadcasting' },
+        { path: '/timer', title: 'Timer', desc: 'Standalone timer and interval panel' },
       ],
       featuresTitle: 'Why use Referee Lights?',
       features: [
@@ -1275,10 +1275,10 @@ const MESSAGES: Record<AppLocale, Messages> = {
       screensSubtitle: 'Cada pantalla tiene una funci\u00f3n espec\u00edfica. Haz clic para saber m\u00e1s.',
       screens: [
         { path: '/admin', title: 'Panel Admin', desc: 'Crear sesiones, c\u00f3digos QR, timer, intervalos', href: '/admin' },
-        { path: '/display', title: 'Display', desc: 'Luces de los jueces, timer y alertas sonoras', href: '/display' },
-        { path: '/ref/:posici\u00f3n', title: 'Consola del Juez', desc: 'Botones de voto y tarjetas IPF en el celular', href: '/ref' },
-        { path: '/legend', title: 'Leyenda para transmisión', desc: 'Overlay para transmisi\u00f3n en vivo', href: '/legend' },
-        { path: '/timer', title: 'Cron\u00f3metro', desc: 'Panel standalone de timer e intervalos', href: '/timer' },
+        { path: '/display', title: 'Display', desc: 'Luces de los jueces, timer y alertas sonoras' },
+        { path: '/ref/:posici\u00f3n', title: 'Consola del Juez', desc: 'Botones de voto y tarjetas IPF en el celular' },
+        { path: '/legend', title: 'Leyenda para transmisión', desc: 'Overlay para transmisi\u00f3n en vivo' },
+        { path: '/timer', title: 'Cron\u00f3metro', desc: 'Panel standalone de timer e intervalos' },
       ],
       featuresTitle: '\u00bfPor qu\u00e9 usar Referee Lights?',
       features: [

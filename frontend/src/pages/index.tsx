@@ -72,33 +72,23 @@ function ScreenLink({
   path,
   title,
   description,
+  href,
 }: {
   path: string;
   title: string;
   description: string;
-  href: string;
+  href?: string;
 }) {
-  return (
-    <div
-      style={{
-        background: '#0f172a',
-        border: '1px solid #1e293b',
-        borderRadius: 12,
-        padding: '20px 24px',
-        color: '#f1f5f9',
-        display: 'block',
-        minHeight: 120,
-        transition: 'border-color 0.2s, transform 0.2s',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = '#ef4444';
-        e.currentTarget.style.transform = 'translateY(-2px)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = '#1e293b';
-        e.currentTarget.style.transform = 'none';
-      }}
-    >
+  const cardStyle = {
+    background: '#0f172a',
+    borderRadius: 12,
+    padding: '20px 24px',
+    color: '#f1f5f9',
+    display: 'block',
+    minHeight: 120,
+  };
+  const content = (
+    <>
       <div
         style={{
           fontFamily: "'SF Mono', 'Fira Code', monospace",
@@ -111,7 +101,17 @@ function ScreenLink({
       </div>
       <div style={{ fontWeight: 600, marginBottom: 2 }}>{title}</div>
       <p style={{ color: '#94a3b8', fontSize: '0.8rem', margin: 0 }}>{description}</p>
-    </div>
+    </>
+  );
+  // Cartão sem destino é só leitura: sem borda de destaque, sem efeito, sem transição.
+  if (!href) {
+    return <div style={{ ...cardStyle, border: '1px solid #1e293b' }}>{content}</div>;
+  }
+  // Borda, efeito de mouse, efeito de foco e transição ficam na classe (CSS, sem JavaScript).
+  return (
+    <Link href={href} aria-label={title} className="screen-link-card" style={{ ...cardStyle, textDecoration: 'none' }}>
+      {content}
+    </Link>
   );
 }
 
@@ -622,7 +622,7 @@ export default function HomePage() {
               }}
               className="grid-3col"
             >
-              {t.screens.map((s: { path: string; title: string; desc: string; href: string }) => (
+              {t.screens.map((s: { path: string; title: string; desc: string; href?: string }) => (
                 <ScreenLink key={s.path} path={s.path} title={s.title} description={s.desc} href={s.href} />
               ))}
             </div>
@@ -836,19 +836,19 @@ export default function HomePage() {
           transition-delay: 0.45s;
         }
 
-        /* Hover glow */
-        .ss-card:hover {
-          box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
-                      0 0 40px rgba(99, 102, 241, 0.1) !important;
-          z-index: 10 !important;
-          transition: transform 0.5s ease,
-                      box-shadow 0.5s ease !important;
+        /* Cartão de tela com destino (Painel Admin): mouse e teclado. Duas regras separadas: navegador antigo descarta a lista inteira se não conhecer um seletor. */
+        .screen-link-card {
+          border: 1px solid #1e293b;
+          transition: border-color 0.2s, transform 0.2s;
         }
-        .ss-left:hover, .ss-right:hover {
-          transform: translateY(var(--parallax-y)) scale(1.01) !important;
+        .screen-link-card:hover {
+          border-color: #ef4444;
+          transform: translateY(-2px);
         }
-        .ss-admin:hover { transform: translateX(-50%) translateY(var(--parallax-y)) scale(1.01) !important; }
-        .ss-front:hover { transform: translateX(-50%) translateY(var(--parallax-y)) scale(1.01) !important; }
+        .screen-link-card:focus-visible {
+          border-color: #ef4444;
+          transform: translateY(-2px);
+        }
       `}</style>
     </>
   );
