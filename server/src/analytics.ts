@@ -16,6 +16,17 @@ import {
   type PageViewRow,
   type RoomVisits
 } from './room-visits.js';
+import {
+  buildSiteVisits,
+  SITE_CONNECTION_LIMIT,
+  SITE_CREATION_LIMIT,
+  SITE_PAGE_LIMIT,
+  SITE_VISIT_LOOKBACK_MINUTES,
+  type SiteCreationRow,
+  type SiteJoinRow,
+  type SitePageRow,
+  type SiteVisitsResponse
+} from './site-visits.js';
 
 interface GeoInfo {
   country: string;
@@ -100,11 +111,16 @@ export function parseTz(raw: unknown): number {
   return Number.isInteger(n) && Math.abs(n) <= 840 ? n : 0;
 }
 
+/** Dias do período; desconhecido (inclusive nomes herdados de Object, como constructor) = 30. */
+function periodDays(period: string | undefined): number {
+  return period !== undefined && Object.hasOwn(PERIOD_DAYS, period) ? PERIOD_DAYS[period] : 30;
+}
+
 /** Período desconhecido = 30 dias (padrão histórico das rotas). */
 export function periodWindow(period?: string, tz = 0, now = Date.now()): PeriodWindow {
   const offset = parseTz(tz);
   if (period === 'all') return { since: null, tz: offset };
-  const days = PERIOD_DAYS[period ?? ''] ?? 30;
+  const days = periodDays(period);
   const local = new Date(now + offset * 60_000);
   const startLocal = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() - (days - 1));
   const since = new Date(startLocal - offset * 60_000).toISOString().slice(0, 19).replace('T', ' ');
@@ -118,7 +134,7 @@ export function periodWindow(period?: string, tz = 0, now = Date.now()): PeriodW
 export function previousWindowBounds(period: string | undefined, tz: number, now: number): { from: string; to: string } | null {
   const cur = periodWindow(period, tz, now);
   if (cur.since === null) return null;
-  const days = PERIOD_DAYS[period ?? ''] ?? 30;
+  const days = periodDays(period);
   const prev = periodWindow(period, tz, now - days * 86400_000);
   return prev.since === null ? null : { from: prev.since, to: cur.since };
 }
@@ -241,6 +257,8 @@ export class AnalyticsStore {
       CREATE INDEX IF NOT EXISTS idx_connections_session_id ON connections(session_id);
       CREATE INDEX IF NOT EXISTS idx_access_logs_timestamp ON access_logs(timestamp);
       CREATE INDEX IF NOT EXISTS idx_access_logs_room_created ON access_logs(room_id, timestamp) WHERE event_type = 'room_created';
+      CREATE INDEX IF NOT EXISTS idx_access_logs_room_created_time ON access_logs(timestamp) WHERE event_type = 'room_created';
+      CREATE INDEX IF NOT EXISTS idx_connections_connected_at ON connections(connected_at);
       CREATE INDEX IF NOT EXISTS idx_instances_last_seen ON instances(last_seen);
       CREATE TABLE IF NOT EXISTS instance_samples (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1587,6 +1605,47 @@ export class AnalyticsStore {
       )
       .get(created.ip, since, until) as { n: number };
     return buildRoomVisits(new Date(createdMs).toISOString(), rows, n);
+  }
+
+  /**
+   * Visitas do site no período para o painel (GET /master/visits). Lê páginas, criações de sala e
+   * conexões com o teto mais recente de cada uma, e deixa a montagem para buildSiteVisits. Robô fica
+   * fora da consulta. O período começa SITE_VISIT_LOOKBACK_MINUTES antes, para não cortar visitas que
+   * atravessam o início. Falha do banco sobe como erro (a rota responde 503).
+   */
+  siteVisits(period: string | undefined, tz: number, requesterHash: string, now = Date.now()): SiteVisitsResponse {
+    if (!this.db) throw new Error('site visits database unavailable');
+    const win = periodWindow(period, tz, now);
+    const sinceMs = win.since === null ? null : Date.parse(`${win.since.replace(' ', 'T')}Z`);
+    const lookbackMs = sinceMs === null ? null : sinceMs - SITE_VISIT_LOOKBACK_MINUTES * 60_000;
+    const pageCut = lookbackMs === null ? { sql: '', params: [] as string[] } : { sql: 'AND timestamp >= ?', params: [sqlTime(lookbackMs)] };
+    // Sala e conexão podem ser da página que veio antes do início por até a folga de criação
+    const eventFrom = lookbackMs === null ? null : sqlTime(lookbackMs - CREATION_TOLERANCE_MS);
+    const creationCut = eventFrom === null ? { sql: '', params: [] as string[] } : { sql: 'AND timestamp >= ?', params: [eventFrom] };
+    const joinCut = eventFrom === null ? { sql: '', params: [] as string[] } : { sql: 'AND c.connected_at >= ?', params: [eventFrom] };
+    const pages = this.db
+      .prepare(
+        `SELECT id, timestamp, ip, room_id AS path, device, locale, referrer, city, country, is_dc FROM access_logs
+         WHERE event_type = 'page_view' AND is_bot IS NOT 1 AND ip IS NOT NULL AND ip != '' ${pageCut.sql}
+         ORDER BY timestamp DESC, id DESC LIMIT ?`
+      )
+      .all(...pageCut.params, SITE_PAGE_LIMIT + 1) as SitePageRow[];
+    const creations = this.db
+      .prepare(
+        `SELECT room_id AS code, ip, timestamp FROM access_logs
+         WHERE event_type = 'room_created' AND ip IS NOT NULL AND ip != '' ${creationCut.sql}
+         ORDER BY timestamp DESC, id DESC LIMIT ?`
+      )
+      .all(...creationCut.params, SITE_CREATION_LIMIT + 1) as SiteCreationRow[];
+    const joins = this.db
+      .prepare(
+        `SELECT c.ip AS ip, c.role AS role, c.connected_at AS connected_at, s.room_id AS code
+         FROM connections c JOIN sessions s ON s.id = c.session_id
+         WHERE c.ip IS NOT NULL AND c.ip != '' ${joinCut.sql}
+         ORDER BY c.connected_at DESC, c.id DESC LIMIT ?`
+      )
+      .all(...joinCut.params, SITE_CONNECTION_LIMIT + 1) as SiteJoinRow[];
+    return buildSiteVisits({ sinceMs, requesterHash, pages, creations, joins });
   }
 
   /** Visitantes do site "ao vivo": page_views dos últimos N minutos, um por IP (hasheado). */

@@ -1190,6 +1190,18 @@ export async function createServer() {
     }
   );
 
+  // Visitas do site com caminho, salas e rede (hash) de quem pede. O hash do IP não sai na resposta.
+  app.get<{ Querystring: { period?: string; tz?: string } }>('/master/visits', async (request, reply) => {
+    if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
+    try {
+      return analyticsStore.siteVisits(request.query.period, parseTz(request.query.tz), hashIpAddress(extractIp(request)));
+    } catch (error) {
+      request.log.error({ err: error }, 'site visits unavailable');
+      reply.code(503);
+      return { error: 'visits_unavailable' };
+    }
+  });
+
   app.get<{ Querystring: { period?: string; tz?: string } }>('/master/devices', async (request, reply) => {
     if (!requireMaster(request)) { reply.code(401); return { error: 'unauthorized' }; }
     return { devices: analyticsStore.getDevices(request.query.period, parseTz(request.query.tz)) };
